@@ -20,8 +20,16 @@ let cutoff = now.addingTimeInterval(-Double(days) * 86_400)
 let windowDays = Set((0...days).map { SitemapPosts.day(now.addingTimeInterval(-Double($0) * 86_400)) })
 
 // 1. Sitemap: every post in the window (link + day).
-let sitemap = await SitemapPosts.latest(host: host, count: 5_000, newest: now, maxDays: days + 1)
+// Per-day sitemaps give publish days; custom domains have one sitemap dated by last edit (published or edited);
+// medium.com publications refuse sitemap reads, so their count is the feeds' alone.
+var sitemapKind = "per-day sitemap (publish days)"
+var sitemap = host.contains("/") ? [] : await SitemapPosts.latest(host: host, count: 5_000, newest: now, maxDays: days + 1)
     .filter { windowDays.contains($0.day) }
+if sitemap.isEmpty && !host.contains("/") {
+    sitemap = await SitemapPosts.single(host: host).filter { windowDays.contains($0.day) }
+    sitemapKind = sitemap.isEmpty ? "no sitemap posts" : "single sitemap (last-edit days: published or edited)"
+}
+if host.contains("/") { sitemapKind = "no sitemap access (medium.com refuses it)" }
 /// Medium's post id: the hex after the last hyphen of the link, which survives a title (slug) edit or a medium.com/@ link.
 func postID(_ url: URL) -> String { String(url.lastPathComponent.split(separator: "-").last ?? "") }
 let sitemapIDs = Set(sitemap.map { postID($0.url) })
@@ -59,12 +67,13 @@ let unmatched = sample.filter { !sitemapIDs.contains(postID($0.canonicalLink)) }
 print("not in sitemap: " + unmatched.prefix(5).map { "\($0.published) \($0.canonicalLink.absoluteString)" }.joined(separator: " | "))
 print("feeds: \(sample.count) posts in window from \(fetches) tag feeds (\(matched) match the sitemap)")
 
-// 3. Topics on device, from every sitemap title in the window.
+// 3. Topics on device, from every sitemap title in the window (the feed titles when there is no sitemap).
+let topicTitles = sitemap.isEmpty ? sample.map(\.title) : sitemap.map(\.slugTitle)
 var topics: [PostTopic?] = []
 if case .available = SystemLanguageModel.default.availability {
-    for (i, post) in sitemap.enumerated() {
-        topics.append(await PostTopicLabeler.label(post.slugTitle))
-        if i % 25 == 24 { print("topics \(i + 1)/\(sitemap.count)") }
+    for (i, title) in topicTitles.enumerated() {
+        topics.append(await PostTopicLabeler.label(title))
+        if i % 25 == 24 { print("topics \(i + 1)/\(topicTitles.count)") }
     }
 }
 
@@ -98,7 +107,7 @@ let hours = Dictionary(grouping: sample) { utcHour.string(from: $0.published) }.
 let shapes = Dictionary(grouping: sample) { TitleShape.classify($0.title) }.mapValues(\.count)
 let templates = TitleTemplates.repeated(sample.map { ($0.creator, $0.title) })
 let titleWords = sample.map { $0.title.split(separator: " ").count }
-let originality = TitleOriginality.report(titles: sitemap.map(\.slugTitle))
+let originality = TitleOriginality.report(titles: topicTitles)
 struct Read { var item: FeedItem; var markdown: String?; var audit: MetadataAudit; var subtitle: String? }
 let reads = sample.map { item -> Read in
     let md = item.contentHTML.map { HTMLToMarkdown.convert($0) }
@@ -115,7 +124,7 @@ var md: [String] = [
     "# \(host): the last \(days) days", "",
     "Generated \(now.formatted(date: .abbreviated, time: .shortened)) on this Mac for \(SitemapPosts.day(cutoff)) to \(SitemapPosts.day(now)) (UTC days). The post count comes from the publication's public sitemap. Writers, publish times, tags, subtitles and text come from its per-tag RSS feeds, followed from tag to tag (\(fetches) feeds), because Medium refuses post pages and the main feed holds ten posts. Every number is computed in code; topics are on-device labels of titles.", "",
     "## Output", "",
-    "- **At least \(sitemap.count + unmatched.count) posts**, about \((sitemap.count + unmatched.count) / max(days, 1)) a day: \(sitemap.count) in the sitemap plus \(unmatched.count) the feeds show but the sitemap does not list yet (it lags). Sitemap by day: " + perDay.map { "\($0.key) \($0.value)" }.joined(separator: " · "),
+    "- **At least \(sitemap.count + unmatched.count) posts**, about \((sitemap.count + unmatched.count) / max(days, 1)) a day: \(sitemap.count) in the sitemap plus \(unmatched.count) the feeds show but the sitemap does not list (it lags, or there is none). Source of the count: \(sitemapKind). Sitemap by day: " + perDay.map { "\($0.key) \($0.value)" }.joined(separator: " · "),
     "- **\(sample.count) reached through feeds** (\(pct(sample.count, sitemap.count + unmatched.count)) of all posts seen). Writer, title, subtitle and tag figures below describe this sample, so writer counts are lower bounds.", "",
     "## Writers", "",
     "- **\(writerRows.count) writers** in the sample. The top 5 wrote \(pct(topFive, sample.count)) of it; \(oneOff) writers (\(pct(oneOff, writerRows.count))) appear once.", "",
@@ -135,7 +144,7 @@ let templatedTitles = Set(templates.flatMap(\.titles))
 let formula = sample.filter { SlopBucket.formulaic(TitleShape.classify($0.title), templated: templatedTitles.contains($0.title)) }.count
 md += ["", "- **Formula titles** (listicle, how-to, colon subtitle or a reused template): \(pct(formula, sample.count)). Median title length \(median(titleWords) ?? 0) words.",
        "- **Writers reusing one title template:** " + (templates.isEmpty ? "none" : templates.map { "\(cell($0.writer)) ×\($0.titles.count) (\($0.markers.map(\.rawValue).joined(separator: "+")))" }.joined(separator: " · ")),
-       "- **Repeated ideas across all \(sitemap.count) sitemap titles:** \(originality.nearDuplicateShare.map { "\(Int(($0 * 100).rounded()))%" } ?? "–") have a near-twin (cosine ≥ \(originality.threshold)); mean nearest similarity \(originality.meanNearest.map { String(format: "%.2f", $0) } ?? "–")."]
+       "- **Repeated ideas across all \(topicTitles.count) titles:** \(originality.nearDuplicateShare.map { "\(Int(($0 * 100).rounded()))%" } ?? "–") have a near-twin (cosine ≥ \(originality.threshold)); mean nearest similarity \(originality.meanNearest.map { String(format: "%.2f", $0) } ?? "–")."]
 for p in originality.closestPairs.prefix(5) { md.append("  - \(String(format: "%.2f", p.similarity)): \(cell(p.first)) / \(cell(p.second))") }
 let withSub = fullText.filter { $0.audit.hasSubtitle }
 let genericSub = withSub.filter { $0.audit.genericSubtitle }
@@ -149,7 +158,7 @@ md += ["", "## Subtitles, text and tags", "",
        "- **Tags:** \(pct(sample.filter { $0.categories.count >= MetadataAudit.tagLimit }.count, sample.count)) use all five; \(fullText.filter { !$0.audit.trendingTagsUnmentioned.isEmpty }.count) full-text posts carry a trending tag their title and text never mention.",
        "- Most used: " + tagCounts.prefix(15).map { "\($0.key) \($0.value)" }.joined(separator: " · ")]
 let topicCounts = PostTopicLabeler.counts(topics)
-md += ["", "## Topics (on-device, \(topics.compactMap { $0 }.count) of \(sitemap.count) sitemap titles)", "", "| Topic | Posts | Share |", "|---|---|---|"]
+md += ["", "## Topics (on-device, \(topics.compactMap { $0 }.count) of \(topicTitles.count) titles)", "", "| Topic | Posts | Share |", "|---|---|---|"]
 for t in topicCounts { md.append("| \(t.topic.rawValue) | \(t.count) | \(pct(t.count, topics.compactMap { $0 }.count)) |") }
 md += ["", "## Limits", "",
        "- Feeds reach only part of the week; tags with fewer than ten recent posts are reached fully, busy tags only for their latest ten.",
@@ -157,3 +166,5 @@ md += ["", "## Limits", "",
        "- Publish times are the feed's; days are UTC."]
 try md.joined(separator: "\n").write(to: URL(fileURLWithPath: out), atomically: true, encoding: .utf8)
 print("REPORT \(out)")
+let ai = topicCounts.first { $0.topic == .aiAndLLMs }?.count ?? 0
+print("SUMMARY|\(host)|posts>=\(sitemap.count + unmatched.count)|reached \(sample.count)|writers \(writerRows.count)|one-off \(pct(oneOff, writerRows.count))|top5 \(pct(topFive, sample.count))|batches \(batches.count)|formula \(pct(formula, sample.count))|colon \(pct(shapes[.colonSubtitle] ?? 0, sample.count))|listicle \(pct(shapes[.listicle] ?? 0, sample.count))|fulltext \(pct(fullText.count, sample.count))|generic-sub \(genericSub.count)/\(withSub.count)|words \(median(words) ?? 0)|ai \(pct(ai, topics.compactMap { $0 }.count))|near-twin \(originality.nearDuplicateShare.map { "\(Int(($0 * 100).rounded()))%" } ?? "-")|templates \(templates.count)|\(sitemapKind)")

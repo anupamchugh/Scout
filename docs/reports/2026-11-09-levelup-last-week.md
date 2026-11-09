@@ -1,10 +1,10 @@
 # levelup.gitconnected.com: the last 7 days
 
-Generated Nov 9, 2026 at 5:31 PM on this Mac for 2026-11-02 to 2026-11-09 (UTC days). The post count comes from the publication's public sitemap. Writers, publish times, tags, subtitles and text come from its per-tag RSS feeds, followed from tag to tag (160 feeds), because Medium refuses post pages and the main feed holds ten posts. Every number is computed in code; topics are on-device labels of titles.
+Generated Nov 9, 2026 at 5:37 PM on this Mac for 2026-11-02 to 2026-11-09 (UTC days). The post count comes from the publication's public sitemap. Writers, publish times, tags, subtitles and text come from its per-tag RSS feeds, followed from tag to tag (160 feeds), because Medium refuses post pages and the main feed holds ten posts. Every number is computed in code; topics are on-device labels of titles.
 
 ## Output
 
-- **At least 190 posts**, about 27 a day: 157 in the sitemap plus 33 the feeds show but the sitemap does not list yet (it lags). Sitemap by day: 2026-11-06 37 · 2026-11-05 8 · 2026-11-04 54 · 2026-11-03 10 · 2026-11-02 48
+- **At least 190 posts**, about 27 a day: 157 in the sitemap plus 33 the feeds show but the sitemap does not list (it lags, or there is none). Source of the count: per-day sitemap (publish days). Sitemap by day: 2026-11-06 37 · 2026-11-05 8 · 2026-11-04 54 · 2026-11-03 10 · 2026-11-02 48
 - **137 reached through feeds** (72% of all posts seen). Writer, title, subtitle and tag figures below describe this sample, so writer counts are lower bounds.
 
 ## Writers
@@ -47,7 +47,7 @@ Generated Nov 9, 2026 at 5:31 PM on this Mac for 2026-11-02 to 2026-11-09 (UTC
 
 - **Formula titles** (listicle, how-to, colon subtitle or a reused template): 34%. Median title length 10 words.
 - **Writers reusing one title template:** Emanuele Longo ×4 (colon+fromTo+yearInBrackets) · ThinkerQAQ ×4 (colon+fromTo) · Emanuele Longo ×2 (colon+fromTo)
-- **Repeated ideas across all 157 sitemap titles:** 3% have a near-twin (cosine ≥ 0.8); mean nearest similarity 0.58.
+- **Repeated ideas across all 157 titles:** 3% have a near-twin (cosine ≥ 0.8); mean nearest similarity 0.58.
   - 0.82: Concurrency programming 10 how blockingqueue and channels work from runtime to cpu / Concurrency programming 6 how atomic operations are implemented from runtime to cpu
   - 0.81: Command pattern in net c from undo buttons to queued idempotent commands 2026 / Extension object pattern in net c from getextension to feature collections 2026
   - 0.79: Iterator pattern in net c from first next isdone to yield return and async streams 2026 / Extension object pattern in net c from getextension to feature collections 2026
@@ -62,7 +62,7 @@ Generated Nov 9, 2026 at 5:31 PM on this Mac for 2026-11-02 to 2026-11-09 (UTC
 - **Tags:** 91% use all five; 4 full-text posts carry a trending tag their title and text never mention.
 - Most used: artificial-intelligence 48 · software-engineering 43 · programming 38 · software-development 32 · ai 28 · ai-agent 20 · technology 17 · machine-learning 15 · llm 14 · python 12 · coding 11 · data-science 11 · java 11 · software-architecture 11 · devops 10
 
-## Topics (on-device, 143 of 157 sitemap titles)
+## Topics (on-device, 143 of 157 titles)
 
 | Topic | Posts | Share |
 |---|---|---|
