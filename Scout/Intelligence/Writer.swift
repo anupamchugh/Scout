@@ -64,10 +64,10 @@ enum ModelAvailability: Equatable {
     static var current: ModelAvailability {
         switch SystemLanguageModel.default.availability {
         case .available: .available
-        case .unavailable(.deviceNotEligible): .unavailable(String(localized: "This device doesn't support Apple Intelligence."))
-        case .unavailable(.appleIntelligenceNotEnabled): .unavailable(String(localized: "Turn on Apple Intelligence in Settings for on-device notes."))
-        case .unavailable(.modelNotReady): .unavailable(String(localized: "Apple Intelligence is still getting ready."))
-        case .unavailable: .unavailable(String(localized: "Apple Intelligence isn't available right now."))
+        case .unavailable(.deviceNotEligible): .unavailable(String(localized: "This device doesn't support Apple Intelligence.", comment: "Message where on-device text would appear: this device can't run Apple Intelligence."))
+        case .unavailable(.appleIntelligenceNotEnabled): .unavailable(String(localized: "Turn on Apple Intelligence in Settings for on-device notes.", comment: "Message where on-device text would appear: Apple Intelligence is turned off in Settings."))
+        case .unavailable(.modelNotReady): .unavailable(String(localized: "Apple Intelligence is still getting ready.", comment: "Message where on-device text would appear: the model is still downloading or preparing."))
+        case .unavailable: .unavailable(String(localized: "Apple Intelligence isn't available right now.", comment: "Message where on-device text would appear: the model is unavailable for another reason."))
         }
     }
 
@@ -78,14 +78,14 @@ enum WriterCopy {
     static func message(for error: any Error) -> String {
         if let modelError = error as? LanguageModelError {
             switch modelError {
-            case .timeout: return String(localized: "This took too long. Try again.")
-            case .guardrailViolation, .refusal: return String(localized: "Apple Intelligence declined this one.")
-            case .contextSizeExceeded: return String(localized: "Too much text for the on-device model.")
-            case .unsupportedLanguageOrLocale: return String(localized: "This language isn't supported yet.")
+            case .timeout: return String(localized: "This took too long. Try again.", comment: "Message when the on-device model timed out.")
+            case .guardrailViolation, .refusal: return String(localized: "Apple Intelligence declined this one.", comment: "Message when the on-device model refused or hit a safety guardrail.")
+            case .contextSizeExceeded: return String(localized: "Too much text for the on-device model.", comment: "Message when the prompt exceeded the on-device model's context size.")
+            case .unsupportedLanguageOrLocale: return String(localized: "This language isn't supported yet.", comment: "Message when the on-device model doesn't support the current language.")
             default: break
             }
         }
-        return String(localized: "Couldn't write that. Try again.")
+        return String(localized: "Couldn't write that. Try again.", comment: "Message when the on-device model failed for any other reason.")
     }
 }
 
@@ -136,7 +136,7 @@ enum Writer {
             question
         }.content
         guard TextGuard.isGrounded(reply, in: corpus + " " + question) else {
-            return (String(localized: "The answer used numbers or links that aren't in your data, so Scout hid it. Try asking another way."),
+            return (String(localized: "The answer used numbers or links that aren't in your data, so Scout hid it. Try asking another way.", comment: "Ask sheet: shown instead of a model answer that code hid because it had numbers or links not in your data."),
                     "numbers or links not in your data")
         }
         return (reply, nil)

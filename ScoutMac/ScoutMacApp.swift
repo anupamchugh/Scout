@@ -28,7 +28,7 @@ struct ScoutMacApp: App {
     }
 
     var body: some Scene {
-        WindowGroup("Scout") {
+        WindowGroup(LocalizedStringResource("Scout", comment: "Mac main window title. The app name; usually not translated.")) {
             MacRootView()
                 .environment(model)
                 .modelContainer(model.container)
@@ -71,33 +71,33 @@ struct ScoutCommands: Commands {
     @FocusedValue(\.macSection) private var section
 
     var body: some Commands {
-        CommandMenu("Card") {
-            Button("Shortlist", systemImage: "checkmark.circle") { actions?.shortlist() }
+        CommandMenu(LocalizedStringResource("Card", comment: "Mac menu bar menu with actions for the selected card.")) {
+            Button(LocalizedStringResource("Shortlist", comment: "Mac Card menu item: shortlist the selected writer or story (Command-Return)."), systemImage: "checkmark.circle") { actions?.shortlist() }
                 .keyboardShortcut(.return, modifiers: .command)
                 .disabled(actions == nil)
-            Button("Add to Issue", systemImage: "newspaper") { actions?.addToIssue() }
+            Button(LocalizedStringResource("Add to Issue", comment: "Mac Card menu item: add the selected card to the next newsletter issue (Command-I)."), systemImage: "newspaper") { actions?.addToIssue() }
                 .keyboardShortcut("i", modifiers: .command)
                 .disabled(actions == nil)
-            Button("Pass", systemImage: "xmark.circle") { actions?.pass() }
+            Button(LocalizedStringResource("Pass", comment: "Mac Card menu item: skip the selected card (Command-Delete)."), systemImage: "xmark.circle") { actions?.pass() }
                 .keyboardShortcut(.delete, modifiers: .command)
                 .disabled(actions == nil)
             Divider()
-            Button("Read Article", systemImage: "book") { actions?.read() }
+            Button(LocalizedStringResource("Read Article", comment: "Mac Card menu item: open the selected card's article in the reader."), systemImage: "book") { actions?.read() }
                 .keyboardShortcut("o", modifiers: [.command, .shift])
                 .disabled(actions == nil)
-            Button("Ask Apple Intelligence", systemImage: "sparkles") { actions?.ask() }
+            Button(LocalizedStringResource("Ask Apple Intelligence", comment: "Mac Card menu item: open Ask about the selected writer or story."), systemImage: "sparkles") { actions?.ask() }
                 .keyboardShortcut("a", modifiers: [.command, .shift])
                 .disabled(actions == nil)
         }
 
-        CommandMenu("Go") {
-            Button("Today") { section?.wrappedValue = .lane(ScoutModel.allLanes) }
+        CommandMenu(LocalizedStringResource("Go", comment: "Mac menu bar menu that switches between sidebar sections.")) {
+            Button(LocalizedStringResource("Today", comment: "Mac Go menu item: show the Today deck for all lanes (Command-1).")) { section?.wrappedValue = .lane(ScoutModel.allLanes) }
                 .keyboardShortcut("1", modifiers: .command)
-            Button("Shortlist") { section?.wrappedValue = .shortlist }
+            Button(LocalizedStringResource("Shortlist", comment: "Mac Go menu item: show the shortlist (Command-2).")) { section?.wrappedValue = .shortlist }
                 .keyboardShortcut("2", modifiers: .command)
-            Button("Issue") { section?.wrappedValue = .issue }
+            Button(LocalizedStringResource("Issue", comment: "Mac Go menu item: show the newsletter issue (Command-3).")) { section?.wrappedValue = .issue }
                 .keyboardShortcut("3", modifiers: .command)
-            Button("Search") { section?.wrappedValue = .search }
+            Button(LocalizedStringResource("Search", comment: "Mac Go menu item: show search (Command-4).")) { section?.wrappedValue = .search }
                 .keyboardShortcut("4", modifiers: .command)
         }
     }

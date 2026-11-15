@@ -138,7 +138,7 @@ struct AskSheet: View {
                     }
 
                     if isThinking {
-                        HStack { ProgressView(); Text("Thinking on device…").foregroundStyle(Color.inkSecondary) }
+                        HStack { ProgressView(); Text("Thinking on device…", comment: "Ask sheet: shown with a spinner while the on-device model answers.").foregroundStyle(Color.inkSecondary) }
                     }
                 }
                 .padding()
@@ -147,10 +147,10 @@ struct AskSheet: View {
             .safeAreaInset(edge: .bottom) {
                 if availability.isAvailable {
                     HStack {
-                        TextField("Ask about \(subject.name)", text: $question)
+                        TextField(LocalizedStringResource("Ask about \(subject.name)", comment: "Ask sheet: placeholder of the question field. %@ is the writer's name or the story title."), text: $question)
                             .textFieldStyle(.roundedBorder)
                             .onSubmit { send() }
-                        Button("Ask", systemImage: "arrow.up.circle.fill") { send() }
+                        Button(LocalizedStringResource("Ask", comment: "Ask sheet: button that sends the typed question to the on-device model."), systemImage: "arrow.up.circle.fill") { send() }
                             .labelStyle(.iconOnly)
                             .font(.title2)
                             .disabled(question.trimmingCharacters(in: .whitespaces).isEmpty || isThinking)
@@ -159,11 +159,11 @@ struct AskSheet: View {
                     .background(.bar)
                 }
             }
-            .navigationTitle("Ask")
+            .navigationTitle(LocalizedStringResource("Ask", comment: "Navigation title of the Ask sheet, where you ask Apple Intelligence about a writer or story."))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
-            .toolbar { Button("Done") { dismiss() } }
+            .toolbar { Button(LocalizedStringResource("Done", comment: "Toolbar button that closes the Ask sheet.")) { dismiss() } }
             .task {
                 guard availability.isAvailable else { return }
                 let made: LanguageModelSession
@@ -373,11 +373,11 @@ struct AnswerCard: View {
                     Button { rate(run, 1) } label: {
                         Image(systemName: run.rating == 1 ? "hand.thumbsup.fill" : "hand.thumbsup")
                     }
-                    .accessibilityLabel("Good answer")
+                    .accessibilityLabel(Text("Good answer", comment: "VoiceOver label of the thumbs-up button rating a model answer in Ask."))
                     Button { rate(run, -1); showsReasons = true } label: {
                         Image(systemName: run.rating == -1 ? "hand.thumbsdown.fill" : "hand.thumbsdown")
                     }
-                    .accessibilityLabel("Bad answer")
+                    .accessibilityLabel(Text("Bad answer", comment: "VoiceOver label of the thumbs-down button rating a model answer in Ask."))
                 }
             }
             .foregroundStyle(Color.scoutGreen)
@@ -393,11 +393,11 @@ struct AnswerCard: View {
                         .tint(run.reasons.contains(reason) ? .scoutGreen : .secondary)
                     }
                 }
-                TextField("Write what you wanted (optional)", text: Bindable(run).desired, axis: .vertical)
+                TextField(LocalizedStringResource("Write what you wanted (optional)", comment: "Ask sheet, after a thumbs-down: optional field describing the answer you wanted."), text: Bindable(run).desired, axis: .vertical)
                     .font(.caption)
                     .textFieldStyle(.roundedBorder)
                 HStack {
-                    Button("Prepare feedback for Apple", systemImage: "envelope") {
+                    Button(LocalizedStringResource("Prepare feedback for Apple", comment: "Ask sheet, after a thumbs-down: button that writes a feedback file for Apple about this answer."), systemImage: "envelope") {
                         if let data = appleFeedback(run) {
                             let url = FileManager.default.temporaryDirectory.appendingPathComponent("scout-feedback.json")
                             try? data.write(to: url)
@@ -406,10 +406,10 @@ struct AnswerCard: View {
                     }
                     .font(.caption)
                     if let feedbackFile {
-                        ShareLink(item: feedbackFile) { Label("Share", systemImage: "square.and.arrow.up") }.font(.caption)
+                        ShareLink(item: feedbackFile) { Label(LocalizedStringResource("Share", comment: "Ask sheet: shares the prepared feedback file."), systemImage: "square.and.arrow.up") }.font(.caption)
                     }
                 }
-                Text("Nothing is sent unless you share the file yourself.").font(.caption2).foregroundStyle(Color.inkSecondary)
+                Text("Nothing is sent unless you share the file yourself.", comment: "Ask sheet: privacy note under the feedback file.").font(.caption2).foregroundStyle(Color.inkSecondary)
             }
         }
         .padding(14)

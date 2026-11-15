@@ -121,8 +121,8 @@ struct MacRootView: View {
         case .issue:
             MacIssuePreview()
         case .compare:
-            ContentUnavailableView("Publication vs publication", systemImage: "chart.bar.xaxis",
-                                   description: Text("Pick two publications and compare them on device."))
+            ContentUnavailableView(LocalizedStringResource("Publication vs publication", comment: "Mac Compare section placeholder title before two publications are picked."), systemImage: "chart.bar.xaxis",
+                                   description: Text("Pick two publications and compare them on device.", comment: "Mac Compare section placeholder description."))
         case .search:
             NavigationStack {
                 TagCatalogView { picked in searchTag = searchTag == picked ? nil : picked }
@@ -175,8 +175,8 @@ struct MacSidebar: View {
 
     var body: some View {
         List(selection: $section) {
-            Section("Today") {
-                Label("All my lanes", systemImage: "square.stack.3d.up")
+            Section(LocalizedStringResource("Today", comment: "Mac sidebar section header above the lanes.")) {
+                Label(LocalizedStringResource("All my lanes", comment: "Mac sidebar row that shows one deck combining every lane."), systemImage: "square.stack.3d.up")
                     .tag(MacSection.lane(ScoutModel.allLanes))
                 ForEach(lanes.filter { $0.packID == model.activePack.id }) { lane in
                     Label { Text(verbatim: lane.name) } icon: { Image(systemName: icon(for: lane)) }
@@ -184,27 +184,27 @@ struct MacSidebar: View {
                 }
             }
             if !model.suggestedPairs.isEmpty {
-                Section("Suggested lanes") {
+                Section(LocalizedStringResource("Suggested lanes", comment: "Mac sidebar section header above tag pairs that often appear together.")) {
                     ForEach(model.suggestedPairs.prefix(4), id: \.pair) { entry in
                         Button { model.addLane(from: entry.pair) } label: {
                             Label { Text(verbatim: entry.pair.label) } icon: { Image(systemName: "plus.circle") }
                         }
                         .buttonStyle(.plain)
                         .foregroundStyle(Color.inkSecondary)
-                        .help("Tags seen together on \(entry.count) posts")
+                        .help(LocalizedStringResource("Tags seen together on \(entry.count) posts", comment: "Tooltip on a suggested lane in the Mac sidebar. %lld is how many posts carry both tags."))
                     }
                 }
             }
-            Section("Desk") {
-                Label("Shortlist", systemImage: "checkmark.circle")
+            Section(LocalizedStringResource("Desk", comment: "Mac sidebar section header above Shortlist, Issue, Compare and Search.")) {
+                Label(LocalizedStringResource("Shortlist", comment: "Mac sidebar row: the shortlist of kept writers and stories."), systemImage: "checkmark.circle")
                     .badge(shortlisted.count + shortlistedStories.count)
                     .tag(MacSection.shortlist)
                 Label { Text(verbatim: issues.first?.title ?? "Issue") } icon: { Image(systemName: "newspaper") }
                     .badge(issues.first?.entries.count ?? 0)
                     .tag(MacSection.issue)
-                Label("Compare", systemImage: "chart.bar.xaxis")
+                Label(LocalizedStringResource("Compare", comment: "Mac sidebar row: compare two publications."), systemImage: "chart.bar.xaxis")
                     .tag(MacSection.compare)
-                Label("Search", systemImage: "magnifyingglass")
+                Label(LocalizedStringResource("Search", comment: "Mac sidebar row: search stored writers and posts."), systemImage: "magnifyingglass")
                     .tag(MacSection.search)
             }
         }
@@ -212,12 +212,12 @@ struct MacSidebar: View {
         .safeAreaInset(edge: .bottom) { packBar }
         .toolbar {
             ToolbarItem {
-                Menu("Add", systemImage: "plus") {
-                    Button("New Topic…", systemImage: "sparkle.magnifyingglass") { sheet = .newTopic }
-                    Button("New Lane from Tags…", systemImage: "tag") { sheet = .newLane }
-                    Button("Add a Site…", systemImage: "globe") { sheet = .addSite }
+                Menu(LocalizedStringResource("Add", comment: "Mac sidebar toolbar menu that adds a lane, a topic or a site."), systemImage: "plus") {
+                    Button(LocalizedStringResource("New Topic…", comment: "Mac Add menu item: make a lane from a topic in your own words."), systemImage: "sparkle.magnifyingglass") { sheet = .newTopic }
+                    Button(LocalizedStringResource("New Lane from Tags…", comment: "Mac Add menu item: make a lane by picking tags."), systemImage: "tag") { sheet = .newLane }
+                    Button(LocalizedStringResource("Add a Site…", comment: "Mac Add menu item: add a website's feed as a lane."), systemImage: "globe") { sheet = .addSite }
                 }
-                .help("Add a lane")
+                .help(LocalizedStringResource("Add a lane", comment: "Tooltip of the Mac sidebar Add menu."))
             }
         }
     }
@@ -231,7 +231,7 @@ struct MacSidebar: View {
                 }
             }
             Divider()
-            SettingsLink { Text("Settings…") }
+            SettingsLink { Text("Settings…", comment: "Mac role pack menu item that opens Settings.") }
         } label: {
             Label { Text(verbatim: model.activePack.name) } icon: { Image(systemName: "person.crop.rectangle.stack") }
                 .font(.callout.weight(.medium))
@@ -240,7 +240,7 @@ struct MacSidebar: View {
         .menuStyle(.borderlessButton)
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
-        .help("Role pack")
+        .help(LocalizedStringResource("Role pack", comment: "Tooltip of the Mac toolbar menu that switches the role pack."))
     }
 
     private func icon(for lane: Lane) -> String {
@@ -267,11 +267,11 @@ struct MacDeckList: View {
                     MacWriterRow(rank: index + 1, candidate: candidate, avatar: model.avatars[candidate.authorKey])
                         .tag(candidate.id)
                         .contextMenu {
-                            Button("Shortlist") { model.decide(candidate, .shortlist) }
-                            Button("Add to Issue") { model.decide(candidate, .issue) }
-                            Button("Pass") { model.decide(candidate, .pass) }
+                            Button(LocalizedStringResource("Shortlist", comment: "Mac deck list context menu: shortlist this writer.")) { model.decide(candidate, .shortlist) }
+                            Button(LocalizedStringResource("Add to Issue", comment: "Mac deck list context menu: add this writer to the next newsletter issue.")) { model.decide(candidate, .issue) }
+                            Button(LocalizedStringResource("Pass", comment: "Mac deck list context menu: skip this writer.")) { model.decide(candidate, .pass) }
                             Divider()
-                            Button("Block \(candidate.name)", role: .destructive) { model.block(candidate) }
+                            Button(LocalizedStringResource("Block \(candidate.name)", comment: "Mac deck list context menu: hide this writer from future decks. %@ is the writer's name."), role: .destructive) { model.block(candidate) }
                         }
                 }
             } else {
@@ -279,9 +279,9 @@ struct MacDeckList: View {
                     MacStoryRow(rank: index + 1, story: story)
                         .tag(story.id)
                         .contextMenu {
-                            Button("Shortlist") { model.decideStory(story, .shortlist) }
-                            Button("Add to Issue") { model.decideStory(story, .issue) }
-                            Button("Pass") { model.decideStory(story, .pass) }
+                            Button(LocalizedStringResource("Shortlist", comment: "Mac deck list context menu: shortlist this story.")) { model.decideStory(story, .shortlist) }
+                            Button(LocalizedStringResource("Add to Issue", comment: "Mac deck list context menu: add this story to the next newsletter issue.")) { model.decideStory(story, .issue) }
+                            Button(LocalizedStringResource("Pass", comment: "Mac deck list context menu: skip this story.")) { model.decideStory(story, .pass) }
                         }
                 }
             }
@@ -289,35 +289,35 @@ struct MacDeckList: View {
         .overlay {
             if ids.isEmpty {
                 if model.isLoading {
-                    ProgressView("Reading feeds…")
+                    ProgressView(LocalizedStringResource("Reading feeds…", comment: "Mac deck progress label while Scout reads the lane's feeds."))
                 } else {
-                    ContentUnavailableView(model.mode == .writers ? "No writers left" : "No stories left",
+                    ContentUnavailableView(model.mode == .writers ? LocalizedStringResource("No writers left", comment: "Mac deck empty state title when every writer has been decided.") : LocalizedStringResource("No stories left", comment: "Mac deck empty state title when every story has been decided."),
                                            systemImage: "rectangle.stack",
-                                           description: Text("Try a longer window or another lane."))
+                                           description: Text("Try a longer window or another lane.", comment: "Mac deck empty state description: suggests a longer time window or another lane."))
                 }
             }
         }
-        .navigationTitle(model.isAllLanes ? Text("All my lanes") : Text(verbatim: model.activeLaneName))
-        .navigationSubtitle(Text("\(ids.count) ranked in code · \(model.window.title)"))
+        .navigationTitle(model.isAllLanes ? Text("All my lanes", comment: "Mac deck navigation title when every lane is combined.") : Text(verbatim: model.activeLaneName))
+        .navigationSubtitle(Text("\(ids.count) ranked in code · \(model.window.title)", comment: "Mac deck window subtitle. The first placeholder is the number of cards, the second is the time window, such as Last 7 days."))
         .toolbar {
             ToolbarItem(placement: .principal) {
-                Picker("Deck", selection: $model.mode) {
+                Picker(LocalizedStringResource("Deck", comment: "Mac deck toolbar: picker label that switches between stories and writers."), selection: $model.mode) {
                     ForEach(DeckMode.allCases) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 .fixedSize()
             }
             ToolbarItem {
-                Picker("Window", selection: $model.window) {
+                Picker(LocalizedStringResource("Window", comment: "Mac deck toolbar: picker label for how far back the deck reads posts."), selection: $model.window) {
                     ForEach(DeckWindow.allCases) { Text($0.title).tag($0) }
                 }
-                .help("How far back to read")
+                .help(LocalizedStringResource("How far back to read", comment: "Tooltip of the Mac deck time window picker."))
             }
             ToolbarItem {
-                Button("Refresh", systemImage: "arrow.clockwise", action: refresh)
+                Button(LocalizedStringResource("Refresh", comment: "Mac deck toolbar button that reads the feeds again."), systemImage: "arrow.clockwise", action: refresh)
                     .keyboardShortcut("r", modifiers: .command)
                     .disabled(model.isLoading)
-                    .help("Read the feeds again (⌘R)")
+                    .help(LocalizedStringResource("Read the feeds again (⌘R)", comment: "Tooltip of the Mac deck Refresh button, with its keyboard shortcut."))
             }
         }
         .onChange(of: ids, initial: true) { _, ids in
@@ -353,17 +353,17 @@ struct MacWriterRow: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            Text("\(rank)").font(.caption.monospacedDigit()).foregroundStyle(Color.inkSecondary).frame(width: 22, alignment: .trailing)
+            Text("\(rank)", comment: "Mac deck list: the writer's rank number. Usually left as is.").font(.caption.monospacedDigit()).foregroundStyle(Color.inkSecondary).frame(width: 22, alignment: .trailing)
             Avatar(name: candidate.name, url: avatar ?? candidate.avatarURL, size: 30)
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
                     Text(verbatim: candidate.name).font(.body.weight(.semibold)).lineLimit(1)
-                    if candidate.authorKey.hasPrefix("hn:") { MonoLabel("HN") }
+                    if candidate.authorKey.hasPrefix("hn:") { MonoLabel(LocalizedStringResource("HN", comment: "Mac deck list badge marking a Hacker News person. Abbreviation of Hacker News; usually not translated.")) }
                 }
                 Text(verbatim: candidate.bestPost.title).font(.callout).foregroundStyle(Color.inkSecondary).lineLimit(1)
             }
             Spacer(minLength: 4)
-            Text("\(candidate.score)").font(.body.monospacedDigit().weight(.semibold)).foregroundStyle(Color.scoutGreen)
+            Text("\(candidate.score)", comment: "Mac deck list: the writer's match score. Usually left as is.").font(.body.monospacedDigit().weight(.semibold)).foregroundStyle(Color.scoutGreen)
         }
         .padding(.vertical, 3)
         .accessibilityElement(children: .combine)
@@ -376,13 +376,13 @@ struct MacStoryRow: View {
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Text("\(rank)").font(.caption.monospacedDigit()).foregroundStyle(Color.inkSecondary).frame(width: 22, alignment: .trailing)
+            Text("\(rank)", comment: "Mac deck list: the story's rank number. Usually left as is.").font(.caption.monospacedDigit()).foregroundStyle(Color.inkSecondary).frame(width: 22, alignment: .trailing)
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: story.post.title).font(.body.weight(.semibold)).lineLimit(2)
                 Text(verbatim: byline).font(.caption).foregroundStyle(Color.inkSecondary).lineLimit(1)
             }
             Spacer(minLength: 4)
-            Text("\(story.score)").font(.body.monospacedDigit().weight(.semibold)).foregroundStyle(Color.scoutGreen)
+            Text("\(story.score)", comment: "Mac deck list: the story's match score. Usually left as is.").font(.body.monospacedDigit().weight(.semibold)).foregroundStyle(Color.scoutGreen)
         }
         .padding(.vertical, 3)
         .accessibilityElement(children: .combine)
@@ -390,7 +390,7 @@ struct MacStoryRow: View {
 
     private var byline: String {
         var parts = [story.post.authorName]
-        if story.lanesSurfacing > 1 { parts.append(String(localized: "\(story.lanesSurfacing) lanes")) }
+        if story.lanesSurfacing > 1 { parts.append(String(localized: "\(story.lanesSurfacing) lanes", comment: "Mac deck list detail joined with middle dots. %lld is how many of your lanes surfaced this story (2 or more).")) }
         parts.append(story.post.published.formatted(.relative(presentation: .named)))
         return parts.joined(separator: " · ")
     }
@@ -423,21 +423,21 @@ struct MacCardDetail: View {
                 ScrollView { storyCard(story).frame(maxWidth: 680).padding(24).frame(maxWidth: .infinity) }
                     .task(id: story.id) { model.explain(story) }
             } else {
-                ContentUnavailableView("Pick a card", systemImage: "rectangle.stack",
-                                       description: Text("Use ↑ and ↓ in the list. ⌘↩ shortlists, ⌘I adds to the issue, ⌘⌫ passes."))
+                ContentUnavailableView(LocalizedStringResource("Pick a card", comment: "Mac detail pane placeholder before a card is selected in the list."), systemImage: "rectangle.stack",
+                                       description: Text("Use ↑ and ↓ in the list. ⌘↩ shortlists, ⌘I adds to the issue, ⌘⌫ passes.", comment: "Mac detail pane placeholder: keyboard shortcuts for moving through and deciding cards."))
             }
         }
         .background(Color.paper)
         .toolbar {
             ToolbarItemGroup {
-                Button("Pass", systemImage: "xmark") { actions?.pass() }
-                    .help("Pass (⌘⌫)")
+                Button(LocalizedStringResource("Pass", comment: "Mac detail pane button: skip this card."), systemImage: "xmark") { actions?.pass() }
+                    .help(LocalizedStringResource("Pass (⌘⌫)", comment: "Tooltip of the Mac detail pane Pass button, with its keyboard shortcut."))
                     .disabled(actions == nil)
-                Button("Add to Issue", systemImage: "newspaper") { actions?.addToIssue() }
-                    .help("Add to the issue (⌘I)")
+                Button(LocalizedStringResource("Add to Issue", comment: "Mac detail pane button: add this card to the next newsletter issue."), systemImage: "newspaper") { actions?.addToIssue() }
+                    .help(LocalizedStringResource("Add to the issue (⌘I)", comment: "Tooltip of the Mac detail pane Add to Issue button, with its keyboard shortcut."))
                     .disabled(actions == nil)
-                Button("Shortlist", systemImage: "checkmark") { actions?.shortlist() }
-                    .help("Shortlist (⌘↩)")
+                Button(LocalizedStringResource("Shortlist", comment: "Mac detail pane button: shortlist this card."), systemImage: "checkmark") { actions?.shortlist() }
+                    .help(LocalizedStringResource("Shortlist (⌘↩)", comment: "Tooltip of the Mac detail pane Shortlist button, with its keyboard shortcut."))
                     .buttonStyle(.glassProminent)
                     .disabled(actions == nil)
             }

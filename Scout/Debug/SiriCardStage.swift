@@ -15,8 +15,8 @@ struct SiriCardStage: View {
 
     var body: some View {
         VStack(spacing: 14) {
-            Text("Rehearsal render · not real Siri").font(.caption.monospaced()).foregroundStyle(.secondary)
-            Text("\(snapshot?.total ?? 0) writers for \(snapshot?.lane ?? "…").")
+            Text("Rehearsal render · not real Siri", comment: "Debug-only screen that previews the Siri card; says this is not the real Siri view.").font(.caption.monospaced()).foregroundStyle(.secondary)
+            Text("\(snapshot?.total ?? 0) writers for \(snapshot?.lane ?? "…").", comment: "Debug-only Siri card preview headline. The first placeholder is the number of writers, the second is the lane name.")
                 .font(.headline)
             if let snapshot {
                 ScoutSiriCard(snapshot: snapshot, shortlisted: [])

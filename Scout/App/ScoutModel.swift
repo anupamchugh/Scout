@@ -17,9 +17,9 @@ enum DeckWindow: String, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
     var title: LocalizedStringResource {
         switch self {
-        case .day: "Last 24 hours"
-        case .week: "Last 7 days"
-        case .month: "Last 30 days"
+        case .day: LocalizedStringResource("Last 24 hours", comment: "Time window option in the Today lane menu and the Mac deck toolbar: posts from the last day.")
+        case .week: LocalizedStringResource("Last 7 days", comment: "Time window option in the Today lane menu and the Mac deck toolbar: posts from the last week.")
+        case .month: LocalizedStringResource("Last 30 days", comment: "Time window option in the Today lane menu and the Mac deck toolbar: posts from the last month.")
         }
     }
     var seconds: TimeInterval {
@@ -38,8 +38,8 @@ enum DeckMode: String, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
     var title: LocalizedStringResource {
         switch self {
-        case .stories: "Stories"
-        case .writers: "Writers"
+        case .stories: LocalizedStringResource("Stories", comment: "Deck mode in the Today segmented picker: the deck shows story cards.")
+        case .writers: LocalizedStringResource("Writers", comment: "Deck mode in the Today segmented picker: the deck shows writer cards.")
         }
     }
 }

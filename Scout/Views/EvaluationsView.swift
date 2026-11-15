@@ -78,32 +78,32 @@ struct EvaluationsView: View {
     var body: some View {
         List {
             Section {
-                LabeledContent("Model runs", value: "\(runs.count)")
-                LabeledContent("Rated", value: "\(runs.filter { $0.rating != 0 }.count)")
+                LabeledContent(LocalizedStringResource("Model runs", comment: "Evaluations screen: label of the total number of stored model runs."), value: "\(runs.count)")
+                LabeledContent(LocalizedStringResource("Rated", comment: "Evaluations screen: label of how many model runs you rated thumbs up or down."), value: "\(runs.filter { $0.rating != 0 }.count)")
                 ShareLink(item: RunsExport(records: runs.filter { $0.rating != 0 }.map(RunRecord.init)),
-                          preview: SharePreview("scout-model-runs.jsonl")) {
-                    Label("Export rated runs (JSONL)", systemImage: "square.and.arrow.up")
+                          preview: SharePreview(LocalizedStringResource("scout-model-runs.jsonl", comment: "File name in the share sheet preview for the exported model runs. Not translated."))) {
+                    Label(LocalizedStringResource("Export rated runs (JSONL)", comment: "Evaluations screen: shares the rated model runs as a JSONL file. JSONL is a file format name, not translated."), systemImage: "square.and.arrow.up")
                 }
                 .disabled(runs.allSatisfy { $0.rating == 0 })
-                Button("Delete all model runs", systemImage: "trash", role: .destructive) { confirmDelete = true }
+                Button(LocalizedStringResource("Delete all model runs", comment: "Evaluations screen: destructive button that deletes every stored model run."), systemImage: "trash", role: .destructive) { confirmDelete = true }
             } footer: {
-                Text("Runs stay on this device. Export only shares what you choose.")
+                Text("Runs stay on this device. Export only shares what you choose.", comment: "Evaluations screen footer: privacy note about model runs.")
             }
 
             ForEach(byRole, id: \.role) { role, runs in
                 Section {
                     let up = runs.filter { $0.rating > 0 }.count
                     let down = runs.filter { $0.rating < 0 }.count
-                    LabeledContent("Runs", value: "\(runs.count)")
-                    LabeledContent("👍 / 👎", value: "\(up) / \(down)")
-                    LabeledContent("Rejected by code", value: "\(runs.filter { $0.rejection != nil }.count)")
+                    LabeledContent(LocalizedStringResource("Runs", comment: "Evaluations screen, per role section: label of the number of runs for this role."), value: "\(runs.count)")
+                    LabeledContent(LocalizedStringResource("👍 / 👎", comment: "Evaluations screen, per role section: label of thumbs-up and thumbs-down counts. Emoji, usually left as is."), value: "\(up) / \(down)")
+                    LabeledContent(LocalizedStringResource("Rejected by code", comment: "Evaluations screen, per role section: label of how many runs code rejected."), value: "\(runs.filter { $0.rejection != nil }.count)")
                     let missing = runs.filter { $0.reasons.contains("Missing info") }.count
                     if missing > 0 {
-                        Label("\(missing) thumbs-down marked “Missing info”: a tool may be missing", systemImage: "wrench.adjustable")
+                        Label(LocalizedStringResource("\(missing) thumbs-down marked “Missing info”: a tool may be missing", comment: "Evaluations screen warning. %lld is how many thumbs-down ratings chose the reason Missing info."), systemImage: "wrench.adjustable")
                             .font(.footnote).foregroundStyle(.orange)
                     }
                     ForEach(versions(runs), id: \.version) { entry in
-                        LabeledContent("Instructions \(entry.version)",
+                        LabeledContent(LocalizedStringResource("Instructions \(entry.version)", comment: "Evaluations screen: label for one version of the model instructions. %@ is the version name."),
                                        value: entry.rated == 0 ? "no ratings" : "\(Int((entry.rate * 100).rounded()))% 👍 of \(entry.rated)")
                             .font(.caption.monospaced())
                     }
@@ -115,14 +115,14 @@ struct EvaluationsView: View {
                     ForEach(log.emptyOutputs.sorted { $0.key < $1.key }, id: \.key) { key, count in
                         LabeledContent(key, value: "empty \(count)×").font(.caption.monospaced())
                     }
-                } header: { MonoLabel("Tools that returned nothing (this session)") }
+                } header: { MonoLabel(LocalizedStringResource("Tools that returned nothing (this session)", comment: "Evaluations screen: section header above model tools that returned empty output this session.")) }
             }
         }
         .scrollContentBackground(.hidden)
         .background(Color.paper)
-        .navigationTitle("Evaluations")
-        .confirmationDialog("Delete every model run on this device?", isPresented: $confirmDelete, titleVisibility: .visible) {
-            Button("Delete all", role: .destructive) {
+        .navigationTitle(LocalizedStringResource("Evaluations", comment: "Navigation title of the Evaluations screen with model run ratings."))
+        .confirmationDialog(LocalizedStringResource("Delete every model run on this device?", comment: "Title of the confirmation dialog before deleting all model runs."), isPresented: $confirmDelete, titleVisibility: .visible) {
+            Button(LocalizedStringResource("Delete all", comment: "Destructive button in the confirmation dialog that deletes all model runs."), role: .destructive) {
                 try? context.delete(model: ModelRun.self)
                 try? context.save()
             }

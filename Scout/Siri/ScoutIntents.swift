@@ -51,11 +51,11 @@ struct SiriDeckSnapshot: Codable, Sendable, Equatable {
 // MARK: Main intents
 
 struct ScoutTodayIntent: AppIntent {
-    static let title: LocalizedStringResource = "Scout Today's New Writers"
-    static let description = IntentDescription("Find today's best-matching writers for a lane and show them on a card.")
+    static let title: LocalizedStringResource = LocalizedStringResource("Scout Today's New Writers", comment: "Shortcuts and Siri action name: find today's best-matching writers for a lane.")
+    static let description = IntentDescription(LocalizedStringResource("Find today's best-matching writers for a lane and show them on a card.", comment: "Shortcuts description of the Scout Today's New Writers action."))
     static var supportedModes: IntentModes { .background }
 
-    @Parameter(title: "Lane", default: "Swift concurrency")
+    @Parameter(title: LocalizedStringResource("Lane", comment: "Shortcuts parameter of Scout Today's New Writers: which lane to read."), default: "Swift concurrency")
     var lane: String
 
     @MainActor
@@ -69,14 +69,14 @@ struct ScoutTodayIntent: AppIntent {
         snapshot.save()
         let spoken = snapshot.rows.first.map { "\(snapshot.total) writers for \(snapshot.lane). Top match: \($0.name)." }
             ?? "No new writers for \(snapshot.lane) right now."
-        return .result(dialog: IntentDialog(full: "\(spoken)", supporting: "Today's writers."),
+        return .result(dialog: IntentDialog(full: LocalizedStringResource("\(spoken)", comment: "Siri dialog after Scout Today's New Writers. The placeholder is the spoken summary the app composed (count, lane and top writer)."), supporting: LocalizedStringResource("Today's writers.", comment: "Short Siri dialog shown beside the Scout card after Scout Today's New Writers.")),
                        snippetIntent: DeckSnippetIntent())
     }
 }
 
 struct ShowShortlistIntent: AppIntent {
-    static let title: LocalizedStringResource = "Show My Shortlist"
-    static let description = IntentDescription("Open the writers you shortlisted.")
+    static let title: LocalizedStringResource = LocalizedStringResource("Show My Shortlist", comment: "Shortcuts and Siri action name: open the Shortlist tab.")
+    static let description = IntentDescription(LocalizedStringResource("Open the writers you shortlisted.", comment: "Shortcuts description of the Show My Shortlist action."))
     static var supportedModes: IntentModes { .foreground(.immediate) }
 
     @MainActor
@@ -85,14 +85,14 @@ struct ShowShortlistIntent: AppIntent {
         let shortlist = Verdict.shortlist.rawValue
         let count = (try? ScoutStore.container.mainContext.fetchCount(
             FetchDescriptor<Decision>(predicate: #Predicate { $0.verdictRaw == shortlist }))) ?? 0
-        return .result(dialog: "\(count) writers on your shortlist.")
+        return .result(dialog: IntentDialog(LocalizedStringResource("\(count) writers on your shortlist.", comment: "Siri reply to Show My Shortlist. %lld is the number of shortlisted writers.")))
     }
 }
 
 // MARK: Snippet intent
 
 struct DeckSnippetIntent: SnippetIntent {
-    static let title: LocalizedStringResource = "Scout Card"
+    static let title: LocalizedStringResource = LocalizedStringResource("Scout Card", comment: "Internal name of the snippet intent that draws the Scout card in Siri; hidden from Shortcuts.")
     static var isDiscoverable: Bool { false }
 
     @MainActor
@@ -110,7 +110,7 @@ struct DeckSnippetIntent: SnippetIntent {
 // MARK: Control intents
 
 struct OpenDeckIntent: AppIntent {
-    static let title: LocalizedStringResource = "Open Deck"
+    static let title: LocalizedStringResource = LocalizedStringResource("Open Deck", comment: "Name of the Open deck button's intent on the Siri card; hidden from Shortcuts.")
     static var supportedModes: IntentModes { .foreground(.immediate) }
     static var isDiscoverable: Bool { false }
 
@@ -122,13 +122,13 @@ struct OpenDeckIntent: AppIntent {
 }
 
 struct ShortlistAllIntent: AppIntent {
-    static let title: LocalizedStringResource = "Shortlist All"
+    static let title: LocalizedStringResource = LocalizedStringResource("Shortlist All", comment: "Name of the Shortlist all button's intent on the Siri card; hidden from Shortcuts.")
     static var supportedModes: IntentModes { .background }
     static var isDiscoverable: Bool { false }
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
-        guard let snapshot = SiriDeckSnapshot.load() else { return .result(dialog: "Nothing to shortlist.") }
+        guard let snapshot = SiriDeckSnapshot.load() else { return .result(dialog: IntentDialog(LocalizedStringResource("Nothing to shortlist.", comment: "Siri reply to Shortlist all when no Scout card was shown first."))) }
         let context = ScoutStore.container.mainContext
         let decided = Set(((try? context.fetch(FetchDescriptor<Decision>())) ?? []).map(\.authorKey))
         var added = 0
@@ -139,7 +139,7 @@ struct ShortlistAllIntent: AppIntent {
             added += 1
         }
         try? context.save()
-        return .result(dialog: added == 1 ? "Shortlisted one writer." : "Shortlisted \(added) writers.")
+        return .result(dialog: added == 1 ? IntentDialog(LocalizedStringResource("Shortlisted one writer.", comment: "Siri reply to Shortlist all when exactly one writer was added.")) : IntentDialog(LocalizedStringResource("Shortlisted \(added) writers.", comment: "Siri reply to Shortlist all. %lld is how many writers were added (never 1).")))
     }
 }
 
@@ -150,17 +150,17 @@ struct ScoutShortcuts: AppShortcutsProvider {
         AppShortcut(intent: ScoutTodayIntent(),
                     phrases: ["Scout today's new writers in \(.applicationName)",
                               "Find new writers in \(.applicationName)"],
-                    shortTitle: "Today's Writers", systemImageName: "rectangle.stack")
+                    shortTitle: LocalizedStringResource("Today's Writers", comment: "Short title of the Scout Today's New Writers shortcut in the Shortcuts app and Spotlight."), systemImageName: "rectangle.stack")
         AppShortcut(intent: ShowShortlistIntent(),
                     phrases: ["Show my shortlist in \(.applicationName)", "Open my \(.applicationName) shortlist"],
-                    shortTitle: "Shortlist", systemImageName: "checkmark.circle")
+                    shortTitle: LocalizedStringResource("Shortlist", comment: "Short title of the Show My Shortlist shortcut in the Shortcuts app and Spotlight."), systemImageName: "checkmark.circle")
         AppShortcut(intent: CheckPublicationsIntent(),
                     phrases: ["Check programming publications in \(.applicationName)",
                               "What's new in programming publications in \(.applicationName)"],
-                    shortTitle: "Publications", systemImageName: "newspaper")
+                    shortTitle: LocalizedStringResource("Publications", comment: "Short title of the Check Programming Publications shortcut in the Shortcuts app and Spotlight."), systemImageName: "newspaper")
         AppShortcut(intent: CheckPublicationSlopIntent(),
                     phrases: ["Check \(\.$publication) for slop in \(.applicationName)",
                               "Is \(\.$publication) slop in \(.applicationName)"],
-                    shortTitle: "Slop Check", systemImageName: "chart.bar.xaxis")
+                    shortTitle: LocalizedStringResource("Slop Check", comment: "Short title of the Check a Publication for Slop shortcut in the Shortcuts app and Spotlight. Slop means low-quality, formulaic writing."), systemImageName: "chart.bar.xaxis")
     }
 }

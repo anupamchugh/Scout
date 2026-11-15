@@ -21,10 +21,10 @@ struct ScoutSiriCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("SCOUT · \(snapshot.lane.uppercased())")
+            Text("SCOUT · \(snapshot.lane.uppercased())", comment: "Siri card header in capitals. %@ is the lane name, also in capitals.")
                 .font(.system(size: 11, weight: .medium, design: .monospaced))
                 .foregroundStyle(accent)
-            Text(snapshot.rows.isEmpty ? "No new writers yet" : "\(snapshot.total) writers today")
+            Text(snapshot.rows.isEmpty ? LocalizedStringResource("No new writers yet", comment: "Siri card title when the lane has no new writers.") : LocalizedStringResource("\(snapshot.total) writers today", comment: "Siri card title. %lld is how many writers matched the lane today."))
                 .font(.system(size: 28, weight: .semibold))
                 .foregroundStyle(ink)
 
@@ -36,18 +36,18 @@ struct ScoutSiriCard: View {
                             Image(systemName: "checkmark").font(.system(size: 11, weight: .bold)).foregroundStyle(ink)
                         }
                         Spacer()
-                        Text("\(row.score)").font(.system(size: 16, design: .monospaced)).foregroundStyle(ink)
-                        Text("MATCH").font(.system(size: 11, design: .monospaced)).foregroundStyle(secondary)
+                        Text("\(row.score)", comment: "Siri card: a writer's match score. Usually left as is.").font(.system(size: 16, design: .monospaced)).foregroundStyle(ink)
+                        Text("MATCH", comment: "Siri card: small capitals label after each writer's match score.").font(.system(size: 11, design: .monospaced)).foregroundStyle(secondary)
                     }
                 }
             }
 
             if !snapshot.rows.isEmpty {
                 HStack(spacing: 10) {
-                    Button(intent: OpenDeckIntent()) { Text("Open deck").frame(maxWidth: .infinity) }
+                    Button(intent: OpenDeckIntent()) { Text("Open deck", comment: "Siri card button that opens Scout on the Today deck.").frame(maxWidth: .infinity) }
                         .buttonStyle(.bordered)
                         .tint(ink)
-                    Button(intent: ShortlistAllIntent()) { Text("Shortlist all").frame(maxWidth: .infinity) }
+                    Button(intent: ShortlistAllIntent()) { Text("Shortlist all", comment: "Siri card button that shortlists every writer shown on the card.").frame(maxWidth: .infinity) }
                         .buttonStyle(.borderedProminent)
                         .tint(ink)
                 }

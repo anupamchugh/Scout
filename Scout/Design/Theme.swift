@@ -157,7 +157,7 @@ struct AskButton: View {
                 .frame(width: 36, height: 36)
         }
         .glassEffect(.regular.interactive(), in: .circle)
-        .accessibilityLabel("Ask Apple Intelligence")
+        .accessibilityLabel(Text("Ask Apple Intelligence", comment: "VoiceOver label for the sparkles button on a card that opens Ask about this writer or story."))
         .accessibilityIdentifier("card.ask")
     }
 }
@@ -169,8 +169,8 @@ struct SiteLine: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 6) {
-                MonoLabel("Site says")
-                Text("RSS ✓ · llms.txt ✓").font(.caption2.monospaced()).foregroundStyle(Color.scoutGreen)
+                MonoLabel(LocalizedStringResource("Site says", comment: "Card label before a summary taken from the writer's site (its llms.txt file)."))
+                Text("RSS ✓ · llms.txt ✓", comment: "Card badge: the writer's site has an RSS feed and an llms.txt file. Technical names, not translated.").font(.caption2.monospaced()).foregroundStyle(Color.scoutGreen)
             }
             if !site.summary.isEmpty {
                 Text(verbatim: site.summary).font(.footnote).foregroundStyle(Color.inkSecondary).lineLimit(2)

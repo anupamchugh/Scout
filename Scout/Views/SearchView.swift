@@ -67,7 +67,7 @@ struct SearchView: View {
                     NavigationLink {
                         TagCatalogView { picked in tag = picked }
                     } label: {
-                        Label("Every tag Scout has seen", systemImage: "tag")
+                        Label(LocalizedStringResource("Every tag Scout has seen", comment: "Search screen row that opens the tag catalog."), systemImage: "tag")
                     }
                     .accessibilityIdentifier("search.catalog")
                 }
@@ -82,17 +82,17 @@ struct SearchView: View {
                                     .font(.caption).foregroundStyle(Color.inkSecondary)
                             }
                             Spacer()
-                            Text("\(result.score)")
+                            Text("\(result.score)", comment: "Search result row: the writer's match score. Usually left as is.")
                                 .font(.title3.monospacedDigit().weight(.semibold))
                                 .foregroundStyle(Color.scoutGreen)
                         }
                         .accessibilityElement(children: .combine)
                     }
                 } header: {
-                    MonoLabel("Sorted by match · code decides the order")
+                    MonoLabel(LocalizedStringResource("Sorted by match · code decides the order", comment: "Search screen: section header above results; code, not the model, orders them."))
                 }
                 if !spotlightHits.isEmpty {
-                    Section { ForEach(spotlightHits, id: \.self) { Text($0) } } header: { MonoLabel("From Spotlight · shortlisted") }
+                    Section { ForEach(spotlightHits, id: \.self) { Text($0) } } header: { MonoLabel(LocalizedStringResource("From Spotlight · shortlisted", comment: "Search screen: section header above shortlisted writers found through Spotlight.")) }
                 }
                 Section { pitchDropZone.listRowBackground(Color.clear).listRowInsets(EdgeInsets()) }
                 if !pitches.isEmpty {
@@ -102,19 +102,19 @@ struct SearchView: View {
                                 Text(pitch.title).font(.headline)
                                 Text(verbatim: pitch.summary).font(.subheadline).foregroundStyle(Color.inkSecondary)
                                 if let handle = pitch.handle {
-                                    Text(pitch.linkedAuthorKey == nil ? "@\(handle) · not seen in feeds yet" : "@\(handle) · matched to a known writer")
+                                    Text(pitch.linkedAuthorKey == nil ? LocalizedStringResource("@\(handle) · not seen in feeds yet", comment: "Search screen, imported pitch row. %@ is the writer's handle; Scout has no posts from them yet.") : LocalizedStringResource("@\(handle) · matched to a known writer", comment: "Search screen, imported pitch row. %@ is the writer's handle, matched to a writer Scout already stores."))
                                         .font(.caption).foregroundStyle(Color.scoutBlue)
                                 }
                             }
                         }
                         .onDelete { $0.map { pitches[$0] }.forEach(context.delete) }
-                    } header: { MonoLabel("Pitches") }
+                    } header: { MonoLabel(LocalizedStringResource("Pitches", comment: "Search screen: section header above imported pitches.")) }
                 }
             }
             .scrollContentBackground(.hidden)
             .background(Color.paper)
-            .navigationTitle("Search")
-            .searchable(text: $query, prompt: "Ask in your own words")
+            .navigationTitle(LocalizedStringResource("Search", comment: "Navigation title of the Search screen."))
+            .searchable(text: $query, prompt: LocalizedStringResource("Ask in your own words", comment: "Search screen: placeholder of the search field, which takes natural language."))
             .task(id: navigator.pendingSearch) {
                 if let term = navigator.pendingSearch {
                     navigator.pendingSearch = nil
@@ -134,29 +134,29 @@ struct SearchView: View {
                 FilterCapsule(title: "Last 7 days", isOn: $lastSevenDays)
                 FilterCapsule(title: "2+ posts", isOn: $twoPlusPosts)
                 Menu {
-                    Button("Any tag") { tag = nil }
+                    Button(LocalizedStringResource("Any tag", comment: "Search filter menu item that clears the tag filter.")) { tag = nil }
                     ForEach(tagOptions, id: \.self) { slug in Button(slug) { tag = slug } }
                 } label: {
                     FilterCapsuleLabel(title: tag ?? "Tags", isOn: tag != nil)
                 }
                 Menu {
-                    Picker("Matching lane tags", selection: $minMatchingTags) {
-                        Text("Any").tag(0)
-                        ForEach(1...3, id: \.self) { Text("\($0)+ lane tags").tag($0) }
+                    Picker(LocalizedStringResource("Matching lane tags", comment: "Search filter: picker label for the minimum number of lane tags a post must carry."), selection: $minMatchingTags) {
+                        Text("Any", comment: "Search filter option: no minimum number of matching lane tags.").tag(0)
+                        ForEach(1...3, id: \.self) { Text("\($0)+ lane tags", comment: "Search filter option. %lld is the minimum number of lane tags a post must carry (1 to 3).").tag($0) }
                     }
                 } label: {
                     FilterCapsuleLabel(title: minMatchingTags == 0 ? "Lane tags" : "\(minMatchingTags)+ lane tags", isOn: minMatchingTags > 0)
                 }
                 Menu {
-                    Picker("Surfaced by", selection: $minLanes) {
-                        Text("Any").tag(0)
-                        ForEach(1...3, id: \.self) { Text("\($0)+ lanes").tag($0) }
+                    Picker(LocalizedStringResource("Surfaced by", comment: "Search filter: picker label for the minimum number of your lanes that found the post."), selection: $minLanes) {
+                        Text("Any", comment: "Search filter option: no minimum number of lanes.").tag(0)
+                        ForEach(1...3, id: \.self) { Text("\($0)+ lanes", comment: "Search filter option. %lld is the minimum number of your lanes that found the post (1 to 3).").tag($0) }
                     }
                 } label: {
                     FilterCapsuleLabel(title: minLanes == 0 ? "Lanes" : "Surfaced by \(minLanes)+", isOn: minLanes > 0)
                 }
                 Menu {
-                    Button("Any writer") { writer = nil }
+                    Button(LocalizedStringResource("Any writer", comment: "Search filter menu item that clears the writer filter.")) { writer = nil }
                     ForEach(writerOptions, id: \.key) { option in Button(option.name) { writer = option.key } }
                 } label: {
                     FilterCapsuleLabel(title: writerOptions.first { $0.key == writer }?.name ?? "Writer", isOn: writer != nil)
@@ -172,7 +172,7 @@ struct SearchView: View {
         Button { importing = true } label: {
             VStack(spacing: 6) {
                 Image(systemName: "doc.viewfinder").font(.title2)
-                Text("Import a pitch").font(.headline)
+                Text("Import a pitch", comment: "Search screen drop zone title: import a pitch from a PDF or screenshot.").font(.headline)
                 Text(pitchStatus ?? "PDF or screenshot · read on device").font(.caption).foregroundStyle(Color.inkSecondary)
             }
             .foregroundStyle(Color.ink)
@@ -255,7 +255,7 @@ struct SearchView: View {
     // MARK: Pitches
 
     private func importPitch(_ url: URL) async {
-        pitchStatus = String(localized: "Reading on device…")
+        pitchStatus = String(localized: "Reading on device…", comment: "Search screen drop zone status while a pitch file is read on device.")
         do {
             let facts = try await PitchReader.read(url)
             var summary = String(facts.text.prefix(180))
@@ -270,7 +270,7 @@ struct SearchView: View {
             try? context.save()
             pitchStatus = nil
         } catch {
-            pitchStatus = String(localized: "Couldn't read text from that file.")
+            pitchStatus = String(localized: "Couldn't read text from that file.", comment: "Search screen drop zone status when no text could be read from the pitch file.")
         }
     }
 }
