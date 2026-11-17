@@ -47,6 +47,7 @@ struct ReaderView: View {
     var askSubject: AskSubject?
     @State private var asking: AskSubject?
     @Environment(ScoutModel.self) private var model
+    @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var colorScheme
     #if os(macOS)
@@ -56,6 +57,8 @@ struct ReaderView: View {
     @State private var markdown: String?
     @State private var loading = true
     @State private var showsSafari = false
+    @State private var loadingMetrics = false
+    @State private var metricStatus: String?
 
     init(guid: String, askSubject: AskSubject? = nil) {
         self.guid = guid
@@ -74,6 +77,18 @@ struct ReaderView: View {
                             Text(post.handle.map { "\(post.authorName) · @\($0)" } ?? post.authorName).font(.subheadline.weight(.medium))
                             Spacer()
                             if let minutes = post.readingMinutes { Text("\(minutes) min read").font(.caption).foregroundStyle(Color.inkSecondary) }
+                        }
+                        if mediumReference(post) != nil {
+                            HStack {
+                                Button(loadingMetrics ? "Reading metrics…" : "Refresh Medium metrics") {
+                                    Task { await refreshMetrics(post) }
+                                }.disabled(loadingMetrics)
+                                if let claps = post.mediumClaps { Text("\(claps) claps").font(.caption) }
+                                if let minutes = post.mediumReadingMinutes { Text(String(format: "%.1f min", minutes)).font(.caption) }
+                                if let words = post.mediumWordCount { Text("\(words) words").font(.caption) }
+                            }
+                            if let metricStatus { Text(metricStatus).font(.caption).foregroundStyle(Color.inkSecondary) }
+                            if let checked = post.mediumMetadataObservedAt { Text("Medium story JSON · checked \(checked.formatted())").font(.caption).foregroundStyle(Color.inkSecondary) }
                         }
                         Divider()
                         if let markdown {
@@ -117,6 +132,25 @@ struct ReaderView: View {
                 loading = false
             }
         }
+    }
+
+    private func mediumReference(_ post: StoredPost) -> String? {
+        if MediumStoryMetadataLoader.storyID(post.guid) != nil { return post.guid }
+        if MediumStoryMetadataLoader.storyID(post.link) != nil { return post.link }
+        return nil
+    }
+
+    private func refreshMetrics(_ post: StoredPost) async {
+        guard !loadingMetrics, let source = mediumReference(post) else { return }
+        loadingMetrics = true; defer { loadingMetrics = false }
+        do {
+            let result = try await MediumStoryMetadataLoader().fetch(link: source)
+            post.mediumClaps = result.claps; post.mediumReadingMinutes = result.readingMinutes
+            post.mediumWordCount = result.wordCount; post.mediumMetadataSource = "Medium story JSON"
+            post.mediumMetadataObservedAt = result.observedAt
+            try modelContext.save()
+            metricStatus = "Medium metadata refreshed. Missing values remain unavailable."
+        } catch { metricStatus = "Couldn’t refresh Medium metadata: \(error.localizedDescription)" }
     }
 
     private func readOnMedium(_ message: String) -> some View {
