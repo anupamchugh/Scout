@@ -34,7 +34,7 @@ struct ShortlistView: View {
                 if !stories.isEmpty {
                     Section {
                         ForEach(stories) { StoryPickRow(pick: $0) }
-                    } header: { MonoLabel("Stories") }
+                    } header: { MonoLabel(LocalizedStringResource("Stories", comment: "Shortlist screen: section header above the stories you kept.")) }
                 }
                 if let issue = issues.first {
                     Section {
@@ -43,13 +43,13 @@ struct ShortlistView: View {
                         } label: {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(issue.title).font(.headline).foregroundStyle(Color.ink)
-                                Text(issue.entries.count == 1 ? "1 post" : "\(issue.entries.count) posts")
+                                Text(issue.entries.count == 1 ? LocalizedStringResource("1 post", comment: "Shortlist screen, next issue row: the issue holds one post.") : LocalizedStringResource("\(issue.entries.count) posts", comment: "Shortlist screen, next issue row. %lld is how many posts the issue holds (never 1)."))
                                     .font(.subheadline).foregroundStyle(Color.inkSecondary)
                             }
                         }
                         .accessibilityIdentifier("shortlist.issue")
                     } header: {
-                        MonoLabel("\(issue.title) · next issue")
+                        MonoLabel(LocalizedStringResource("\(issue.title) · next issue", comment: "Shortlist screen: section header for the next newsletter issue. %@ is the issue's title."))
                     }
                 }
             }
@@ -57,26 +57,26 @@ struct ShortlistView: View {
             .background(Color.paper)
             .overlay {
                 if shortlisted.isEmpty && stories.isEmpty && (issues.first?.entries.isEmpty ?? true) {
-                    ContentUnavailableView("Nobody shortlisted yet", systemImage: "checkmark.circle",
-                                           description: Text("Swipe right on a writer in Today."))
+                    ContentUnavailableView(LocalizedStringResource("Nobody shortlisted yet", comment: "Shortlist screen empty state title."), systemImage: "checkmark.circle",
+                                           description: Text("Swipe right on a writer in Today.", comment: "Shortlist screen empty state description: how to shortlist someone."))
                 }
             }
-            .navigationTitle("Shortlist")
+            .navigationTitle(LocalizedStringResource("Shortlist", comment: "Navigation title of the Shortlist screen."))
             .navigationDestination(isPresented: $showsIssue) {
                 if let issue = issues.first { IssueEditorView(issue: issue) }
             }
             .toolbar {
                 if !issues.isEmpty {
                     ToolbarItem {
-                        Button("Issue", systemImage: "newspaper") { showsIssue = true }
+                        Button(LocalizedStringResource("Issue", comment: "Shortlist toolbar button that opens the next newsletter issue editor."), systemImage: "newspaper") { showsIssue = true }
                             .accessibilityIdentifier("shortlist.openIssue")
                     }
                 }
                 ToolbarItem {
-                    Menu("Export", systemImage: "square.and.arrow.up") {
-                        ShareLink("Markdown", item: ShortlistMarkdownExport(rows: rows),
-                                  preview: SharePreview("Shortlist.md"))
-                        ShareLink("CSV", item: ShortlistCSVExport(rows: rows), preview: SharePreview("Shortlist.csv"))
+                    Menu(LocalizedStringResource("Export", comment: "Shortlist toolbar menu for exporting the shortlist as a file."), systemImage: "square.and.arrow.up") {
+                        ShareLink(LocalizedStringResource("Markdown", comment: "Shortlist Export menu item: share the shortlist as a Markdown file. Technical name, usually not translated."), item: ShortlistMarkdownExport(rows: rows),
+                                  preview: SharePreview(LocalizedStringResource("Shortlist.md", comment: "File name shown in the share sheet preview for the Markdown shortlist export. Not translated.")))
+                        ShareLink(LocalizedStringResource("CSV", comment: "Shortlist Export menu item: share the shortlist as a CSV spreadsheet file. Technical name, not translated."), item: ShortlistCSVExport(rows: rows), preview: SharePreview(LocalizedStringResource("Shortlist.csv", comment: "File name shown in the share sheet preview for the CSV shortlist export. Not translated.")))
                     }
                     .disabled(rows.isEmpty)
                 }
@@ -97,15 +97,15 @@ struct ShortlistRowView: View {
             HStack(alignment: .firstTextBaseline) {
                 Text(decision.authorName).font(.headline).foregroundStyle(Color.ink)
                 if let handle = decision.handle {
-                    Text("@\(handle)").font(.subheadline).foregroundStyle(Color.inkSecondary)
+                    Text("@\(handle)", comment: "A writer's Medium handle after an @ sign. %@ is the handle. Not translated.").font(.subheadline).foregroundStyle(Color.inkSecondary)
                 }
                 Spacer()
-                Text("\(decision.score)").font(.subheadline.monospacedDigit()).foregroundStyle(Color.scoutGreen)
+                Text("\(decision.score)", comment: "Shortlist row: the writer's match score. Usually left as is.").font(.subheadline.monospacedDigit()).foregroundStyle(Color.scoutGreen)
             }
             Text(decision.bestPostTitle).font(.subheadline).foregroundStyle(Color.inkSecondary).lineLimit(2)
 
             ZStack(alignment: .topLeading) {
-                TextField("Outreach note", text: $decision.note, axis: .vertical)
+                TextField(LocalizedStringResource("Outreach note", comment: "Shortlist row: placeholder of the editable outreach note to this writer."), text: $decision.note, axis: .vertical)
                     .font(.callout)
                     .lineLimit(2...10)
                     .padding(10)
@@ -114,16 +114,16 @@ struct ShortlistRowView: View {
             }
 
             HStack(spacing: 10) {
-                Button(copied ? "Copied" : "Copy note", systemImage: copied ? "checkmark" : "doc.on.doc") {
+                Button(copied ? LocalizedStringResource("Copied", comment: "Shortlist row button title after the outreach note was copied.") : LocalizedStringResource("Copy note", comment: "Shortlist row button that copies the outreach note."), systemImage: copied ? "checkmark" : "doc.on.doc") {
                     Pasteboard.copy(decision.note + "\n\n" + decision.bestPostLink)
                     copied = true
                 }
                 .disabled(decision.note.isEmpty)
-                Button("Open post", systemImage: "safari") {
+                Button(LocalizedStringResource("Open post", comment: "Shortlist row button that opens the writer's best post in the browser."), systemImage: "safari") {
                     if let url = URL(string: decision.bestPostLink) { openURL(url) }
                 }
                 Spacer()
-                Button("Draft", systemImage: "sparkles") { Task { await draft() } }
+                Button(LocalizedStringResource("Draft", comment: "Shortlist row button: Apple Intelligence drafts an outreach note on device."), systemImage: "sparkles") { Task { await draft() } }
                     .labelStyle(.iconOnly)
                     .disabled(isDrafting)
             }
@@ -134,7 +134,7 @@ struct ShortlistRowView: View {
         }
         .padding(.vertical, 6)
         .swipeActions {
-            Button("Remove", systemImage: "arrow.uturn.backward", role: .destructive) { model.undo(decision) }
+            Button(LocalizedStringResource("Remove", comment: "Shortlist row swipe action that takes the writer off the shortlist."), systemImage: "arrow.uturn.backward", role: .destructive) { model.undo(decision) }
         }
         .task(id: decision.authorKey) { if decision.note.isEmpty { await draft() } }
     }
@@ -168,8 +168,8 @@ struct StoryPickRow: View {
                 .font(.subheadline).foregroundStyle(Color.inkSecondary)
             FlowLayout { ForEach(pick.tags, id: \.self) { TagChip(text: $0) } }
             HStack(spacing: 10) {
-                Button("Open post", systemImage: "safari") { if let url = URL(string: pick.link) { openURL(url) } }
-                Button(writerDecisions.isEmpty ? "Shortlist writer" : "Writer shortlisted",
+                Button(LocalizedStringResource("Open post", comment: "Shortlisted story row button that opens the post in the browser."), systemImage: "safari") { if let url = URL(string: pick.link) { openURL(url) } }
+                Button(writerDecisions.isEmpty ? LocalizedStringResource("Shortlist writer", comment: "Shortlisted story row button that also shortlists the story's writer.") : LocalizedStringResource("Writer shortlisted", comment: "Shortlisted story row button title once the story's writer is on the shortlist."),
                        systemImage: writerDecisions.isEmpty ? "person.badge.plus" : "checkmark") { model.shortlistWriter(of: pick) }
                     .disabled(!writerDecisions.isEmpty)
             }
@@ -180,7 +180,7 @@ struct StoryPickRow: View {
         }
         .padding(.vertical, 6)
         .swipeActions {
-            Button("Remove", systemImage: "arrow.uturn.backward", role: .destructive) { model.undoStory(pick) }
+            Button(LocalizedStringResource("Remove", comment: "Shortlisted story row swipe action that takes the story off the shortlist."), systemImage: "arrow.uturn.backward", role: .destructive) { model.undoStory(pick) }
         }
     }
 }

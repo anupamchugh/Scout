@@ -49,7 +49,7 @@ final class CompareRun {
                 }
                 if isA { sideA = side } else { sideB = side }
             } catch {
-                failure = String(localized: "Couldn’t read \(choice.name): \(error.localizedDescription)")
+                failure = String(localized: "Couldn’t read \(choice.name): \(error.localizedDescription)", comment: "Compare screen error. The first placeholder is the publication name, the second is the system's error message.")
                 return
             }
         }
@@ -83,7 +83,7 @@ struct CompareView: View {
                     if compare.sideA != nil || compare.sideB != nil {
                         results
                     } else if !compare.running {
-                        Text("Scout reads each publication’s latest posts with Apple Intelligence on this device, using one rubric for every writer: clarity, depth, evidence and originality. Counts, shares and averages are computed in code.")
+                        Text("Scout reads each publication’s latest posts with Apple Intelligence on this device, using one rubric for every writer: clarity, depth, evidence and originality. Counts, shares and averages are computed in code.", comment: "Compare screen intro: explains how publications are judged and what code computes.")
                             .font(.subheadline).foregroundStyle(Color.inkSecondary)
                     }
                 }
@@ -91,7 +91,7 @@ struct CompareView: View {
                 .frame(maxWidth: 900, alignment: .leading)
             }
             .background(Color.paper)
-            .navigationTitle("Compare")
+            .navigationTitle(LocalizedStringResource("Compare", comment: "Navigation title of the Compare screen, which compares two publications."))
             .task(id: navigator.pendingCompare.map { "\($0.first.key)|\($0.second.key)" }) {
                 if let request = navigator.pendingCompare {
                     navigator.pendingCompare = nil
@@ -111,8 +111,8 @@ struct CompareView: View {
 
     private var pickers: some View {
         ViewThatFits(in: .horizontal) {
-            HStack(spacing: 12) { picker("First", $compare.a); picker("Second", $compare.b) }
-            VStack(spacing: 12) { picker("First", $compare.a); picker("Second", $compare.b) }
+            HStack(spacing: 12) { picker(LocalizedStringResource("First", comment: "Compare screen: label of the picker for the first publication."), $compare.a); picker(LocalizedStringResource("Second", comment: "Compare screen: label of the picker for the second publication."), $compare.b) }
+            VStack(spacing: 12) { picker(LocalizedStringResource("First", comment: "Compare screen, narrow layout: label of the picker for the first publication."), $compare.a); picker(LocalizedStringResource("Second", comment: "Compare screen, narrow layout: label of the picker for the second publication."), $compare.b) }
         }
     }
 
@@ -131,7 +131,7 @@ struct CompareView: View {
             ForEach([a, b], id: \.choice.key) { side in
                 if let story = side.topStory { TopStoryCard(side: side, story: story) }
             }
-            Text("A feed carries about ten recent posts, so each side describes those posts only. Member-only posts show a preview and are not judged. The rubric has not been measured against an editor’s decisions; these are patterns, not verdicts.")
+            Text("A feed carries about ten recent posts, so each side describes those posts only. Member-only posts show a preview and are not judged. The rubric has not been measured against an editor’s decisions; these are patterns, not verdicts.", comment: "Compare screen footer: limits of the comparison. Member-only posts are Medium paywalled posts.")
                 .font(.footnote).foregroundStyle(Color.inkSecondary)
         }
     }
@@ -174,7 +174,7 @@ struct PublicationPicker: View {
                 .frame(minHeight: 44)
                 .background(Color.card, in: .rect(cornerRadius: 12))
             }
-            TextField("Or a Medium publication or feed link", text: $custom)
+            TextField(LocalizedStringResource("Or a Medium publication or feed link", comment: "Compare screen: placeholder of the field for any other Medium publication name or feed link."), text: $custom)
                 .textFieldStyle(.roundedBorder)
                 .autocorrectionDisabled()
                 .onSubmit {
@@ -212,25 +212,25 @@ struct SideCard: View {
             HStack(alignment: .firstTextBaseline) {
                 Text(side.choice.name).font(.title3.bold()).foregroundStyle(Color.ink)
                 if archived {
-                    Text("Archived").font(.caption.bold()).padding(.horizontal, 8).padding(.vertical, 3)
+                    Text("Archived", comment: "Compare screen badge: this result was loaded from a saved run, not read now.").font(.caption.bold()).padding(.horizontal, 8).padding(.vertical, 3)
                         .background(Color.hairline, in: .capsule)
                 }
             }
-            Text("\(side.stories.count) posts · \(side.writers) writers · \(dates)")
+            Text("\(side.stories.count) posts · \(side.writers) writers · \(dates)", comment: "Compare screen, one publication's summary. The first placeholder is the number of posts, the second the number of writers, the third the date range.")
                 .font(.subheadline).foregroundStyle(Color.inkSecondary)
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(decimal(side.score)).font(.system(size: 44, weight: .heavy)).foregroundStyle(Color.scoutGreen)
-                Text("/ 3 writing score").font(.subheadline.weight(.semibold)).foregroundStyle(Color.inkSecondary)
+                Text("/ 3 writing score", comment: "Compare screen: follows the average writing score, which is out of 3.").font(.subheadline.weight(.semibold)).foregroundStyle(Color.inkSecondary)
             }
             Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 6) {
                 GridRow {
-                    stat("Judged", "\(side.scored) of \(side.stories.count)")
-                    stat("Depth strong", percent(side.depthStrong))
-                    stat("Evidence strong", percent(side.evidenceStrong))
+                    stat(LocalizedStringResource("Judged", comment: "Compare screen stat label: how many posts the model judged, shown as X of Y."), "\(side.scored) of \(side.stories.count)")
+                    stat(LocalizedStringResource("Depth strong", comment: "Compare screen stat label: share of posts rated strong on depth."), percent(side.depthStrong))
+                    stat(LocalizedStringResource("Evidence strong", comment: "Compare screen stat label: share of posts rated strong on evidence."), percent(side.evidenceStrong))
                 }
             }
             if side.previewOnly > 0 || side.flagged > 0 {
-                Text("\(side.previewOnly) member-only previews not judged · ^[\(side.flagged) read](inflect: true) flagged by the checker")
+                Text("\(side.previewOnly) member-only previews not judged · ^[\(side.flagged) read](inflect: true) flagged by the checker", comment: "Compare screen note. The first placeholder is how many paywalled previews were skipped, the second how many judged posts the checker flagged; the word read agrees with that number.")
                     .font(.caption).foregroundStyle(Color.inkSecondary)
             }
         }
@@ -239,7 +239,7 @@ struct SideCard: View {
         .background(Color.card, in: .rect(cornerRadius: 20))
     }
 
-    private func stat(_ title: LocalizedStringKey, _ value: String) -> some View {
+    private func stat(_ title: LocalizedStringResource, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title).font(.caption).foregroundStyle(Color.inkSecondary)
             Text(value).font(.headline).foregroundStyle(Color.ink)
@@ -253,19 +253,19 @@ struct SignalsTable: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            MonoLabel("Packaging and voice · counted in code")
+            MonoLabel(LocalizedStringResource("Packaging and voice · counted in code", comment: "Compare screen: section header above title and phrase signals counted in code."))
             Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 10) {
                 GridRow {
-                    Text("Signal").font(.caption.weight(.semibold)).foregroundStyle(Color.inkSecondary)
+                    Text("Signal", comment: "Compare screen table: column header above the names of the signals.").font(.caption.weight(.semibold)).foregroundStyle(Color.inkSecondary)
                     Text(a.choice.name).font(.caption.weight(.semibold)).foregroundStyle(Color.inkSecondary)
                     Text(b.choice.name).font(.caption.weight(.semibold)).foregroundStyle(Color.inkSecondary)
                 }
-                row("“Topic: subtitle” titles", percent(a.colonTitles), percent(b.colonTitles))
-                row("Titles in a repeated template", percent(a.templatedShare), percent(b.templatedShare))
-                row("Top writer’s share", percent(a.topWriterShare), percent(b.topWriterShare))
-                row("Stock phrases per 1,000 words", decimal(a.stockPerThousand), decimal(b.stockPerThousand))
-                row("“Not X, but Y” per 1,000 words", decimal(a.reframesPerThousand), decimal(b.reframesPerThousand))
-                row("Posts with assistant phrases", "\(a.assistantStories)", "\(b.assistantStories)")
+                row(LocalizedStringResource("“Topic: subtitle” titles", comment: "Compare screen table row: share of titles shaped like Topic: subtitle."), percent(a.colonTitles), percent(b.colonTitles))
+                row(LocalizedStringResource("Titles in a repeated template", comment: "Compare screen table row: share of titles that follow a repeated template."), percent(a.templatedShare), percent(b.templatedShare))
+                row(LocalizedStringResource("Top writer’s share", comment: "Compare screen table row: share of posts by the publication's most frequent writer."), percent(a.topWriterShare), percent(b.topWriterShare))
+                row(LocalizedStringResource("Stock phrases per 1,000 words", comment: "Compare screen table row: stock phrases per thousand words."), decimal(a.stockPerThousand), decimal(b.stockPerThousand))
+                row(LocalizedStringResource("“Not X, but Y” per 1,000 words", comment: "Compare screen table row: “It's not X, it's Y” style reframes per thousand words."), decimal(a.reframesPerThousand), decimal(b.reframesPerThousand))
+                row(LocalizedStringResource("Posts with assistant phrases", comment: "Compare screen table row: posts containing phrases typical of AI assistants."), "\(a.assistantStories)", "\(b.assistantStories)")
             }
         }
         .padding(18)
@@ -273,7 +273,7 @@ struct SignalsTable: View {
         .background(Color.card, in: .rect(cornerRadius: 20))
     }
 
-    private func row(_ title: LocalizedStringKey, _ left: String, _ right: String) -> some View {
+    private func row(_ title: LocalizedStringResource, _ left: String, _ right: String) -> some View {
         GridRow {
             Text(title).font(.subheadline).foregroundStyle(Color.ink)
             Text(left).font(.subheadline.bold()).monospacedDigit()
@@ -288,7 +288,7 @@ struct TopStoryCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            MonoLabel("Top read · \(side.choice.name) · \(decimal(story.verdict.score))")
+            MonoLabel(LocalizedStringResource("Top read · \(side.choice.name) · \(decimal(story.verdict.score))", comment: "Compare screen: label above the best post. The first placeholder is the publication name, the second its score."))
             if let url = URL(string: story.link) {
                 Link(destination: url) { Text(story.title).font(.headline).multilineTextAlignment(.leading) }
             } else {
@@ -297,14 +297,14 @@ struct TopStoryCard: View {
             Text(story.writer).font(.subheadline).foregroundStyle(Color.inkSecondary)
             if let critique = story.verdict.critique {
                 VStack(alignment: .leading, spacing: 4) {
-                    MonoLabel("Quote · found in article")
-                    Text("“\(critique.evidenceQuote)”").font(.subheadline)
+                    MonoLabel(LocalizedStringResource("Quote · found in article", comment: "Compare screen: label above a quote that code found in the article."))
+                    Text("“\(critique.evidenceQuote)”", comment: "Compare screen: a quote from the article in quotation marks. %@ is the quote; use your language's quotation marks.").font(.subheadline)
                 }
                 .padding(12)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(Color.paper, in: .rect(cornerRadius: 12))
                 VStack(alignment: .leading, spacing: 4) {
-                    MonoLabel("Why · on-device model")
+                    MonoLabel(LocalizedStringResource("Why · on-device model", comment: "Compare screen: label above the on-device model's reason for the score."))
                     Text(critique.reason).font(.subheadline)
                 }
             }

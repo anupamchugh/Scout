@@ -15,8 +15,8 @@ struct SiriCardStage: View {
 
     var body: some View {
         VStack(spacing: 14) {
-            Text("Rehearsal render · not real Siri").font(.caption.monospaced()).foregroundStyle(.secondary)
-            Text("\(snapshot?.total ?? 0) writers for \(snapshot?.lane ?? "…").")
+            Text(verbatim: "Rehearsal render · not real Siri").font(.caption.monospaced()).foregroundStyle(.secondary)
+            Text(verbatim: "\(snapshot?.total ?? 0) writers for \(snapshot?.lane ?? "…").")
                 .font(.headline)
             if let snapshot {
                 ScoutSiriCard(snapshot: snapshot, shortlisted: [])

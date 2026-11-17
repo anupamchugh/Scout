@@ -76,7 +76,7 @@ struct ReaderView: View {
                             Avatar(name: post.authorName, url: model.avatars[post.authorKey], size: 32)
                             Text(post.handle.map { "\(post.authorName) · @\($0)" } ?? post.authorName).font(.subheadline.weight(.medium))
                             Spacer()
-                            if let minutes = post.readingMinutes { Text("\(minutes) min read").font(.caption).foregroundStyle(Color.inkSecondary) }
+                            if let minutes = post.readingMinutes { Text("\(minutes) min read", comment: "Reader header: estimated reading time. %lld is the number of minutes.").font(.caption).foregroundStyle(Color.inkSecondary) }
                         }
                         if mediumReference(post) != nil {
                             HStack {
@@ -97,7 +97,7 @@ struct ReaderView: View {
                                 readOnMedium("This feed only carries a preview. Read the rest on Medium.")
                             }
                         } else if loading {
-                            HStack { ProgressView(); Text("Fetching the article from the writer's feed…").foregroundStyle(Color.inkSecondary) }
+                            HStack { ProgressView(); Text("Fetching the article from the writer's feed…", comment: "Reader: shown with a spinner while the full article loads from the writer's feed.").foregroundStyle(Color.inkSecondary) }
                         } else {
                             readOnMedium("This feed doesn't carry the full text.")
                         }
@@ -111,7 +111,7 @@ struct ReaderView: View {
             .navigationBarTitleDisplayMode(.inline)
             #endif
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button(LocalizedStringResource("Done", comment: "Toolbar button that closes the reader.")) { dismiss() } }
                 if let askSubject { ToolbarItem { AskButton { asking = askSubject } } }
             }
             .sheet(item: $asking) { AskSheet(subject: $0) }
@@ -156,7 +156,7 @@ struct ReaderView: View {
     private func readOnMedium(_ message: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(message).font(.callout).foregroundStyle(Color.inkSecondary)
-            Button("Open in Reader", systemImage: "book") { showsSafari = true }.buttonStyle(.borderedProminent)
+            Button(LocalizedStringResource("Open in Reader", comment: "Reader button that opens the post in Safari's reader view."), systemImage: "book") { showsSafari = true }.buttonStyle(.borderedProminent)
         }
         .padding(.top, 8)
     }
@@ -201,7 +201,7 @@ struct CodeBlockView: View {
             HStack {
                 MonoLabel(language.isEmpty ? "code" : language)
                 Spacer()
-                Button(copied ? "Copied" : "Copy", systemImage: copied ? "checkmark" : "doc.on.doc") {
+                Button(copied ? LocalizedStringResource("Copied", comment: "Code block button title in the reader after the code was copied.") : LocalizedStringResource("Copy", comment: "Code block button in the reader that copies the code."), systemImage: copied ? "checkmark" : "doc.on.doc") {
                     Pasteboard.copy(code)
                     copied = true
                 }

@@ -20,7 +20,7 @@ struct MacIssueColumn: View {
             if let issue = issues.first {
                 IssueEditorView(issue: issue)
             } else {
-                ContentUnavailableView("No issue yet", systemImage: "newspaper")
+                ContentUnavailableView(LocalizedStringResource("No issue yet", comment: "Mac issue view empty state when no newsletter issue draft exists."), systemImage: "newspaper")
             }
         }
     }
@@ -34,9 +34,9 @@ struct MacIssuePreview: View {
         var id: String { rawValue }
         var title: LocalizedStringResource {
             switch self {
-            case .preview: "Preview"
-            case .markdown: "Markdown"
-            case .html: "HTML"
+            case .preview: LocalizedStringResource("Preview", comment: "Mac issue preview: format option that shows the rendered issue.")
+            case .markdown: LocalizedStringResource("Markdown", comment: "Mac issue preview: format option that shows the issue as Markdown source. Technical name, usually not translated.")
+            case .html: LocalizedStringResource("HTML", comment: "Mac issue preview: format option that shows the issue as HTML source. Technical name, not translated.")
             }
         }
     }
@@ -60,35 +60,35 @@ struct MacIssuePreview: View {
                         }
                     }
                 } else {
-                    ContentUnavailableView("No issue yet", systemImage: "newspaper")
+                    ContentUnavailableView(LocalizedStringResource("No issue yet", comment: "Mac issue preview empty state when no newsletter issue draft exists."), systemImage: "newspaper")
                 }
             }
             .background(Color.paper)
-            .navigationTitle("Preview")
+            .navigationTitle(LocalizedStringResource("Preview", comment: "Navigation title of the Mac issue preview."))
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    Picker("Format", selection: $format) {
+                    Picker(LocalizedStringResource("Format", comment: "Mac issue preview toolbar: picker label for Preview, Markdown or HTML."), selection: $format) {
                         ForEach(Format.allCases) { Text($0.title).tag($0) }
                     }
                     .pickerStyle(.segmented)
                     .fixedSize()
                 }
                 ToolbarItem {
-                    Button(copied ? "Copied" : "Copy", systemImage: copied ? "checkmark" : "doc.on.doc") {
+                    Button(copied ? LocalizedStringResource("Copied", comment: "Mac issue preview toolbar button title after the issue was copied.") : LocalizedStringResource("Copy", comment: "Mac issue preview toolbar button that copies the issue in the chosen format."), systemImage: copied ? "checkmark" : "doc.on.doc") {
                         guard let content else { return }
                         Pasteboard.copy(format == .html ? IssueRenderer.html(content) : IssueRenderer.markdown(content))
                         copied = true
                     }
-                    .help(format == .html ? "Copy HTML" : "Copy Markdown")
+                    .help(format == .html ? LocalizedStringResource("Copy HTML", comment: "Tooltip of the Mac issue preview Copy button when the HTML format is chosen.") : LocalizedStringResource("Copy Markdown", comment: "Tooltip of the Mac issue preview Copy button when the Markdown or Preview format is chosen."))
                     .disabled(content == nil)
                 }
                 ToolbarItem {
-                    Menu("Save", systemImage: "square.and.arrow.down") {
-                        Button("Save Markdown…") { save(.markdown) }
-                        Button("Save HTML…") { save(.html) }
-                        Button("Save llms.txt…") { save(nil) }
+                    Menu(LocalizedStringResource("Save", comment: "Mac issue preview toolbar menu for saving the issue to a file."), systemImage: "square.and.arrow.down") {
+                        Button(LocalizedStringResource("Save Markdown…", comment: "Mac issue preview Save menu item: save the issue as a Markdown file.")) { save(.markdown) }
+                        Button(LocalizedStringResource("Save HTML…", comment: "Mac issue preview Save menu item: save the issue as an HTML file.")) { save(.html) }
+                        Button(LocalizedStringResource("Save llms.txt…", comment: "Mac issue preview Save menu item: save the issue as an llms.txt file. llms.txt is a file name, not translated.")) { save(nil) }
                     }
-                    .help("Save the issue to a file")
+                    .help(LocalizedStringResource("Save the issue to a file", comment: "Tooltip of the Mac issue preview Save menu."))
                     .disabled(content == nil)
                 }
             }

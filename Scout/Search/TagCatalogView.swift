@@ -24,7 +24,7 @@ struct PotentialTagsSection: View {
     var body: some View {
         Section {
             if potential.isEmpty {
-                Text("No tags seen beside this lane yet. Refresh Today or explore a tag.")
+                Text("No tags seen beside this lane yet. Refresh Today or explore a tag.", comment: "Potential tags section: shown when no other tags appeared on this lane's posts yet.")
                     .font(.footnote).foregroundStyle(Color.inkSecondary)
             } else {
                 FlowLayout(spacing: 6) {
@@ -34,7 +34,7 @@ struct PotentialTagsSection: View {
                                 FilterCapsuleLabel(title: "\(entry.tag) \(entry.together)", isOn: picked.contains(entry.tag))
                             }
                             .buttonStyle(.plain)
-                            .accessibilityLabel(Text("\(entry.tag), seen beside your lane on \(entry.together) posts"))
+                            .accessibilityLabel(Text("\(entry.tag), seen beside your lane on \(entry.together) posts", comment: "VoiceOver label of a potential tag. The first placeholder is the tag, the second is how many posts carried it beside a lane tag."))
                             Button {
                                 Task { await explore(entry.tag) }
                             } label: {
@@ -43,15 +43,15 @@ struct PotentialTagsSection: View {
                             }
                             .buttonStyle(.plain)
                             .disabled(exploring != nil)
-                            .accessibilityLabel(Text("Explore \(entry.tag)"))
+                            .accessibilityLabel(Text("Explore \(entry.tag)", comment: "VoiceOver label of the arrow button that reads a potential tag's Medium feed. %@ is the tag."))
                         }
                     }
                 }
             }
         } header: {
-            MonoLabel("Potential tags · seen beside your lane tags")
+            MonoLabel(LocalizedStringResource("Potential tags · seen beside your lane tags", comment: "Section header above tags that appeared on posts beside your lane's tags."))
         } footer: {
-            Text("The number is how many fetched posts carried that tag beside one of your lane's tags. The arrow reads that tag's feed to find more.")
+            Text("The number is how many fetched posts carried that tag beside one of your lane's tags. The arrow reads that tag's feed to find more.", comment: "Potential tags section footer: explains the number beside each tag and the arrow button.")
         }
         .task(id: "\(laneTags.sorted())|\(model.catalogVersion)") {
             potential = TagCatalogStore.potential(for: laneTags, in: context)
@@ -80,20 +80,20 @@ struct TagCatalogView: View {
         List {
             Section {
                 HStack {
-                    TextField("A Medium tag, e.g. engineering-management", text: $newTag)
+                    TextField(LocalizedStringResource("A Medium tag, e.g. engineering-management", comment: "Tag catalog: placeholder of the field for a Medium tag to explore, with an example tag that is not translated."), text: $newTag)
                         #if os(iOS)
                         .textInputAutocapitalization(.never)
                         #endif
                         .autocorrectionDisabled()
                         .onSubmit { Task { await explore() } }
                         .accessibilityIdentifier("catalog.explore.field")
-                    Button("Explore") { Task { await explore() } }
+                    Button(LocalizedStringResource("Explore", comment: "Tag catalog button that reads the typed tag's Medium feed once.")) { Task { await explore() } }
                         .disabled(slug.isEmpty)
                         .accessibilityIdentifier("catalog.explore")
                 }
                 if let status { Text(status).font(.footnote).foregroundStyle(Color.inkSecondary) }
             } footer: {
-                Text("Reads medium.com/feed/tag/… once. Every tag on those posts joins the catalog.")
+                Text("Reads medium.com/feed/tag/… once. Every tag on those posts joins the catalog.", comment: "Tag catalog footer: explains what Explore does. medium.com/feed/tag/ is a web address, not translated.")
             }
             Section {
                 ForEach(shown, id: \.tag) { entry in
@@ -106,11 +106,11 @@ struct TagCatalogView: View {
                     }
                 }
             } header: {
-                MonoLabel("\(records.count) tags seen · posts carrying each")
+                MonoLabel(LocalizedStringResource("\(records.count) tags seen · posts carrying each", comment: "Tag catalog: section header. %lld is how many tags Scout has seen; each row shows how many posts carried it."))
             }
         }
-        .searchable(text: $filter, prompt: "Filter tags")
-        .navigationTitle("Tag catalog")
+        .searchable(text: $filter, prompt: LocalizedStringResource("Filter tags", comment: "Tag catalog: placeholder of the search field that filters the tag list."))
+        .navigationTitle(LocalizedStringResource("Tag catalog", comment: "Navigation title of the tag catalog, every tag Scout has seen."))
         .task(id: model.catalogVersion) {
             records = TagCatalogStore.all(context, limit: 2_000).map { ($0.tag, $0.postCount) }
         }
@@ -127,9 +127,9 @@ struct TagCatalogView: View {
     private func explore() async {
         let tag = slug
         guard !tag.isEmpty else { return }
-        status = String(localized: "Reading the \(tag) feed…")
+        status = String(localized: "Reading the \(tag) feed…", comment: "Tag catalog status while a tag's Medium feed loads. %@ is the tag.")
         let inserted = await model.exploreTag(tag)
-        status = String(localized: "\(inserted) new posts from \(tag).")
+        status = String(localized: "\(inserted) new posts from \(tag).", comment: "Tag catalog status after exploring a tag. The first placeholder is how many new posts were stored, the second is the tag.")
         newTag = ""
     }
 }

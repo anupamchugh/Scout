@@ -47,11 +47,11 @@ final class IssueAgents {
 
         var title: LocalizedStringResource {
             switch self {
-            case .curator: "Curator · arranging sections"
-            case .blurber: "Blurber · one line per story"
-            case .spotlight: "Spotlight · featuring a writer"
-            case .editor: "Editor · title and intro"
-            case .checker: "Checker · verifying against your data"
+            case .curator: LocalizedStringResource("Curator · arranging sections", comment: "Issue editor progress row: the Curator agent is arranging the picked stories into sections.")
+            case .blurber: LocalizedStringResource("Blurber · one line per story", comment: "Issue editor progress row: the Blurber agent is writing one line per story.")
+            case .spotlight: LocalizedStringResource("Spotlight · featuring a writer", comment: "Issue editor progress row: the Spotlight agent is featuring one shortlisted writer.")
+            case .editor: LocalizedStringResource("Editor · title and intro", comment: "Issue editor progress row: the Editor agent is writing the issue title and intro.")
+            case .checker: LocalizedStringResource("Checker · verifying against your data", comment: "Issue editor progress row: code is checking the drafted issue against your stored data.")
             }
         }
     }
@@ -79,13 +79,13 @@ final class IssueAgents {
 
     func run(_ issue: IssueDraft, in context: ModelContext, pack: RolePack) async {
         guard ModelAvailability.current.isAvailable else {
-            message = String(localized: "Apple Intelligence isn't available, so the agents can't draft. Your picks and notes are unchanged.")
+            message = String(localized: "Apple Intelligence isn't available, so the agents can't draft. Your picks and notes are unchanged.", comment: "Issue editor message when the on-device model is unavailable, so the agents can't draft.")
             return
         }
         message = nil
         finished = []
         let cards = Self.cards(for: issue, in: context)
-        guard !cards.isEmpty else { message = String(localized: "Swipe a few stories up first."); return }
+        guard !cards.isEmpty else { message = String(localized: "Swipe a few stories up first.", comment: "Issue editor message when Draft with agents is tapped before any story was added to the issue."); return }
         let byID = Dictionary(uniqueKeysWithValues: cards.map { ($0.id, $0) })
 
         // 1. Curator: sections and order, choosing only from these IDs.

@@ -37,9 +37,9 @@ struct SwipeDeck<Item: Identifiable, Card: View>: View {
                         .accessibilityHidden(!isTop)
                         .accessibilityActions {
                             if isTop {
-                                Button("Shortlist") { decide(item, .shortlist) }
-                                Button("Add to issue") { decide(item, .issue) }
-                                Button("Pass") { decide(item, .pass) }
+                                Button(LocalizedStringResource("Shortlist", comment: "VoiceOver action on the top card of the swipe deck: shortlist this writer or story.")) { decide(item, .shortlist) }
+                                Button(LocalizedStringResource("Add to issue", comment: "VoiceOver action on the top card of the swipe deck: add it to the next newsletter issue.")) { decide(item, .issue) }
+                                Button(LocalizedStringResource("Pass", comment: "VoiceOver action on the top card of the swipe deck: skip it.")) { decide(item, .pass) }
                             }
                         }
                 }
@@ -49,11 +49,11 @@ struct SwipeDeck<Item: Identifiable, Card: View>: View {
             if let top = items.first {
                 GlassEffectContainer(spacing: 24) {
                     HStack(spacing: 28) {
-                        roundButton("xmark", label: "Pass", tint: .inkSecondary) { decide(top, .pass) }
+                        roundButton("xmark", label: LocalizedStringResource("Pass", comment: "VoiceOver label of the round X button under the swipe deck: skip the top card."), tint: .inkSecondary) { decide(top, .pass) }
                             .accessibilityIdentifier("deck.pass")
-                        roundButton("tray.and.arrow.up", label: "Issue", tint: .scoutBlue, prominent: true) { decide(top, .issue) }
+                        roundButton("tray.and.arrow.up", label: LocalizedStringResource("Issue", comment: "VoiceOver label of the round tray button under the swipe deck: add the top card to the next newsletter issue."), tint: .scoutBlue, prominent: true) { decide(top, .issue) }
                             .accessibilityIdentifier("deck.issue")
-                        roundButton("checkmark", label: "Shortlist", tint: .scoutGreen, prominent: true) { decide(top, .shortlist) }
+                        roundButton("checkmark", label: LocalizedStringResource("Shortlist", comment: "VoiceOver label of the round checkmark button under the swipe deck: shortlist the top card."), tint: .scoutGreen, prominent: true) { decide(top, .shortlist) }
                             .accessibilityIdentifier("deck.shortlist")
                     }
                 }
@@ -120,7 +120,7 @@ struct SwipeDeck<Item: Identifiable, Card: View>: View {
         }
     }
 
-    private func roundButton(_ symbol: String, label: String, tint: Color, prominent: Bool = false,
+    private func roundButton(_ symbol: String, label: LocalizedStringResource, tint: Color, prominent: Bool = false,
                              action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol)
@@ -129,6 +129,6 @@ struct SwipeDeck<Item: Identifiable, Card: View>: View {
                 .frame(width: prominent ? 64 : 56, height: prominent ? 64 : 56)
         }
         .glassEffect(prominent ? .regular.tint(tint).interactive() : .regular.interactive(), in: .circle)
-        .accessibilityLabel(label)
+        .accessibilityLabel(Text(label))
     }
 }

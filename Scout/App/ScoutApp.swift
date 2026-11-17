@@ -79,12 +79,12 @@ struct RootTabs: View {
 
     private var tabs: some View {
         TabView(selection: $navigator.tab) {
-            Tab("Today", systemImage: "rectangle.stack", value: ScoutTab.today) { TodayView() }
-            Tab("Shortlist", systemImage: "checkmark.circle", value: ScoutTab.shortlist) { ShortlistView() }
+            Tab(LocalizedStringResource("Today", comment: "Tab bar item for the Today swipe deck."), systemImage: "rectangle.stack", value: ScoutTab.today) { TodayView() }
+            Tab(LocalizedStringResource("Shortlist", comment: "Tab bar item for the shortlist of writers and stories you kept."), systemImage: "checkmark.circle", value: ScoutTab.shortlist) { ShortlistView() }
                 .accessibilityIdentifier("tab.shortlist")
-            Tab("Compare", systemImage: "chart.bar.xaxis", value: ScoutTab.compare) { CompareView() }
+            Tab(LocalizedStringResource("Compare", comment: "Tab bar item for comparing two publications."), systemImage: "chart.bar.xaxis", value: ScoutTab.compare) { CompareView() }
                 .accessibilityIdentifier("tab.compare")
-            Tab("Search", systemImage: "magnifyingglass", value: ScoutTab.search, role: .search) { SearchView() }
+            Tab(LocalizedStringResource("Search", comment: "Tab bar item for searching stored writers and posts."), systemImage: "magnifyingglass", value: ScoutTab.search, role: .search) { SearchView() }
         }
     }
 }

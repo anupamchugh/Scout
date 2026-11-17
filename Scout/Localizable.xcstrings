@@ -1,2496 +1,3002 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "": {
-      "shouldTranslate": false
+  "sourceLanguage" : "en",
+  "strings" : {
+    "—" : {
+      "comment" : "Writer card stats: shown when the typical post length is unknown. A dash; usually left as is.",
+      "shouldTranslate" : false
     },
-    "%@": {
-      "shouldTranslate": false
+    "· %lld" : {
+      "comment" : "Lane capsule in the Today header: cards left in the deck, after a middle dot. %lld is the count. Usually left as is.",
+      "shouldTranslate" : false
     },
-    "%@ (%lld posts)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$@ (%2$lld posts)"
+    "“%@”" : {
+      "comment" : "Compare screen: a quote from the article in quotation marks. %@ is the quote; use your language's quotation marks."
+    },
+    "“Not X, but Y” per 1,000 words" : {
+      "comment" : "Compare screen table row: “It's not X, it's Y” style reframes per thousand words."
+    },
+    "“Topic: subtitle” titles" : {
+      "comment" : "Compare screen table row: share of titles shaped like Topic: subtitle."
+    },
+    "@%@" : {
+      "comment" : "A writer's Medium handle after an @ sign. %@ is the handle. Not translated.\nStory card: the writer's Medium handle after an @ sign. %@ is the handle. Not translated.\nWriter card: the writer's Medium handle after an @ sign. %@ is the handle. Not translated.",
+      "shouldTranslate" : false
+    },
+    "@%@ · matched to a known writer" : {
+      "comment" : "Search screen, imported pitch row. %@ is the writer's handle, matched to a writer Scout already stores.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@%@ · एक जाने-पहचाने लेखक से मेल"
+          }
+        }
+      }
+    },
+    "@%@ · not seen in feeds yet" : {
+      "comment" : "Search screen, imported pitch row. %@ is the writer's handle; Scout has no posts from them yet.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@%@ · फ़ीड में अभी नहीं दिखा"
+          }
+        }
+      }
+    },
+    "/ 3 writing score" : {
+      "comment" : "Compare screen: follows the average writing score, which is out of 3."
+    },
+    "%@" : {
+      "comment" : "Siri dialog after Check Programming Publications. The placeholder is the briefing text the app composed.\nSiri dialog after Check a Publication for Slop. The placeholder is the report text the app composed.\nSiri dialog after Scout Today's New Writers. The placeholder is the spoken summary the app composed (count, lane and top writer).",
+      "shouldTranslate" : false
+    },
+    "%@ · next issue" : {
+      "comment" : "Shortlist screen: section header for the next newsletter issue. %@ is the issue's title.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · अगला अंक"
+          }
+        }
+      }
+    },
+    "%@ (%lld posts)" : {
+      "comment" : "Lane menu button that adds a suggested lane. The first placeholder is the two tags joined, the second is how many posts carry both.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$lld posts)"
           }
         },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ (%2$lld पोस्ट)"
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (%2$lld पोस्ट)"
           }
         }
       }
     },
-    "%@ is already decided.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ पर फ़ैसला हो चुका है।"
+    "%@ is already decided." : {
+      "comment" : "Siri reply to Shortlist a Writer when the writer was already shortlisted or passed. %@ is the writer's name.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ पर फ़ैसला हो चुका है।"
           }
         }
       }
     },
-    "%@ words": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ शब्द"
+    "%@ words" : {
+      "comment" : "Writer card stats: typical post length. %@ is the formatted number of words.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ शब्द"
           }
         }
       }
     },
-    "%@ · next issue": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ · अगला अंक"
-          }
-        }
-      }
+    "%@, read on this device." : {
+      "comment" : "Short Siri dialog beside the slop report. %@ is the publication's name."
     },
-    "%@, seen beside your lane on %lld posts": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$@, seen beside your lane on %2$lld posts"
+    "%@, seen beside your lane on %lld posts" : {
+      "comment" : "VoiceOver label of a potential tag. The first placeholder is the tag, the second is how many posts carried it beside a lane tag.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, seen beside your lane on %2$lld posts"
           }
         },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, आपकी लेन के साथ %2$lld पोस्ट पर दिखा"
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, आपकी लेन के साथ %2$lld पोस्ट पर दिखा"
           }
         }
       }
     },
-    "%lld": {
-      "shouldTranslate": false
+    "%lld" : {
+      "comment" : "Hacker News person card: the person's match score. Usually left as is.\nMac deck list: the story's match score. Usually left as is.\nMac deck list: the story's rank number. Usually left as is.\nMac deck list: the writer's match score. Usually left as is.\nMac deck list: the writer's rank number. Usually left as is.\nSearch result row: the writer's match score. Usually left as is.\nShortlist row: the writer's match score. Usually left as is.\nSiri card: a writer's match score. Usually left as is.\nStory card: the story's match score. Usually left as is.\nWriter card: the writer's match score. Usually left as is.",
+      "shouldTranslate" : false
     },
-    "%lld min read": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld मिनट का पाठ"
+    "%lld lanes" : {
+      "comment" : "Mac deck list detail joined with middle dots. %lld is how many of your lanes surfaced this story (2 or more)."
+    },
+    "%lld member-only previews not judged · ^[%lld read](inflect: true) flagged by the checker" : {
+      "comment" : "Compare screen note. The first placeholder is how many paywalled previews were skipped, the second how many judged posts the checker flagged; the word read agrees with that number.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld member-only previews not judged · ^[%2$lld read](inflect: true) flagged by the checker"
           }
         }
       }
     },
-    "%lld new posts from %@.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$lld new posts from %2$@."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%2$@ से %1$lld नई पोस्ट।"
+    "%lld min read" : {
+      "comment" : "Reader header: estimated reading time. %lld is the number of minutes.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld मिनट का पाठ"
           }
         }
       }
     },
-    "%lld posts": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld पोस्ट"
-          }
-        }
-      }
-    },
-    "%lld shortlisted": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld शॉर्टलिस्ट में"
-          }
-        }
-      }
-    },
-    "%lld tags seen · posts carrying each": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld टैग देखे · हर टैग वाली पोस्ट"
-          }
-        }
-      }
-    },
-    "%lld thumbs-down marked “Missing info”: a tool may be missing": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld नापसंद पर “जानकारी नहीं” लिखा है: शायद कोई टूल नहीं है"
-          }
-        }
-      }
-    },
-    "%lld writers for %@.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$lld writers for %2$@."
+    "%lld new posts from %@." : {
+      "comment" : "Tag catalog status after exploring a tag. The first placeholder is how many new posts were stored, the second is the tag.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld new posts from %2$@."
           }
         },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%2$@ के लिए %1$lld लेखक।"
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ से %1$lld नई पोस्ट।"
           }
         }
       }
     },
-    "%lld writers on your shortlist.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आपकी शॉर्टलिस्ट में %lld लेखक।"
+    "%lld posts" : {
+      "comment" : "Shortlist screen, next issue row. %lld is how many posts the issue holds (never 1).",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld पोस्ट"
           }
         }
       }
     },
-    "%lld writers today": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आज %lld लेखक"
+    "%lld posts · %lld writers · %@" : {
+      "comment" : "Compare screen, one publication's summary. The first placeholder is the number of posts, the second the number of writers, the third the date range.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld posts · %2$lld writers · %3$@"
           }
         }
       }
     },
-    "%lld+ lane tags": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld+ लेन टैग"
+    "%lld ranked in code · %@" : {
+      "comment" : "Mac deck window subtitle. The first placeholder is the number of cards, the second is the time window, such as Last 7 days.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld ranked in code · %2$@"
           }
         }
       }
     },
-    "%lld+ lanes": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld+ लेन"
+    "%lld shortlisted" : {
+      "comment" : "Today header capsule. %lld is the number of writers and stories on the shortlist.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld शॉर्टलिस्ट में"
           }
         }
       }
     },
-    "1 post": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1 पोस्ट"
+    "%lld tags seen · posts carrying each" : {
+      "comment" : "Tag catalog: section header. %lld is how many tags Scout has seen; each row shows how many posts carried it.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld टैग देखे · हर टैग वाली पोस्ट"
           }
         }
       }
     },
-    "@%@": {
-      "shouldTranslate": false
+    "%lld thumbs-down marked “Missing info”: a tool may be missing" : {
+      "comment" : "Evaluations screen warning. %lld is how many thumbs-down ratings chose the reason Missing info.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld नापसंद पर “जानकारी नहीं” लिखा है: शायद कोई टूल नहीं है"
+          }
+        }
+      }
+    },
+    "%lld writers on your shortlist." : {
+      "comment" : "Siri reply to Show My Shortlist. %lld is the number of shortlisted writers.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी शॉर्टलिस्ट में %lld लेखक।"
+          }
+        }
+      }
+    },
+    "%lld writers today" : {
+      "comment" : "Siri card title. %lld is how many writers matched the lane today.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आज %lld लेखक"
+          }
+        }
+      }
     },
-    "@%@ · matched to a known writer": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "@%@ · एक जाने-पहचाने लेखक से मेल"
+    "%lld+ lane tags" : {
+      "comment" : "Search filter option. %lld is the minimum number of lane tags a post must carry (1 to 3).",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld+ लेन टैग"
           }
         }
       }
     },
-    "@%@ · not seen in feeds yet": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "@%@ · फ़ीड में अभी नहीं दिखा"
+    "%lld+ lanes" : {
+      "comment" : "Search filter option. %lld is the minimum number of your lanes that found the post (1 to 3).",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld+ लेन"
           }
         }
       }
     },
-    "A Medium tag, e.g. engineering-management": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Medium का टैग, जैसे engineering-management"
+    "^[%lld post](inflect: true) now" : {
+      "comment" : "New topic sheet: detail under a tag. %lld is how many posts its Medium feed has now; the word post agrees with the number.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी %lld पोस्ट"
           }
         }
       }
     },
-    "A short intro for readers": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पाठकों के लिए छोटा परिचय"
+    "👍 / 👎" : {
+      "comment" : "Evaluations screen, per role section: label of thumbs-up and thumbs-down counts. Emoji, usually left as is.",
+      "shouldTranslate" : false
+    },
+    "1 post" : {
+      "comment" : "Shortlist screen, next issue row: the issue holds one post.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 पोस्ट"
+          }
+        }
+      }
+    },
+    "A feed carries about ten recent posts, so each side describes those posts only. Member-only posts show a preview and are not judged. The rubric has not been measured against an editor’s decisions; these are patterns, not verdicts." : {
+      "comment" : "Compare screen footer: limits of the comparison. Member-only posts are Medium paywalled posts."
+    },
+    "A Medium tag, e.g. engineering-management" : {
+      "comment" : "Tag catalog: placeholder of the field for a Medium tag to explore, with an example tag that is not translated.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medium का टैग, जैसे engineering-management"
+          }
+        }
+      }
+    },
+    "A short intro for readers" : {
+      "comment" : "Issue editor: placeholder of the newsletter issue's intro field.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पाठकों के लिए छोटा परिचय"
           }
         }
       }
     },
-    "About, from their profile": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "परिचय, उनकी प्रोफ़ाइल से"
+    "About, from their profile" : {
+      "comment" : "Hacker News person card: label above the About text from their profile.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "परिचय, उनकी प्रोफ़ाइल से"
           }
         }
       }
     },
-    "Add": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "जोड़ें"
+    "Add" : {
+      "comment" : "Mac sidebar toolbar menu that adds a lane, a topic or a site.\nNew lane sheet: confirm button that adds the lane with the picked tags.\nNew topic sheet: confirm button that adds the lane with the checked tags.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जोड़ें"
           }
         }
       }
+    },
+    "Add a lane" : {
+      "comment" : "Tooltip of the Mac sidebar Add menu."
     },
-    "Add a Medium writer's own feed as a lane.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "किसी Medium लेखक की अपनी फ़ीड को लेन बनाएँ।"
+    "Add a Medium writer's own feed as a lane." : {
+      "comment" : "Shortcuts description of the Follow a Writer action.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "किसी Medium लेखक की अपनी फ़ीड को लेन बनाएँ।"
           }
         }
       }
     },
-    "Add a site": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "साइट जोड़ें"
+    "Add a site" : {
+      "comment" : "Navigation title of the sheet that adds a website's feed as a lane.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "साइट जोड़ें"
           }
         }
       }
     },
-    "Add a site…": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "साइट जोड़ें…"
+    "Add a site…" : {
+      "comment" : "Lane menu action in Today: opens the sheet that adds a website's feed as a lane.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "साइट जोड़ें…"
           }
         }
       }
     },
-    "Add a writer Scout has stored to your shortlist.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scout में सहेजे गए लेखक को शॉर्टलिस्ट में जोड़ें।"
+    "Add a Site…" : {
+      "comment" : "Mac Add menu item: add a website's feed as a lane."
+    },
+    "Add a writer Scout has stored to your shortlist." : {
+      "comment" : "Shortcuts description of the Shortlist a Writer action.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scout में सहेजे गए लेखक को शॉर्टलिस्ट में जोड़ें।"
           }
         }
       }
     },
-    "Add to issue": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अंक में जोड़ें"
+    "Add to issue" : {
+      "comment" : "VoiceOver action on the top card of the swipe deck: add it to the next newsletter issue.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अंक में जोड़ें"
           }
         }
       }
+    },
+    "Add to Issue" : {
+      "comment" : "Mac Card menu item: add the selected card to the next newsletter issue (Command-I).\nMac deck list context menu: add this story to the next newsletter issue.\nMac deck list context menu: add this writer to the next newsletter issue.\nMac detail pane button: add this card to the next newsletter issue."
     },
-    "Agents · on device": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "एजेंट · डिवाइस पर"
+    "Add to the issue (⌘I)" : {
+      "comment" : "Tooltip of the Mac detail pane Add to Issue button, with its keyboard shortcut."
+    },
+    "Agents · on device" : {
+      "comment" : "Issue editor: section header above the on-device agents that draft the newsletter issue.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एजेंट · डिवाइस पर"
           }
         }
       }
     },
-    "All my lanes": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "मेरी सभी लेन"
+    "All my lanes" : {
+      "comment" : "Lane capsule in the Today header when every lane is combined.\nLane menu option that combines every lane in the active role pack into one deck.\nMac deck navigation title when every lane is combined.\nMac sidebar row that shows one deck combining every lane.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेरी सभी लेन"
           }
         }
       }
     },
-    "Already in your catalog, close in meaning": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आपके कैटलॉग में पहले से है, मतलब में क़रीब"
+    "Already in your catalog, close in meaning" : {
+      "comment" : "New topic sheet: detail under a tag Scout already knows that is close in meaning to the topic.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके कैटलॉग में पहले से है, मतलब में क़रीब"
           }
         }
       }
     },
-    "Any": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कोई भी"
+    "Angle · Editor's line" : {
+      "comment" : "Issue editor: section header above the optional angle for the Editor agent."
+    },
+    "Any" : {
+      "comment" : "Search filter option: no minimum number of lanes.\nSearch filter option: no minimum number of matching lane tags.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई भी"
           }
         }
       }
     },
-    "Any tag": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कोई भी टैग"
+    "Any tag" : {
+      "comment" : "Search filter menu item that clears the tag filter.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई भी टैग"
           }
         }
       }
     },
-    "Any writer": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कोई भी लेखक"
+    "Any writer" : {
+      "comment" : "Search filter menu item that clears the writer filter.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई भी लेखक"
           }
         }
       }
+    },
+    "Apple Intelligence" : {
+      "comment" : "Settings: section header about the on-device model. Apple product name, not translated.",
+      "shouldTranslate" : false
     },
-    "Apple Intelligence": {
-      "shouldTranslate": false
+    "Apple Intelligence declined this one." : {
+      "comment" : "Message when the on-device model refused or hit a safety guardrail.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence ने यह करने से मना किया।"
+          }
+        }
+      }
     },
-    "Apple Intelligence declined this one.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple Intelligence ने यह करने से मना किया।"
+    "Apple Intelligence is still getting ready." : {
+      "comment" : "Message where on-device text would appear: the model is still downloading or preparing.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence अभी तैयार हो रहा है।"
           }
         }
       }
     },
-    "Apple Intelligence is still getting ready.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple Intelligence अभी तैयार हो रहा है।"
+    "Apple Intelligence isn't available right now." : {
+      "comment" : "Message where on-device text would appear: the model is unavailable for another reason.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence अभी उपलब्ध नहीं है।"
           }
         }
       }
     },
-    "Apple Intelligence isn't available right now.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple Intelligence अभी उपलब्ध नहीं है।"
+    "Apple Intelligence isn't available, so Scout checked the words of your topic only." : {
+      "comment" : "New topic sheet note when the on-device model is unavailable, so only the topic's own words were checked.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence उपलब्ध नहीं है, इसलिए Scout ने सिर्फ़ आपके विषय के शब्द जाँचे।"
           }
         }
       }
     },
-    "Apple Intelligence isn't available, so Scout checked the words of your topic only.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple Intelligence उपलब्ध नहीं है, इसलिए Scout ने सिर्फ़ आपके विषय के शब्द जाँचे।"
+    "Apple Intelligence isn't available, so the agents can't draft. Your picks and notes are unchanged." : {
+      "comment" : "Issue editor message when the on-device model is unavailable, so the agents can't draft.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence उपलब्ध नहीं है, इसलिए एजेंट ड्राफ़्ट नहीं बना सकते। आपकी चुनी चीज़ें और नोट वैसे ही हैं।"
           }
         }
       }
     },
-    "Apple Intelligence isn't available, so the agents can't draft. Your picks and notes are unchanged.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple Intelligence उपलब्ध नहीं है, इसलिए एजेंट ड्राफ़्ट नहीं बना सकते। आपकी चुनी चीज़ें और नोट वैसे ही हैं।"
+    "Apple Intelligence suggests tag names on this device. Scout reads each tag's Medium feed and keeps only tags that have posts." : {
+      "comment" : "New topic sheet: footer explaining how tags are suggested and checked.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence इसी डिवाइस पर टैग के नाम सुझाता है। Scout हर टैग की Medium फ़ीड पढ़ता है और सिर्फ़ वही टैग रखता है जिन पर पोस्ट हैं।"
           }
         }
       }
     },
-    "Apple Intelligence suggests tag names on this device. Scout reads each tag's Medium feed and keeps only tags that have posts.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple Intelligence इसी डिवाइस पर टैग के नाम सुझाता है। Scout हर टैग की Medium फ़ीड पढ़ता है और सिर्फ़ वही टैग रखता है जिन पर पोस्ट हैं।"
+    "Apple tech, blogging, engineering management…" : {
+      "comment" : "New topic sheet: placeholder of the topic field, with example topics.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple tech, blogging, engineering management…"
           }
         }
       }
     },
-    "Apple tech, blogging, engineering management…": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple tech, blogging, engineering management…"
+    "Archived" : {
+      "comment" : "Compare screen badge: this result was loaded from a saved run, not read now."
+    },
+    "Arguments in the comments" : {
+      "comment" : "Thread brief sheet: label above the main arguments found in the comments.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "टिप्पणियों में तर्क"
           }
         }
       }
     },
-    "Arguments in the comments": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "टिप्पणियों में तर्क"
+    "Ask" : {
+      "comment" : "Ask sheet: button that sends the typed question to the on-device model.\nNavigation title of the Ask sheet, where you ask Apple Intelligence about a writer or story.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पूछें"
           }
         }
       }
     },
-    "Ask": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पूछें"
+    "Ask about %@" : {
+      "comment" : "Ask sheet: placeholder of the question field. %@ is the writer's name or the story title.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ के बारे में पूछें"
           }
         }
       }
     },
-    "Ask Apple Intelligence": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple Intelligence से पूछें"
+    "Ask Apple Intelligence" : {
+      "comment" : "Mac Card menu item: open Ask about the selected writer or story.\nVoiceOver label for the sparkles button on a card that opens Ask about this writer or story.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence से पूछें"
           }
         }
       }
     },
-    "Ask about %@": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ के बारे में पूछें"
+    "Ask in your own words" : {
+      "comment" : "Search screen: placeholder of the search field, which takes natural language.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपने शब्दों में पूछें"
           }
         }
       }
     },
-    "Ask in your own words": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अपने शब्दों में पूछें"
+    "Available on this device" : {
+      "comment" : "Settings, Apple Intelligence section: the on-device model is available.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस डिवाइस पर उपलब्ध"
           }
         }
       }
     },
-    "Available on this device": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "इस डिवाइस पर उपलब्ध"
+    "Bad answer" : {
+      "comment" : "VoiceOver label of the thumbs-down button rating a model answer in Ask.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ख़राब जवाब"
           }
         }
       }
     },
-    "Bad answer": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ख़राब जवाब"
+    "Bad brief" : {
+      "comment" : "VoiceOver label of the thumbs-down button rating the thread brief.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ख़राब सार"
           }
         }
       }
     },
-    "Bad brief": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ख़राब सार"
+    "Best this week" : {
+      "comment" : "Writer card: label above the writer's best-matching post this week.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस हफ़्ते की सबसे अच्छी"
           }
         }
       }
     },
-    "Best this week": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "इस हफ़्ते की सबसे अच्छी"
+    "Better Programming" : {
+      "comment" : "Name of a Medium programming publication in Shortcuts. Proper name, not translated."
+    },
+    "Block %@" : {
+      "comment" : "Context menu action on a writer card in Today that hides this writer from future decks. %@ is the writer's name.\nMac deck list context menu: hide this writer from future decks. %@ is the writer's name.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ को ब्लॉक करें"
           }
         }
       }
     },
-    "Block %@": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ को ब्लॉक करें"
+    "Blurber · one line per story" : {
+      "comment" : "Issue editor progress row: the Blurber agent is writing one line per story.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blurber · हर कहानी पर एक पंक्ति"
           }
         }
       }
     },
-    "Blurber · one line per story": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blurber · हर कहानी पर एक पंक्ति"
+    "Cancel" : {
+      "comment" : "Toolbar button that closes the Add a site sheet without adding anything.\nToolbar button that closes the New lane sheet without adding a lane.\nToolbar button that closes the New topic sheet without adding a lane.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रद्द करें"
           }
         }
       }
+    },
+    "Card" : {
+      "comment" : "Mac menu bar menu with actions for the selected card."
     },
-    "CSV": {
-      "shouldTranslate": false
+    "Check a Publication for Slop" : {
+      "comment" : "Shortcuts and Siri action name: judge one publication's latest posts. Slop means low-quality, formulaic writing."
     },
-    "Cancel": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "रद्द करें"
+    "Check Programming Publications" : {
+      "comment" : "Shortcuts and Siri action name: scan six programming publications on Medium for formulaic writing."
+    },
+    "Checked on Medium" : {
+      "comment" : "New topic sheet: section header above tags whose Medium feeds were checked.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medium पर जाँचे गए"
           }
         }
       }
     },
-    "Checked on Medium": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Medium पर जाँचे गए"
+    "Checker" : {
+      "comment" : "Issue editor: section header above what code rejected or replaced in the draft.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जाँचकर्ता"
           }
         }
       }
     },
-    "Checker": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "जाँचकर्ता"
+    "Checker · verifying against your data" : {
+      "comment" : "Issue editor progress row: code is checking the drafted issue against your stored data.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जाँचकर्ता · आपके डेटा से मिलान"
           }
         }
       }
     },
-    "Checker · verifying against your data": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "जाँचकर्ता · आपके डेटा से मिलान"
+    "Checking Medium…" : {
+      "comment" : "New topic sheet: button title while Scout checks the suggested tags on Medium.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medium जाँचा जा रहा है…"
           }
         }
       }
     },
-    "Checking Medium…": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Medium जाँचा जा रहा है…"
+    "Compare" : {
+      "comment" : "Mac sidebar row: compare two publications.\nNavigation title of the Compare screen, which compares two publications.\nTab bar item for comparing two publications."
+    },
+    "Copied" : {
+      "comment" : "Code block button title in the reader after the code was copied.\nIssue editor Export menu item title after the issue was copied.\nMac issue preview toolbar button title after the issue was copied.\nShortlist row button title after the outreach note was copied.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कॉपी हो गया"
           }
         }
       }
     },
-    "Copied": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कॉपी हो गया"
+    "Copy" : {
+      "comment" : "Code block button in the reader that copies the code.\nMac issue preview toolbar button that copies the issue in the chosen format.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कॉपी करें"
           }
         }
       }
+    },
+    "Copy HTML" : {
+      "comment" : "Tooltip of the Mac issue preview Copy button when the HTML format is chosen."
     },
-    "Copy": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कॉपी करें"
+    "Copy Markdown" : {
+      "comment" : "Issue editor Export menu item that copies the issue as Markdown.\nTooltip of the Mac issue preview Copy button when the Markdown or Preview format is chosen.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markdown कॉपी करें"
           }
         }
       }
     },
-    "Copy Markdown": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Markdown कॉपी करें"
+    "Copy note" : {
+      "comment" : "Shortlist row button that copies the outreach note.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नोट कॉपी करें"
           }
         }
       }
     },
-    "Copy note": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "नोट कॉपी करें"
+    "Couldn’t read %@: %@" : {
+      "comment" : "Compare screen error. The first placeholder is the publication name, the second is the system's error message.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Couldn’t read %1$@: %2$@"
           }
         }
       }
     },
-    "Couldn't read text from that file.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "उस फ़ाइल से टेक्स्ट नहीं पढ़ा जा सका।"
+    "Couldn't read text from that file." : {
+      "comment" : "Search screen drop zone status when no text could be read from the pitch file.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उस फ़ाइल से टेक्स्ट नहीं पढ़ा जा सका।"
           }
         }
       }
     },
-    "Couldn't read this thread. Try again in a minute.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "यह थ्रेड नहीं पढ़ा जा सका। एक मिनट बाद फिर कोशिश करें।"
+    "Couldn't read this thread. Try again in a minute." : {
+      "comment" : "Thread brief sheet message when the Hacker News thread failed to load.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह थ्रेड नहीं पढ़ा जा सका। एक मिनट बाद फिर कोशिश करें।"
           }
         }
       }
     },
-    "Couldn't write that. Try again.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "यह नहीं लिखा जा सका। फिर कोशिश करें।"
+    "Couldn't write that. Try again." : {
+      "comment" : "Message when the on-device model failed for any other reason.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह नहीं लिखा जा सका। फिर कोशिश करें।"
           }
         }
       }
     },
-    "Curator picks sections from your stories, Blurber writes a line each, Spotlight features a shortlisted writer, Editor titles it. Code checks every link, title and author and replaces anything that fails.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Curator आपकी कहानियों से हिस्से चुनता है, Blurber हर एक पर एक पंक्ति लिखता है, Spotlight शॉर्टलिस्ट के एक लेखक को दिखाता है, Editor शीर्षक देता है। कोड हर लिंक, शीर्षक और लेखक जाँचता है और जो ग़लत हो उसे बदल देता है।"
+    "CSV" : {
+      "comment" : "Shortlist Export menu item: share the shortlist as a CSV spreadsheet file. Technical name, not translated.",
+      "shouldTranslate" : false
+    },
+    "Curator · arranging sections" : {
+      "comment" : "Issue editor progress row: the Curator agent is arranging the picked stories into sections.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Curator · हिस्से सजा रहा है"
           }
         }
       }
     },
-    "Curator · arranging sections": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Curator · हिस्से सजा रहा है"
+    "Curator picks sections from your stories, Blurber writes a line each, Spotlight features a shortlisted writer, Editor titles it. Code checks every link, title and author and replaces anything that fails." : {
+      "comment" : "Issue editor: explains what each agent does and that code checks the result.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Curator आपकी कहानियों से हिस्से चुनता है, Blurber हर एक पर एक पंक्ति लिखता है, Spotlight शॉर्टलिस्ट के एक लेखक को दिखाता है, Editor शीर्षक देता है। कोड हर लिंक, शीर्षक और लेखक जाँचता है और जो ग़लत हो उसे बदल देता है।"
           }
         }
       }
     },
-    "Deck": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "डेक"
+    "Data Science Collective" : {
+      "comment" : "Name of a Medium programming publication in Shortcuts. Proper name, not translated."
+    },
+    "Deck" : {
+      "comment" : "Mac deck toolbar: picker label that switches between stories and writers.\nToday screen: label of the segmented picker that switches the swipe deck between stories and writers.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डेक"
           }
         }
       }
     },
-    "Delete all": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सब मिटाएँ"
+    "Delete all" : {
+      "comment" : "Destructive button in the confirmation dialog that deletes all model runs.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सब मिटाएँ"
           }
         }
       }
     },
-    "Delete all model runs": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "मॉडल के सभी रन मिटाएँ"
+    "Delete all model runs" : {
+      "comment" : "Evaluations screen: destructive button that deletes every stored model run.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मॉडल के सभी रन मिटाएँ"
           }
         }
       }
     },
-    "Delete every model run on this device?": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "इस डिवाइस पर मॉडल के सभी रन मिटाएँ?"
+    "Delete every model run on this device?" : {
+      "comment" : "Title of the confirmation dialog before deleting all model runs.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस डिवाइस पर मॉडल के सभी रन मिटाएँ?"
           }
         }
       }
+    },
+    "Depth strong" : {
+      "comment" : "Compare screen stat label: share of posts rated strong on depth."
     },
-    "Done": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "हो गया"
+    "Desk" : {
+      "comment" : "Mac sidebar section header above Shortlist, Issue, Compare and Search."
+    },
+    "Done" : {
+      "comment" : "Toolbar button that closes Settings.\nToolbar button that closes the Ask sheet.\nToolbar button that closes the issue preview sheet.\nToolbar button that closes the reader.\nToolbar button that closes the thread brief sheet.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हो गया"
           }
         }
       }
     },
-    "Draft": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ड्राफ़्ट"
+    "Draft" : {
+      "comment" : "Shortlist row button: Apple Intelligence drafts an outreach note on device.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ड्राफ़्ट"
           }
         }
       }
     },
-    "Draft note": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "नोट का ड्राफ़्ट"
+    "Draft note" : {
+      "comment" : "Issue editor entry row button: Apple Intelligence drafts the one-line note.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नोट का ड्राफ़्ट"
           }
         }
       }
     },
-    "Draft with agents": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "एजेंटों से ड्राफ़्ट बनवाएँ"
+    "Draft with agents" : {
+      "comment" : "Issue editor button: on-device agents draft sections, blurbs, spotlight, title and intro.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एजेंटों से ड्राफ़्ट बनवाएँ"
           }
         }
       }
     },
-    "Drafting…": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ड्राफ़्ट बन रहा है…"
+    "Drafting…" : {
+      "comment" : "Issue editor button title while the agents are drafting.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ड्राफ़्ट बन रहा है…"
           }
         }
       }
     },
-    "Editor · title and intro": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Editor · शीर्षक और परिचय"
+    "Editor · title and intro" : {
+      "comment" : "Issue editor progress row: the Editor agent is writing the issue title and intro.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editor · शीर्षक और परिचय"
           }
         }
       }
     },
-    "Entries · drag to reorder": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "प्रविष्टियाँ · क्रम बदलने के लिए खींचें"
+    "Editor's line, e.g. This week: agents that ship" : {
+      "comment" : "Issue editor: placeholder of the optional angle the Editor agent follows, with an example after e.g."
+    },
+    "Entries · drag to reorder" : {
+      "comment" : "Issue editor: section header above the issue's entries when they are not grouped.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रविष्टियाँ · क्रम बदलने के लिए खींचें"
           }
         }
       }
     },
-    "Evaluations": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "मूल्यांकन"
+    "Evaluations" : {
+      "comment" : "Navigation title of the Evaluations screen with model run ratings.\nSettings row that opens the Evaluations screen with model run ratings.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मूल्यांकन"
           }
         }
       }
     },
-    "Every tag Scout has seen": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scout के देखे हुए सभी टैग"
+    "Every tag Scout has seen" : {
+      "comment" : "Search screen row that opens the tag catalog.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scout के देखे हुए सभी टैग"
           }
         }
       }
+    },
+    "Evidence strong" : {
+      "comment" : "Compare screen stat label: share of posts rated strong on evidence."
     },
-    "Explore": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "खोजें"
+    "Explore" : {
+      "comment" : "Tag catalog button that reads the typed tag's Medium feed once.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खोजें"
           }
         }
       }
     },
-    "Explore %@": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ खोजें"
+    "Explore %@" : {
+      "comment" : "VoiceOver label of the arrow button that reads a potential tag's Medium feed. %@ is the tag.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ खोजें"
           }
         }
       }
     },
-    "Export": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "एक्सपोर्ट करें"
+    "Export" : {
+      "comment" : "Issue editor toolbar menu for copying or sharing the issue.\nShortlist toolbar menu for exporting the shortlist as a file.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक्सपोर्ट करें"
           }
         }
       }
     },
-    "Export rated runs (JSONL)": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "रेट किए गए रन एक्सपोर्ट करें (JSONL)"
+    "Export rated runs (JSONL)" : {
+      "comment" : "Evaluations screen: shares the rated model runs as a JSONL file. JSONL is a file format name, not translated.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रेट किए गए रन एक्सपोर्ट करें (JSONL)"
           }
         }
       }
     },
-    "Feeds found · tap to add as a lane": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "फ़ीड मिलीं · लेन बनाने के लिए टैप करें"
+    "Feeds found · tap to add as a lane" : {
+      "comment" : "Add a site sheet: section header above the feeds found on the site; tapping one adds it as a lane.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ीड मिलीं · लेन बनाने के लिए टैप करें"
           }
         }
       }
     },
-    "Fetching the article from the writer's feed…": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "लेखक की फ़ीड से लेख लाया जा रहा है…"
+    "Fetching the article from the writer's feed…" : {
+      "comment" : "Reader: shown with a spinner while the full article loads from the writer's feed.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लेखक की फ़ीड से लेख लाया जा रहा है…"
           }
         }
       }
     },
-    "Filter tags": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "टैग छाँटें"
+    "Filter tags" : {
+      "comment" : "Tag catalog: placeholder of the search field that filters the tag list.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "टैग छाँटें"
           }
         }
       }
     },
-    "Find feeds": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "फ़ीड ढूँढें"
+    "Find feeds" : {
+      "comment" : "Add a site sheet: button that searches the typed site for RSS or Atom feeds.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ीड ढूँढें"
           }
         }
       }
     },
-    "Find tags": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "टैग ढूँढें"
+    "Find tags" : {
+      "comment" : "New topic sheet: button that asks Apple Intelligence for tags and checks them on Medium.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "टैग ढूँढें"
           }
         }
       }
     },
-    "Find today's best-matching writers for a lane and show them on a card.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "किसी लेन के लिए आज के सबसे मेल खाते लेखक ढूँढें और कार्ड पर दिखाएँ।"
+    "Find today's best-matching writers for a lane and show them on a card." : {
+      "comment" : "Shortcuts description of the Scout Today's New Writers action.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "किसी लेन के लिए आज के सबसे मेल खाते लेखक ढूँढें और कार्ड पर दिखाएँ।"
           }
         }
       }
     },
-    "Follow a Writer": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "लेखक को फ़ॉलो करें"
+    "First" : {
+      "comment" : "Compare screen, narrow layout: label of the picker for the first publication.\nCompare screen: label of the picker for the first publication."
+    },
+    "Follow a Writer" : {
+      "comment" : "Shortcuts and Siri action name: add a Medium writer's own feed as a lane.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लेखक को फ़ॉलो करें"
           }
         }
       }
     },
-    "Following @%@.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "@%@ को फ़ॉलो कर रहे हैं।"
+    "Following @%@." : {
+      "comment" : "Siri reply after Follow a Writer adds the lane. %@ is the handle without the @.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@%@ को फ़ॉलो कर रहे हैं।"
           }
         }
       }
     },
-    "From Spotlight · shortlisted": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spotlight से · शॉर्टलिस्ट में"
+    "Format" : {
+      "comment" : "Mac issue preview toolbar: picker label for Preview, Markdown or HTML."
+    },
+    "From Spotlight · shortlisted" : {
+      "comment" : "Search screen: section header above shortlisted writers found through Spotlight.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spotlight से · शॉर्टलिस्ट में"
           }
         }
       }
     },
-    "From their latest post": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "उनकी नई पोस्ट से"
+    "From their latest post" : {
+      "comment" : "Writer card: label above an excerpt from the writer's latest post.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उनकी नई पोस्ट से"
           }
         }
       }
     },
-    "From your words · %@": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आपके शब्दों से · %@"
+    "From your words · %@" : {
+      "comment" : "New topic sheet: detail under a tag taken from the words of your topic. %@ is the post count text, such as 12 posts now.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके शब्दों से · %@"
           }
         }
       }
+    },
+    "Go" : {
+      "comment" : "Mac menu bar menu that switches between sidebar sections."
     },
-    "Good answer": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अच्छा जवाब"
+    "Good answer" : {
+      "comment" : "VoiceOver label of the thumbs-up button rating a model answer in Ask.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अच्छा जवाब"
           }
         }
       }
     },
-    "Good brief": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अच्छा सार"
+    "Good brief" : {
+      "comment" : "VoiceOver label of the thumbs-up button rating the thread brief.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अच्छा सार"
           }
         }
       }
     },
-    "Hacker News": {
-      "shouldTranslate": false
+    "Hacker News" : {
+      "comment" : "Hacker News person card, before their profile loads. Product name, not translated.",
+      "shouldTranslate" : false
     },
-    "Hacker News · karma %@ · joined %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "Hacker News · karma %1$@ · joined %2$@"
+    "Hacker News · karma %@ · joined %@" : {
+      "comment" : "Hacker News person card. The first placeholder is the person's karma, the second is the year they joined.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Hacker News · karma %1$@ · joined %2$@"
           }
         },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hacker News · कर्मा %1$@ · जुड़े %2$@"
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hacker News · कर्मा %1$@ · जुड़े %2$@"
           }
         }
       }
     },
-    "Image from the post": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पोस्ट की तस्वीर"
+    "HN" : {
+      "comment" : "Mac deck list badge marking a Hacker News person. Abbreviation of Hacker News; usually not translated."
+    },
+    "How far back to read" : {
+      "comment" : "Tooltip of the Mac deck time window picker."
+    },
+    "HTML" : {
+      "comment" : "Mac issue preview: format option that shows the issue as HTML source. Technical name, not translated."
+    },
+    "Image from the post" : {
+      "comment" : "VoiceOver label of the image at the top of a story card.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पोस्ट की तस्वीर"
           }
         }
       }
     },
-    "Import a pack…": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पैक इंपोर्ट करें…"
+    "Import a pack…" : {
+      "comment" : "Role pack picker: button that imports a .scoutpack file.\nSettings, Role pack section: button that imports a .scoutpack file.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पैक इंपोर्ट करें…"
           }
         }
       }
     },
-    "Import a pitch": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पिच इंपोर्ट करें"
+    "Import a pitch" : {
+      "comment" : "Search screen drop zone title: import a pitch from a PDF or screenshot.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पिच इंपोर्ट करें"
           }
         }
       }
     },
-    "Instructions %@": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "निर्देश %@"
+    "Instructions %@" : {
+      "comment" : "Evaluations screen: label for one version of the model instructions. %@ is the version name.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "निर्देश %@"
           }
         }
       }
     },
-    "Intro · Editor": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "परिचय · Editor"
+    "Intro · Editor" : {
+      "comment" : "Issue editor: section header above the intro, which the Editor agent can write.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "परिचय · Editor"
           }
         }
       }
     },
-    "Issue": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अंक"
+    "Issue" : {
+      "comment" : "Mac Go menu item: show the newsletter issue (Command-3).\nShortlist toolbar button that opens the next newsletter issue editor.\nVoiceOver label of the round tray button under the swipe deck: add the top card to the next newsletter issue.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अंक"
           }
         }
       }
     },
-    "Issue %lld": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अंक %lld"
+    "Issue · Editor's title" : {
+      "comment" : "Issue editor: section header above the title, which the Editor agent can write.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अंक · Editor का शीर्षक"
           }
         }
       }
     },
-    "Issue title": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अंक का शीर्षक"
+    "Issue %lld" : {
+      "comment" : "Issue editor stepper label. %lld is the newsletter issue number.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अंक %lld"
           }
         }
       }
     },
-    "Issue · Editor's title": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अंक · Editor का शीर्षक"
+    "Issue title" : {
+      "comment" : "Issue editor: placeholder of the newsletter issue's title field.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अंक का शीर्षक"
           }
         }
       }
     },
-    "Lane": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "लेन"
+    "ITNEXT" : {
+      "comment" : "Name of a Medium programming publication in Shortcuts. Proper name, not translated."
+    },
+    "JavaScript in Plain English" : {
+      "comment" : "Name of a Medium programming publication in Shortcuts. Proper name, not translated."
+    },
+    "Judged" : {
+      "comment" : "Compare screen stat label: how many posts the model judged, shown as X of Y."
+    },
+    "Lane" : {
+      "comment" : "Lane menu in Today: label of the picker that chooses which lane fills the deck.\nShortcuts parameter of Scout Today's New Writers: which lane to read.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लेन"
           }
         }
       }
     },
-    "Lane name": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "लेन का नाम"
+    "Lane name" : {
+      "comment" : "New topic sheet: text field for the new lane's name.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लेन का नाम"
           }
         }
       }
     },
-    "Lane: %@, %lld cards": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "Lane: %1$@, %2$lld cards"
+    "Lane: %@, %lld cards" : {
+      "comment" : "VoiceOver label for the lane capsule in Today. The first placeholder is the lane name, the second is the number of cards left.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Lane: %1$@, %2$lld cards"
           }
         },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "लेन: %1$@, %2$lld कार्ड"
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लेन: %1$@, %2$lld कार्ड"
           }
         }
       }
     },
-    "Last 24 hours": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पिछले 24 घंटे"
+    "Last 7 days" : {
+      "comment" : "Time window option in the Today lane menu and the Mac deck toolbar: posts from the last week.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पिछले 7 दिन"
           }
         }
       }
     },
-    "Last 30 days": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पिछले 30 दिन"
+    "Last 24 hours" : {
+      "comment" : "Time window option in the Today lane menu and the Mac deck toolbar: posts from the last day.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पिछले 24 घंटे"
           }
         }
       }
     },
-    "Last 7 days": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पिछले 7 दिन"
+    "Last 30 days" : {
+      "comment" : "Time window option in the Today lane menu and the Mac deck toolbar: posts from the last month.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पिछले 30 दिन"
           }
         }
       }
     },
-    "Learned from swipes · computed in code": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "स्वाइप से सीखा · कोड से गिना"
+    "Latest programming publications." : {
+      "comment" : "Short Siri dialog shown beside the publications briefing."
+    },
+    "Learned from swipes · computed in code" : {
+      "comment" : "Settings: header above the tag weights learned from swipes.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्वाइप से सीखा · कोड से गिना"
           }
         }
       }
     },
-    "Links most to": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सबसे ज़्यादा लिंक"
+    "Level Up Coding" : {
+      "comment" : "Name of a Medium programming publication in Shortcuts. Proper name, not translated."
+    },
+    "Links most to" : {
+      "comment" : "Hacker News person card: label above the sites this person links to most.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सबसे ज़्यादा लिंक"
           }
         }
       }
+    },
+    "llms.txt" : {
+      "comment" : "File name in the share sheet preview for the llms.txt export. Not translated.",
+      "shouldTranslate" : false
     },
-    "Looking for feeds…": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "फ़ीड ढूँढी जा रही हैं…"
+    "Looking for feeds…" : {
+      "comment" : "Add a site sheet: button title while Scout searches the site for RSS or Atom feeds.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ीड ढूँढी जा रही हैं…"
           }
         }
       }
     },
-    "MATCH": {
-      "shouldTranslate": false
+    "Markdown" : {
+      "comment" : "Issue preview: label above the issue's Markdown source. Technical name, usually not translated.\nMac issue preview: format option that shows the issue as Markdown source. Technical name, usually not translated.\nShortlist Export menu item: share the shortlist as a Markdown file. Technical name, usually not translated.",
+      "shouldTranslate" : false
     },
-    "Markdown": {
-      "shouldTranslate": false
-    },
-    "Matching lane tags": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "मेल खाते लेन टैग"
+    "match" : {
+      "comment" : "Hacker News person card: small label under the match score.\nStory card: small label under the match score.\nWriter card: small label under the match score.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेल"
           }
         }
       }
+    },
+    "MATCH" : {
+      "comment" : "Siri card: small capitals label after each writer's match score.",
+      "shouldTranslate" : false
     },
-    "Model runs": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "मॉडल रन"
+    "Matching lane tags" : {
+      "comment" : "Search filter: picker label for the minimum number of lane tags a post must carry.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेल खाते लेन टैग"
           }
         }
       }
     },
-    "Model tool calls · debug": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "मॉडल टूल कॉल · डीबग"
+    "Model runs" : {
+      "comment" : "Evaluations screen: label of the total number of stored model runs.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मॉडल रन"
           }
         }
       }
     },
-    "Mute a Tag": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "टैग म्यूट करें"
+    "Model tool calls · debug" : {
+      "comment" : "Settings: header of the debug list of tools the model called.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मॉडल टूल कॉल · डीबग"
           }
         }
       }
     },
-    "Muted %@.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ म्यूट किया।"
+    "Mute a Tag" : {
+      "comment" : "Shortcuts and Siri action name: rank cards with a tag lower.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "टैग म्यूट करें"
           }
         }
       }
     },
-    "Name": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "नाम"
+    "Muted %@." : {
+      "comment" : "Siri reply after Mute a Tag. %@ is the tag name.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ म्यूट किया।"
           }
         }
       }
     },
-    "New lane": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "नई लेन"
+    "Name" : {
+      "comment" : "New lane sheet: text field for the lane's name.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नाम"
           }
         }
       }
     },
-    "New lane…": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "नई लेन…"
+    "New lane" : {
+      "comment" : "Navigation title of the sheet that makes a lane from tags.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नई लेन"
           }
         }
       }
     },
-    "New topic": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "नया विषय"
+    "New Lane from Tags…" : {
+      "comment" : "Mac Add menu item: make a lane by picking tags."
+    },
+    "New lane…" : {
+      "comment" : "Lane menu action in Today: opens the sheet that makes a lane from tags.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नई लेन…"
           }
         }
       }
     },
-    "New topic…": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "नया विषय…"
+    "New topic" : {
+      "comment" : "Navigation title of the sheet that makes a lane from a topic in your own words.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नया विषय"
           }
         }
       }
     },
-    "No new writers yet": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अभी कोई नया लेखक नहीं"
+    "New topic…" : {
+      "comment" : "Lane menu action in Today: opens the sheet that makes a lane from a topic written in your own words.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नया विषय…"
           }
         }
       }
+    },
+    "New Topic…" : {
+      "comment" : "Mac Add menu item: make a lane from a topic in your own words."
     },
-    "No posts on Medium under this tag": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Medium पर इस टैग में कोई पोस्ट नहीं"
+    "No issue yet" : {
+      "comment" : "Mac issue preview empty state when no newsletter issue draft exists.\nMac issue view empty state when no newsletter issue draft exists."
+    },
+    "No new writers yet" : {
+      "comment" : "Siri card title when the lane has no new writers.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी कोई नया लेखक नहीं"
           }
         }
       }
     },
-    "No stories left": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कोई कहानी नहीं बची"
+    "No posts on Medium under this tag" : {
+      "comment" : "New topic sheet: detail under a suggested tag whose Medium feed is empty.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medium पर इस टैग में कोई पोस्ट नहीं"
           }
         }
       }
     },
-    "No tags seen beside this lane yet. Refresh Today or explore a tag.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "इस लेन के साथ अभी कोई टैग नहीं दिखा। आज रीफ़्रेश करें या कोई टैग खोजें।"
+    "No stories left" : {
+      "comment" : "Mac deck empty state title when every story has been decided.\nToday screen empty state title when every story card in the deck has been swiped.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई कहानी नहीं बची"
           }
         }
       }
     },
-    "No tool calls yet.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अभी कोई टूल कॉल नहीं।"
+    "No tags seen beside this lane yet. Refresh Today or explore a tag." : {
+      "comment" : "Potential tags section: shown when no other tags appeared on this lane's posts yet.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस लेन के साथ अभी कोई टैग नहीं दिखा। आज रीफ़्रेश करें या कोई टैग खोजें।"
           }
         }
       }
     },
-    "No writers left": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कोई लेखक नहीं बचा"
+    "No tool calls yet." : {
+      "comment" : "Settings debug section: shown before the model has called any tool.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी कोई टूल कॉल नहीं।"
           }
         }
       }
     },
-    "Nobody shortlisted yet": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अभी शॉर्टलिस्ट में कोई नहीं"
+    "No writers left" : {
+      "comment" : "Mac deck empty state title when every writer has been decided.\nToday screen empty state title when every writer card in the deck has been swiped.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई लेखक नहीं बचा"
           }
         }
       }
     },
-    "None of those tags has posts on Medium. Try other words.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "इनमें से किसी टैग पर Medium में पोस्ट नहीं हैं। दूसरे शब्द आज़माएँ।"
+    "Nobody shortlisted yet" : {
+      "comment" : "Shortlist screen empty state title.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी शॉर्टलिस्ट में कोई नहीं"
           }
         }
       }
     },
-    "Nothing is sent unless you share the file yourself.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "जब तक आप ख़ुद फ़ाइल शेयर न करें, कुछ नहीं भेजा जाता।"
+    "None of those tags has posts on Medium. Try other words." : {
+      "comment" : "New topic sheet note when no suggested tag has posts on Medium.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इनमें से किसी टैग पर Medium में पोस्ट नहीं हैं। दूसरे शब्द आज़माएँ।"
           }
         }
       }
     },
-    "Nothing to shortlist.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "शॉर्टलिस्ट करने के लिए कुछ नहीं।"
+    "Nothing is sent unless you share the file yourself." : {
+      "comment" : "Ask sheet: privacy note under the feedback file.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जब तक आप ख़ुद फ़ाइल शेयर न करें, कुछ नहीं भेजा जाता।"
           }
         }
       }
     },
-    "On this device, Apple Intelligence writes the “why” lines, outreach and issue drafts, and answers in Ask. It reads only feed text and what Scout stored, through tools that return your data. Code decides every score, count, link and order, and hides any answer with numbers or links that aren't in your data.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "इस डिवाइस पर Apple Intelligence “क्यों” वाली पंक्तियाँ, संपर्क नोट और अंक के ड्राफ़्ट लिखता है, और Ask में जवाब देता है। यह सिर्फ़ फ़ीड का टेक्स्ट और Scout में सहेजा डेटा पढ़ता है, उन टूल से जो आपका डेटा लौटाते हैं। हर स्कोर, गिनती, लिंक और क्रम कोड तय करता है, और जिस जवाब में ऐसे नंबर या लिंक हों जो आपके डेटा में नहीं हैं, उसे छिपा देता है।"
+    "Nothing to shortlist." : {
+      "comment" : "Siri reply to Shortlist all when no Scout card was shown first.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शॉर्टलिस्ट करने के लिए कुछ नहीं।"
           }
         }
       }
     },
-    "One-line note": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "एक पंक्ति का नोट"
+    "On this device, Apple Intelligence writes the “why” lines, outreach and issue drafts, and answers in Ask. It reads only feed text and what Scout stored, through tools that return your data. Code decides every score, count, link and order, and hides any answer with numbers or links that aren't in your data." : {
+      "comment" : "Settings, Apple Intelligence section: explains what the model writes and what code decides.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस डिवाइस पर Apple Intelligence “क्यों” वाली पंक्तियाँ, संपर्क नोट और अंक के ड्राफ़्ट लिखता है, और Ask में जवाब देता है। यह सिर्फ़ फ़ीड का टेक्स्ट और Scout में सहेजा डेटा पढ़ता है, उन टूल से जो आपका डेटा लौटाते हैं। हर स्कोर, गिनती, लिंक और क्रम कोड तय करता है, और जिस जवाब में ऐसे नंबर या लिंक हों जो आपके डेटा में नहीं हैं, उसे छिपा देता है।"
           }
         }
       }
     },
-    "Open Deck": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "डेक खोलें"
+    "One-line note" : {
+      "comment" : "Issue editor entry row: placeholder of the one-line note about this story.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक पंक्ति का नोट"
           }
         }
       }
     },
-    "Open deck": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "डेक खोलें"
+    "Open deck" : {
+      "comment" : "Siri card button that opens Scout on the Today deck.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डेक खोलें"
           }
         }
       }
     },
-    "Open in Reader": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "रीडर में खोलें"
+    "Open Deck" : {
+      "comment" : "Name of the Open deck button's intent on the Siri card; hidden from Shortcuts.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डेक खोलें"
           }
         }
       }
     },
-    "Open post": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पोस्ट खोलें"
+    "Open in Reader" : {
+      "comment" : "Reader button that opens the post in Safari's reader view.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रीडर में खोलें"
           }
         }
       }
     },
-    "Open the thread on Hacker News": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hacker News पर थ्रेड खोलें"
+    "Open post" : {
+      "comment" : "Shortlist row button that opens the writer's best post in the browser.\nShortlisted story row button that opens the post in the browser.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पोस्ट खोलें"
           }
         }
       }
     },
-    "Open the writers you shortlisted.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "शॉर्टलिस्ट किए लेखक खोलें।"
+    "Open the thread on Hacker News" : {
+      "comment" : "Thread brief sheet: link that opens the discussion on news.ycombinator.com.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hacker News पर थ्रेड खोलें"
           }
         }
       }
     },
-    "Opens settings to switch role pack": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "रोल पैक बदलने के लिए सेटिंग्स खोलता है"
+    "Open the writers you shortlisted." : {
+      "comment" : "Shortcuts description of the Show My Shortlist action.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शॉर्टलिस्ट किए लेखक खोलें।"
           }
         }
       }
     },
-    "Opens the article": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "लेख खोलता है"
+    "Opens settings to switch role pack" : {
+      "comment" : "VoiceOver hint on the role pack chip in the Today header.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रोल पैक बदलने के लिए सेटिंग्स खोलता है"
           }
         }
       }
     },
-    "Outreach note": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "संपर्क नोट"
+    "Opens the article" : {
+      "comment" : "VoiceOver hint on a story card that opens the article in the reader.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लेख खोलता है"
           }
         }
       }
+    },
+    "Optional. The Editor agent follows its angle for the title and intro; facts still come from your stories." : {
+      "comment" : "Issue editor: footer explaining the optional angle field."
+    },
+    "Or a Medium publication or feed link" : {
+      "comment" : "Compare screen: placeholder of the field for any other Medium publication name or feed link."
     },
-    "Pass": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "छोड़ें"
+    "Outreach note" : {
+      "comment" : "Shortlist row: placeholder of the editable outreach note to this writer.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "संपर्क नोट"
           }
         }
       }
     },
-    "Pitches": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पिच"
+    "Packaging and voice · counted in code" : {
+      "comment" : "Compare screen: section header above title and phrase signals counted in code."
+    },
+    "Pass" : {
+      "comment" : "Mac Card menu item: skip the selected card (Command-Delete).\nMac deck list context menu: skip this story.\nMac deck list context menu: skip this writer.\nMac detail pane button: skip this card.\nVoiceOver action on the top card of the swipe deck: skip it.\nVoiceOver label of the round X button under the swipe deck: skip the top card.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "छोड़ें"
           }
         }
       }
+    },
+    "Pass (⌘⌫)" : {
+      "comment" : "Tooltip of the Mac detail pane Pass button, with its keyboard shortcut."
+    },
+    "Pick a card" : {
+      "comment" : "Mac detail pane placeholder before a card is selected in the list."
+    },
+    "Pick two publications and compare them on device." : {
+      "comment" : "Mac Compare section placeholder description."
     },
-    "Posts / week": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पोस्ट / हफ़्ता"
+    "Pitches" : {
+      "comment" : "Search screen: section header above imported pitches.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पिच"
           }
         }
       }
     },
-    "Potential tags · seen beside your lane tags": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "संभावित टैग · आपकी लेन के टैग के साथ दिखे"
+    "Posts / week" : {
+      "comment" : "Writer card stats: column header for how many posts the writer publishes a week.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पोस्ट / हफ़्ता"
           }
         }
       }
     },
-    "Prepare feedback for Apple": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple के लिए फ़ीडबैक तैयार करें"
+    "Posts with assistant phrases" : {
+      "comment" : "Compare screen table row: posts containing phrases typical of AI assistants."
+    },
+    "Potential tags · seen beside your lane tags" : {
+      "comment" : "Section header above tags that appeared on posts beside your lane's tags.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "संभावित टैग · आपकी लेन के टैग के साथ दिखे"
           }
         }
       }
     },
-    "Preview": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पूर्वावलोकन"
+    "Prepare feedback for Apple" : {
+      "comment" : "Ask sheet, after a thumbs-down: button that writes a feedback file for Apple about this answer.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple के लिए फ़ीडबैक तैयार करें"
           }
         }
       }
     },
-    "Private Cloud Compute is off: it needs an entitlement this build doesn't have. Everything runs on device.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Private Cloud Compute बंद है: इसके लिए एक एंटाइटलमेंट चाहिए जो इस बिल्ड में नहीं है। सब कुछ डिवाइस पर चलता है।"
+    "Preview" : {
+      "comment" : "Issue editor toolbar button that shows the rendered issue.\nMac issue preview: format option that shows the rendered issue.\nNavigation title of the Mac issue preview.\nNavigation title of the issue preview sheet.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पूर्वावलोकन"
           }
         }
       }
     },
-    "RSS ✓ · llms.txt ✓": {
-      "shouldTranslate": false
-    },
-    "Rank cards with this tag lower in the active role pack.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "चालू रोल पैक में इस टैग वाले कार्ड नीचे रखें।"
+    "Private Cloud Compute is off: it needs an entitlement this build doesn't have. Everything runs on device." : {
+      "comment" : "Settings, Apple Intelligence section: explains why Private Cloud Compute is off in this build.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Private Cloud Compute बंद है: इसके लिए एक एंटाइटलमेंट चाहिए जो इस बिल्ड में नहीं है। सब कुछ डिवाइस पर चलता है।"
           }
         }
       }
+    },
+    "Publication" : {
+      "comment" : "Shortcuts parameter of Check a Publication for Slop: which Medium publication to read.\nShortcuts type name for a Medium programming publication."
     },
-    "Rated": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "रेट किए गए"
+    "Publication vs publication" : {
+      "comment" : "Mac Compare section placeholder title before two publications are picked."
+    },
+    "Publications" : {
+      "comment" : "Short title of the Check Programming Publications shortcut in the Shortcuts app and Spotlight."
+    },
+    "Quote · found in article" : {
+      "comment" : "Compare screen: label above a quote that code found in the article."
+    },
+    "Rank cards with this tag lower in the active role pack." : {
+      "comment" : "Shortcuts description of the Mute a Tag action.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चालू रोल पैक में इस टैग वाले कार्ड नीचे रखें।"
           }
         }
       }
     },
-    "Reading Medium RSS…": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Medium RSS पढ़ा जा रहा है…"
+    "Rated" : {
+      "comment" : "Evaluations screen: label of how many model runs you rated thumbs up or down.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रेट किए गए"
           }
         }
       }
+    },
+    "Read a publication's latest posts on device with Apple Intelligence and report solid writing, good slop and bad slop." : {
+      "comment" : "Shortcuts description of Check a Publication for Slop. Slop means low-quality, formulaic writing."
     },
-    "Reading on device…": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "डिवाइस पर पढ़ा जा रहा है…"
+    "Read Article" : {
+      "comment" : "Mac Card menu item: open the selected card's article in the reader."
+    },
+    "Read the feeds again (⌘R)" : {
+      "comment" : "Tooltip of the Mac deck Refresh button, with its keyboard shortcut."
+    },
+    "Reading feeds…" : {
+      "comment" : "Mac deck progress label while Scout reads the lane's feeds."
+    },
+    "Reading Medium RSS…" : {
+      "comment" : "Today screen: progress label while Scout fetches the lane's Medium RSS feeds.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medium RSS पढ़ा जा रहा है…"
           }
         }
       }
     },
-    "Reading the %@ feed…": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ फ़ीड पढ़ी जा रही है…"
+    "Reading on device…" : {
+      "comment" : "Search screen drop zone status while a pitch file is read on device.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डिवाइस पर पढ़ा जा रहा है…"
           }
         }
       }
     },
-    "Reading the thread on device…": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "डिवाइस पर थ्रेड पढ़ा जा रहा है…"
+    "Reading the %@ feed…" : {
+      "comment" : "Tag catalog status while a tag's Medium feed loads. %@ is the tag.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ फ़ीड पढ़ी जा रही है…"
           }
         }
       }
     },
-    "Reading their Hacker News history…": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "उनका Hacker News इतिहास पढ़ा जा रहा है…"
+    "Reading the thread on device…" : {
+      "comment" : "Thread brief sheet: shown with a spinner while the on-device model reads the thread.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डिवाइस पर थ्रेड पढ़ा जा रहा है…"
           }
         }
       }
     },
-    "Reads medium.com/feed/tag/… once. Every tag on those posts joins the catalog.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "medium.com/feed/tag/… एक बार पढ़ता है। उन पोस्ट का हर टैग कैटलॉग में जुड़ जाता है।"
+    "Reading their Hacker News history…" : {
+      "comment" : "Hacker News person card: progress label while their submissions load.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उनका Hacker News इतिहास पढ़ा जा रहा है…"
           }
         }
       }
     },
-    "Rehearsal render · not real Siri": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "रिहर्सल रेंडर · असली Siri नहीं"
+    "Reads medium.com/feed/tag/… once. Every tag on those posts joins the catalog." : {
+      "comment" : "Tag catalog footer: explains what Explore does. medium.com/feed/tag/ is a web address, not translated.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "medium.com/feed/tag/… एक बार पढ़ता है। उन पोस्ट का हर टैग कैटलॉग में जुड़ जाता है।"
           }
         }
       }
     },
-    "Rejected by code": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कोड ने अस्वीकार किया"
+    "Refresh" : {
+      "comment" : "Mac deck toolbar button that reads the feeds again."
+    },
+    "Rejected by code" : {
+      "comment" : "Evaluations screen, per role section: label of how many runs code rejected.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोड ने अस्वीकार किया"
           }
         }
       }
     },
-    "Remove": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "हटाएँ"
+    "Remove" : {
+      "comment" : "Shortlist row swipe action that takes the writer off the shortlist.\nShortlisted story row swipe action that takes the story off the shortlist.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हटाएँ"
           }
         }
       }
     },
-    "Reset what Scout learned": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scout ने जो सीखा उसे रीसेट करें"
+    "Reset what Scout learned" : {
+      "comment" : "Settings: destructive button that clears the tag weights learned from swipes.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scout ने जो सीखा उसे रीसेट करें"
           }
         }
       }
     },
-    "Role pack": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "रोल पैक"
+    "Role pack" : {
+      "comment" : "Settings: section header for choosing, importing and sharing role packs.\nTooltip of the Mac toolbar menu that switches the role pack.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रोल पैक"
           }
         }
       }
+    },
+    "RSS ✓ · llms.txt ✓" : {
+      "comment" : "Card badge: the writer's site has an RSS feed and an llms.txt file. Technical names, not translated.",
+      "shouldTranslate" : false
     },
-    "Runs": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "रन"
+    "Runs" : {
+      "comment" : "Evaluations screen, per role section: label of the number of runs for this role.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रन"
           }
         }
       }
     },
-    "Runs stay on this device. Export only shares what you choose.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "रन इसी डिवाइस पर रहते हैं। एक्सपोर्ट सिर्फ़ वही शेयर करता है जो आप चुनें।"
+    "Runs stay on this device. Export only shares what you choose." : {
+      "comment" : "Evaluations screen footer: privacy note about model runs.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रन इसी डिवाइस पर रहते हैं। एक्सपोर्ट सिर्फ़ वही शेयर करता है जो आप चुनें।"
           }
         }
       }
+    },
+    "Save" : {
+      "comment" : "Mac issue preview toolbar menu for saving the issue to a file."
+    },
+    "Save HTML…" : {
+      "comment" : "Mac issue preview Save menu item: save the issue as an HTML file."
     },
-    "SCOUT · %@": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SCOUT · %@"
+    "Save llms.txt…" : {
+      "comment" : "Mac issue preview Save menu item: save the issue as an llms.txt file. llms.txt is a file name, not translated."
+    },
+    "Save Markdown…" : {
+      "comment" : "Mac issue preview Save menu item: save the issue as a Markdown file."
+    },
+    "Save the issue to a file" : {
+      "comment" : "Tooltip of the Mac issue preview Save menu."
+    },
+    "Scan the latest posts of Level Up Coding, Better Programming, ITNEXT, JavaScript in Plain English, Stackademic and Data Science Collective for formula titles, one-writer queues and stock phrases." : {
+      "comment" : "Shortcuts description of Check Programming Publications. The publication names are Medium publication titles, not translated."
+    },
+    "Scout" : {
+      "comment" : "Mac main window title. The app name; usually not translated."
+    },
+    "SCOUT · %@" : {
+      "comment" : "Siri card header in capitals. %@ is the lane name, also in capitals.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SCOUT · %@"
           }
         }
       }
     },
-    "Scout Card": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scout कार्ड"
+    "Scout Card" : {
+      "comment" : "Internal name of the snippet intent that draws the Scout card in Siri; hidden from Shortcuts.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scout कार्ड"
           }
         }
       }
     },
-    "Scout Today's New Writers": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आज के नए लेखक खोजें"
+    "Scout hasn't seen @%@ yet." : {
+      "comment" : "Siri reply to Shortlist a Writer when no stored post has this author. %@ is the handle without the @.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scout ने @%@ को अभी तक नहीं देखा।"
           }
         }
       }
     },
-    "Scout hasn't seen @%@ yet.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scout ने @%@ को अभी तक नहीं देखा।"
+    "Scout reads each publication’s latest posts with Apple Intelligence on this device, using one rubric for every writer: clarity, depth, evidence and originality. Counts, shares and averages are computed in code." : {
+      "comment" : "Compare screen intro: explains how publications are judged and what code computes."
+    },
+    "Scout reads open feeds and ranks what it finds in code. Pick the kind of scouting you do; you can switch or import another pack later." : {
+      "comment" : "Role pack picker shown on first launch: explains role packs.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scout खुली फ़ीड पढ़ता है और जो मिलता है उसे कोड से रैंक करता है। आप किस तरह की खोज करते हैं, वह चुनें; बाद में पैक बदल या इंपोर्ट कर सकते हैं।"
           }
         }
       }
     },
-    "Scout reads open feeds and ranks what it finds in code. Pick the kind of scouting you do; you can switch or import another pack later.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scout खुली फ़ीड पढ़ता है और जो मिलता है उसे कोड से रैंक करता है। आप किस तरह की खोज करते हैं, वह चुनें; बाद में पैक बदल या इंपोर्ट कर सकते हैं।"
+    "Scout reads the page's own feed links, follows redirects and tries common feed paths. Optional lanes: Hacker News, Show HN and Apple developer news are already in the Engineering pack." : {
+      "comment" : "Add a site sheet footer: explains how Scout finds a site's feeds and which lanes the Engineering pack already has.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scout पेज के अपने फ़ीड लिंक पढ़ता है, रीडायरेक्ट फ़ॉलो करता है और आम फ़ीड पते आज़माता है। वैकल्पिक लेन: Hacker News, Show HN और Apple developer news पहले से Engineering पैक में हैं।"
           }
         }
       }
     },
-    "Scout reads the page's own feed links, follows redirects and tries common feed paths. Optional lanes: Hacker News, Show HN and Apple developer news are already in the Engineering pack.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scout पेज के अपने फ़ीड लिंक पढ़ता है, रीडायरेक्ट फ़ॉलो करता है और आम फ़ीड पते आज़माता है। वैकल्पिक लेन: Hacker News, Show HN और Apple developer news पहले से Engineering पैक में हैं।"
+    "Scout Today's New Writers" : {
+      "comment" : "Shortcuts and Siri action name: find today's best-matching writers for a lane.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आज के नए लेखक खोजें"
           }
         }
       }
+    },
+    "scout-model-runs.jsonl" : {
+      "comment" : "File name in the share sheet preview for the exported model runs. Not translated.",
+      "shouldTranslate" : false
     },
-    "Search": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "खोज"
+    "Search" : {
+      "comment" : "Mac Go menu item: show search (Command-4).\nMac sidebar row: search stored writers and posts.\nNavigation title of the Search screen.\nTab bar item for searching stored writers and posts.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खोज"
           }
         }
       }
     },
-    "Settings": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सेटिंग्स"
+    "Second" : {
+      "comment" : "Compare screen, narrow layout: label of the picker for the second publication.\nCompare screen: label of the picker for the second publication."
+    },
+    "Settings" : {
+      "comment" : "Navigation title of the Settings sheet.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेटिंग्स"
           }
         }
       }
     },
-    "Share": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "शेयर करें"
+    "Settings…" : {
+      "comment" : "Mac role pack menu item that opens Settings."
+    },
+    "Share" : {
+      "comment" : "Ask sheet: shares the prepared feedback file.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शेयर करें"
           }
         }
       }
     },
-    "Share %@": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ शेयर करें"
+    "Share %@" : {
+      "comment" : "Settings, Role pack section: shares the active pack as a file. %@ is the pack's name.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ शेयर करें"
           }
         }
       }
     },
-    "Share Markdown / HTML": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Markdown / HTML शेयर करें"
+    "Share llms.txt" : {
+      "comment" : "Issue editor Export menu item that shares the issue as an llms.txt file. llms.txt is a file name, not translated.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "llms.txt शेयर करें"
           }
         }
       }
     },
-    "Share llms.txt": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "llms.txt शेयर करें"
+    "Share Markdown / HTML" : {
+      "comment" : "Issue editor Export menu item that shares the issue as Markdown and HTML files.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markdown / HTML शेयर करें"
           }
         }
       }
     },
-    "Shortlist": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "शॉर्टलिस्ट"
+    "Shortlist" : {
+      "comment" : "Mac Card menu item: shortlist the selected writer or story (Command-Return).\nMac Go menu item: show the shortlist (Command-2).\nMac deck list context menu: shortlist this story.\nMac deck list context menu: shortlist this writer.\nMac detail pane button: shortlist this card.\nMac sidebar row: the shortlist of kept writers and stories.\nNavigation title of the Shortlist screen.\nShort title of the Show My Shortlist shortcut in the Shortcuts app and Spotlight.\nTab bar item for the shortlist of writers and stories you kept.\nVoiceOver action on the top card of the swipe deck: shortlist this writer or story.\nVoiceOver label of the round checkmark button under the swipe deck: shortlist the top card.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शॉर्टलिस्ट"
           }
         }
       }
+    },
+    "Shortlist (⌘↩)" : {
+      "comment" : "Tooltip of the Mac detail pane Shortlist button, with its keyboard shortcut."
     },
-    "Shortlist All": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सभी को शॉर्टलिस्ट करें"
+    "Shortlist a Writer" : {
+      "comment" : "Shortcuts and Siri action name: shortlist a stored writer by handle.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लेखक को शॉर्टलिस्ट करें"
           }
         }
       }
     },
-    "Shortlist a Writer": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "लेखक को शॉर्टलिस्ट करें"
+    "Shortlist all" : {
+      "comment" : "Siri card button that shortlists every writer shown on the card.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सभी को शॉर्टलिस्ट करें"
           }
         }
       }
     },
-    "Shortlist all": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सभी को शॉर्टलिस्ट करें"
+    "Shortlist All" : {
+      "comment" : "Name of the Shortlist all button's intent on the Siri card; hidden from Shortcuts.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सभी को शॉर्टलिस्ट करें"
           }
         }
       }
     },
-    "Shortlist writer": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "लेखक को शॉर्टलिस्ट करें"
+    "Shortlist writer" : {
+      "comment" : "Shortlisted story row button that also shortlists the story's writer.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लेखक को शॉर्टलिस्ट करें"
           }
         }
       }
     },
-    "Shortlist.csv": {
-      "shouldTranslate": false
+    "Shortlist.csv" : {
+      "comment" : "File name shown in the share sheet preview for the CSV shortlist export. Not translated.",
+      "shouldTranslate" : false
     },
-    "Shortlist.md": {
-      "shouldTranslate": false
+    "Shortlist.md" : {
+      "comment" : "File name shown in the share sheet preview for the Markdown shortlist export. Not translated.",
+      "shouldTranslate" : false
     },
-    "Shortlisted %@.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ शॉर्टलिस्ट में।"
+    "Shortlisted %@." : {
+      "comment" : "Siri reply after Shortlist a Writer succeeds. %@ is the writer's name.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ शॉर्टलिस्ट में।"
           }
         }
       }
     },
-    "Shortlisted %lld writers.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld लेखक शॉर्टलिस्ट में।"
+    "Shortlisted %lld writers." : {
+      "comment" : "Siri reply to Shortlist all. %lld is how many writers were added (never 1).",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld लेखक शॉर्टलिस्ट में।"
           }
         }
       }
     },
-    "Shortlisted one writer.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "एक लेखक शॉर्टलिस्ट में।"
+    "Shortlisted one writer." : {
+      "comment" : "Siri reply to Shortlist all when exactly one writer was added.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक लेखक शॉर्टलिस्ट में।"
           }
         }
       }
     },
-    "Show My Shortlist": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "मेरी शॉर्टलिस्ट दिखाएँ"
+    "Show My Shortlist" : {
+      "comment" : "Shortcuts and Siri action name: open the Shortlist tab.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेरी शॉर्टलिस्ट दिखाएँ"
           }
         }
       }
     },
-    "Site says": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "साइट कहती है"
-          }
-        }
-      }
+    "Signal" : {
+      "comment" : "Compare screen table: column header above the names of the signals."
     },
-    "Sorted by match · code decides the order": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "मेल के हिसाब से · क्रम कोड तय करता है"
+    "Site says" : {
+      "comment" : "Card label before a summary taken from the writer's site (its llms.txt file).",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "साइट कहती है"
           }
         }
       }
+    },
+    "Slop Check" : {
+      "comment" : "Short title of the Check a Publication for Slop shortcut in the Shortcuts app and Spotlight. Slop means low-quality, formulaic writing."
     },
-    "Spotlight · featuring a writer": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spotlight · एक लेखक को दिखा रहा है"
+    "Sorted by match · code decides the order" : {
+      "comment" : "Search screen: section header above results; code, not the model, orders them.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेल के हिसाब से · क्रम कोड तय करता है"
           }
         }
       }
     },
-    "Stories": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कहानियाँ"
+    "Spotlight · featuring a writer" : {
+      "comment" : "Issue editor progress row: the Spotlight agent is featuring one shortlisted writer.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spotlight · एक लेखक को दिखा रहा है"
           }
         }
       }
     },
-    "Story": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कहानी"
+    "Stackademic" : {
+      "comment" : "Name of a Medium programming publication in Shortcuts. Proper name, not translated."
+    },
+    "Stock phrases per 1,000 words" : {
+      "comment" : "Compare screen table row: stock phrases per thousand words."
+    },
+    "Stories" : {
+      "comment" : "Deck mode in the Today segmented picker: the deck shows story cards.\nShortlist screen: section header above the stories you kept.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कहानियाँ"
           }
         }
       }
     },
-    "Suggested by Apple Intelligence · %@": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple Intelligence का सुझाव · %@"
+    "Story" : {
+      "comment" : "Story card label when only one lane found this story.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कहानी"
           }
         }
       }
     },
-    "Suggested lanes · tags seen together": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सुझाई गई लेन · साथ दिखे टैग"
+    "Suggested by Apple Intelligence · %@" : {
+      "comment" : "New topic sheet: detail under a tag Apple Intelligence suggested. %@ is the post count text, such as 12 posts now.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence का सुझाव · %@"
           }
         }
       }
+    },
+    "Suggested lanes" : {
+      "comment" : "Mac sidebar section header above tag pairs that often appear together."
     },
-    "Suggested pairs": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सुझाई गई जोड़ियाँ"
+    "Suggested lanes · tags seen together" : {
+      "comment" : "Lane menu section header listing pairs of tags that often appear on the same posts.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सुझाई गई लेन · साथ दिखे टैग"
           }
         }
       }
     },
-    "Surfaced by": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "किसने दिखाया"
+    "Suggested pairs" : {
+      "comment" : "New lane sheet: section header above tag pairs that often appear together.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सुझाई गई जोड़ियाँ"
           }
         }
       }
     },
-    "Surfaced by %lld of your lanes": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आपकी %lld लेन ने दिखाया"
+    "Surfaced by" : {
+      "comment" : "Search filter: picker label for the minimum number of your lanes that found the post.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "किसने दिखाया"
           }
         }
       }
     },
-    "Swipe a few cards and Scout starts weighting tags you keep or pass.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कुछ कार्ड स्वाइप करें, Scout आपके रखे या छोड़े टैग का वज़न तय करने लगेगा।"
+    "Surfaced by %lld of your lanes" : {
+      "comment" : "Story card label. %lld is how many of your lanes found this story (2 or more).",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी %lld लेन ने दिखाया"
           }
         }
       }
     },
-    "Swipe a few stories up first.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पहले कुछ कहानियाँ ऊपर स्वाइप करें।"
+    "swiftbysundell.com" : {
+      "comment" : "Add a site sheet: placeholder in the address field, an example blog domain. Not translated.",
+      "shouldTranslate" : false
+    },
+    "Swipe a few cards and Scout starts weighting tags you keep or pass." : {
+      "comment" : "Settings: shown before any swipes have tuned the pack.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कुछ कार्ड स्वाइप करें, Scout आपके रखे या छोड़े टैग का वज़न तय करने लगेगा।"
           }
         }
       }
     },
-    "Swipe a writer or story up in Today to add it here.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "यहाँ जोड़ने के लिए आज में किसी लेखक या कहानी को ऊपर स्वाइप करें।"
+    "Swipe a few stories up first." : {
+      "comment" : "Issue editor message when Draft with agents is tapped before any story was added to the issue.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पहले कुछ कहानियाँ ऊपर स्वाइप करें।"
           }
         }
       }
     },
-    "Swipe right on a writer in Today.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आज में किसी लेखक पर दाएँ स्वाइप करें।"
+    "Swipe a writer or story up in Today to add it here." : {
+      "comment" : "Issue editor: shown when the issue has no entries yet.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यहाँ जोड़ने के लिए आज में किसी लेखक या कहानी को ऊपर स्वाइप करें।"
           }
         }
       }
     },
-    "Swipes": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "स्वाइप"
+    "Swipe right on a writer in Today." : {
+      "comment" : "Shortlist screen empty state description: how to shortlist someone.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आज में किसी लेखक पर दाएँ स्वाइप करें।"
           }
         }
       }
     },
-    "Tag": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "टैग"
+    "Swipes" : {
+      "comment" : "Settings: label of how many cards you kept and passed in this pack.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्वाइप"
           }
         }
       }
     },
-    "Tag catalog": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "टैग कैटलॉग"
+    "Tag" : {
+      "comment" : "Shortcuts parameter of Mute a Tag: the Medium tag to mute.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "टैग"
           }
         }
       }
     },
-    "Tags Scout already knows": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scout के जाने-पहचाने टैग"
+    "Tag catalog" : {
+      "comment" : "Navigation title of the tag catalog, every tag Scout has seen.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "टैग कैटलॉग"
           }
         }
       }
     },
-    "Tags this week": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "इस हफ़्ते के टैग"
+    "Tags Scout already knows" : {
+      "comment" : "New topic sheet: section header above tags from the catalog that are close to the topic.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scout के जाने-पहचाने टैग"
           }
         }
       }
+    },
+    "Tags seen together on %lld posts" : {
+      "comment" : "Tooltip on a suggested lane in the Mac sidebar. %lld is how many posts carry both tags."
     },
-    "The answer used numbers or links that aren't in your data, so Scout hid it. Try asking another way.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "जवाब में ऐसे नंबर या लिंक थे जो आपके डेटा में नहीं हैं, इसलिए Scout ने उसे छिपा दिया। दूसरे तरीक़े से पूछें।"
+    "Tags this week" : {
+      "comment" : "New lane sheet: section header above the tags seen on this week's posts, each with a post count.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस हफ़्ते के टैग"
           }
         }
       }
     },
-    "The number is how many fetched posts carried that tag beside one of your lane's tags. The arrow reads that tag's feed to find more.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "नंबर बताता है कि कितनी पोस्ट पर यह टैग आपकी लेन के किसी टैग के साथ था। तीर उस टैग की फ़ीड पढ़कर और खोजता है।"
+    "The answer used numbers or links that aren't in your data, so Scout hid it. Try asking another way." : {
+      "comment" : "Ask sheet: shown instead of a model answer that code hid because it had numbers or links not in your data.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जवाब में ऐसे नंबर या लिंक थे जो आपके डेटा में नहीं हैं, इसलिए Scout ने उसे छिपा दिया। दूसरे तरीक़े से पूछें।"
           }
         }
       }
     },
-    "There's no discussion on this story yet.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "इस कहानी पर अभी कोई चर्चा नहीं है।"
+    "The number is how many fetched posts carried that tag beside one of your lane's tags. The arrow reads that tag's feed to find more." : {
+      "comment" : "Potential tags section footer: explains the number beside each tag and the arrow button.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नंबर बताता है कि कितनी पोस्ट पर यह टैग आपकी लेन के किसी टैग के साथ था। तीर उस टैग की फ़ीड पढ़कर और खोजता है।"
           }
         }
       }
     },
-    "Thinking on device…": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "डिवाइस पर सोच रहा है…"
+    "There's no discussion on this story yet." : {
+      "comment" : "Thread brief sheet message when the Hacker News story has no comments.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस कहानी पर अभी कोई चर्चा नहीं है।"
           }
         }
       }
     },
-    "This device doesn't support Apple Intelligence.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "यह डिवाइस Apple Intelligence सपोर्ट नहीं करता।"
+    "Thinking on device…" : {
+      "comment" : "Ask sheet: shown with a spinner while the on-device model answers.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डिवाइस पर सोच रहा है…"
           }
         }
       }
     },
-    "This language isn't supported yet.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "यह भाषा अभी सपोर्ट नहीं है।"
+    "This device doesn't support Apple Intelligence." : {
+      "comment" : "Message where on-device text would appear: this device can't run Apple Intelligence.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह डिवाइस Apple Intelligence सपोर्ट नहीं करता।"
           }
         }
       }
     },
-    "This took too long. Try again.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "बहुत देर लगी। फिर कोशिश करें।"
+    "This language isn't supported yet." : {
+      "comment" : "Message when the on-device model doesn't support the current language.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह भाषा अभी सपोर्ट नहीं है।"
           }
         }
       }
     },
-    "Thread brief": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "थ्रेड का सार"
+    "This took too long. Try again." : {
+      "comment" : "Message when the on-device model timed out.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बहुत देर लगी। फिर कोशिश करें।"
           }
         }
       }
     },
-    "Title shape": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "शीर्षक का ढंग"
+    "Thread brief" : {
+      "comment" : "Hacker News person card button: opens an on-device summary of a comment thread.\nNavigation title of the sheet that summarizes a Hacker News comment thread.\nStory card button for a Hacker News story: opens an on-device summary of the comment thread.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "थ्रेड का सार"
           }
         }
       }
     },
-    "Today": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आज"
+    "Title shape" : {
+      "comment" : "Writer card stats: column header for how the writer's titles usually start.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शीर्षक का ढंग"
           }
         }
       }
     },
-    "Today's Writers": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आज के लेखक"
+    "Titles in a repeated template" : {
+      "comment" : "Compare screen table row: share of titles that follow a repeated template."
+    },
+    "Today" : {
+      "comment" : "Large title at the top of the Today screen (the swipe deck).\nMac Go menu item: show the Today deck for all lanes (Command-1).\nMac sidebar section header above the lanes.\nTab bar item for the Today swipe deck.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आज"
           }
         }
       }
     },
-    "Today's writers.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आज के लेखक।"
+    "Today's Writers" : {
+      "comment" : "Short title of the Scout Today's New Writers shortcut in the Shortcuts app and Spotlight.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आज के लेखक"
           }
         }
       }
     },
-    "Too much text for the on-device model.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "डिवाइस वाले मॉडल के लिए टेक्स्ट बहुत ज़्यादा है।"
+    "Today's writers." : {
+      "comment" : "Short Siri dialog shown beside the Scout card after Scout Today's New Writers.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आज के लेखक।"
           }
         }
       }
     },
-    "Tools that returned nothing (this session)": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "जिन टूल ने कुछ नहीं लौटाया (इस सत्र में)"
+    "Too much text for the on-device model." : {
+      "comment" : "Message when the prompt exceeded the on-device model's context size.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डिवाइस वाले मॉडल के लिए टेक्स्ट बहुत ज़्यादा है।"
           }
         }
       }
     },
-    "Try a longer window or another lane.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "लंबी अवधि या दूसरी लेन आज़माएँ।"
+    "Tools that returned nothing (this session)" : {
+      "comment" : "Evaluations screen: section header above model tools that returned empty output this session.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जिन टूल ने कुछ नहीं लौटाया (इस सत्र में)"
           }
         }
       }
     },
-    "Turn on Apple Intelligence in Settings for on-device notes.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "डिवाइस पर नोट के लिए सेटिंग्स में Apple Intelligence चालू करें।"
+    "Top read · %@ · %@" : {
+      "comment" : "Compare screen: label above the best post. The first placeholder is the publication name, the second its score.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Top read · %1$@ · %2$@"
           }
         }
       }
+    },
+    "Top writer’s share" : {
+      "comment" : "Compare screen table row: share of posts by the publication's most frequent writer."
     },
-    "Typical length": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आम लंबाई"
+    "Try a longer window or another lane." : {
+      "comment" : "Mac deck empty state description: suggests a longer time window or another lane.\nToday screen empty state description: suggests picking a longer time window or another lane.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लंबी अवधि या दूसरी लेन आज़माएँ।"
           }
         }
       }
     },
-    "What do you scout?": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आप क्या खोजते हैं?"
+    "Turn on Apple Intelligence in Settings for on-device notes." : {
+      "comment" : "Message where on-device text would appear: Apple Intelligence is turned off in Settings.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डिवाइस पर नोट के लिए सेटिंग्स में Apple Intelligence चालू करें।"
           }
         }
       }
     },
-    "What it's about (optional)": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "यह किस बारे में है (वैकल्पिक)"
+    "Typical length" : {
+      "comment" : "Writer card stats: column header for the writer's typical post length in words.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आम लंबाई"
           }
         }
       }
     },
-    "Why this builder · on-device model": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "यह बिल्डर क्यों · डिवाइस वाला मॉडल"
+    "Use ↑ and ↓ in the list. ⌘↩ shortlists, ⌘I adds to the issue, ⌘⌫ passes." : {
+      "comment" : "Mac detail pane placeholder: keyboard shortcuts for moving through and deciding cards."
+    },
+    "What do you scout?" : {
+      "comment" : "Navigation title of the role pack picker shown on first launch.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप क्या खोजते हैं?"
           }
         }
       }
     },
-    "Why this story · on-device model": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "यह कहानी क्यों · डिवाइस वाला मॉडल"
+    "What it's about (optional)" : {
+      "comment" : "New lane sheet: optional text field describing the lane's theme, used to explain matches.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह किस बारे में है (वैकल्पिक)"
           }
         }
       }
+    },
+    "Why · on-device model" : {
+      "comment" : "Compare screen: label above the on-device model's reason for the score."
     },
-    "Why this writer · on-device model": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "यह लेखक क्यों · डिवाइस वाला मॉडल"
+    "Why this builder · on-device model" : {
+      "comment" : "Hacker News person card: label above the on-device model's line on why this person fits the lane.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह बिल्डर क्यों · डिवाइस वाला मॉडल"
           }
         }
       }
     },
-    "Window": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अवधि"
+    "Why this story · on-device model" : {
+      "comment" : "Story card: label above the on-device model's line on why this story fits the lane.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह कहानी क्यों · डिवाइस वाला मॉडल"
           }
         }
       }
     },
-    "Write what you wanted (optional)": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आप क्या चाहते थे, लिखें (वैकल्पिक)"
+    "Why this writer · on-device model" : {
+      "comment" : "Writer card: label above the on-device model's line on why this writer fits the lane.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह लेखक क्यों · डिवाइस वाला मॉडल"
           }
         }
       }
     },
-    "Writer handle": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "लेखक का हैंडल"
+    "Window" : {
+      "comment" : "Lane menu in Today: label of the picker for how far back the deck looks for posts.\nMac deck toolbar: picker label for how far back the deck reads posts.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अवधि"
           }
         }
       }
     },
-    "Writer shortlisted": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "लेखक शॉर्टलिस्ट में"
+    "Write what you wanted (optional)" : {
+      "comment" : "Ask sheet, after a thumbs-down: optional field describing the answer you wanted.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप क्या चाहते थे, लिखें (वैकल्पिक)"
           }
         }
       }
     },
-    "Writer spotlight · Spotlight agent": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "लेखक स्पॉटलाइट · Spotlight एजेंट"
+    "Writer handle" : {
+      "comment" : "Shortcuts parameter of Follow a Writer: the writer's Medium handle.\nShortcuts parameter of Shortlist a Writer: the writer's Medium handle.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लेखक का हैंडल"
           }
         }
       }
     },
-    "Writers": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "लेखक"
+    "Writer shortlisted" : {
+      "comment" : "Shortlisted story row button title once the story's writer is on the shortlist.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लेखक शॉर्टलिस्ट में"
           }
         }
       }
     },
-    "You already follow @%@.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आप @%@ को पहले से फ़ॉलो करते हैं।"
+    "Writer spotlight · Spotlight agent" : {
+      "comment" : "Issue editor: section header above the featured writer chosen by the Spotlight agent.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लेखक स्पॉटलाइट · Spotlight एजेंट"
           }
         }
       }
     },
-    "Your swipes tune the pack: tags you keep rise, tags you pass fall. Scout does this in code, on this device.": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आपके स्वाइप पैक को ढालते हैं: रखे गए टैग ऊपर जाते हैं, छोड़े गए नीचे। Scout यह कोड से, इसी डिवाइस पर करता है।"
+    "Writers" : {
+      "comment" : "Deck mode in the Today segmented picker: the deck shows writer cards.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लेखक"
           }
         }
       }
     },
-    "^[%lld post](inflect: true) now": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अभी %lld पोस्ट"
+    "You already follow @%@." : {
+      "comment" : "Siri reply to Follow a Writer when that writer's lane already exists. %@ is the handle without the @.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप @%@ को पहले से फ़ॉलो करते हैं।"
           }
         }
       }
     },
-    "llms.txt": {
-      "shouldTranslate": false
-    },
-    "match": {
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "मेल"
+    "Your swipes tune the pack: tags you keep rise, tags you pass fall. Scout does this in code, on this device." : {
+      "comment" : "Role pack picker footer: explains that swipes reweight tags on device.",
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके स्वाइप पैक को ढालते हैं: रखे गए टैग ऊपर जाते हैं, छोड़े गए नीचे। Scout यह कोड से, इसी डिवाइस पर करता है।"
           }
         }
       }
-    },
-    "scout-model-runs.jsonl": {
-      "shouldTranslate": false
-    },
-    "swiftbysundell.com": {
-      "shouldTranslate": false
-    },
-    "· %lld": {
-      "shouldTranslate": false
-    },
-    "—": {
-      "shouldTranslate": false
-    },
-    "👍 / 👎": {
-      "shouldTranslate": false
     }
   },
-  "version": "1.1"
+  "version" : "1.1"
 }

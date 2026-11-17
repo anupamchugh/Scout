@@ -33,20 +33,20 @@ struct StoryCardView: View {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(post.authorName).font(.subheadline.weight(.semibold)).foregroundStyle(Color.ink).lineLimit(1)
                     if let handle = post.handle {
-                        Text("@\(handle)").font(.caption).foregroundStyle(Color.inkSecondary).lineLimit(1)
+                        Text("@\(handle)", comment: "Story card: the writer's Medium handle after an @ sign. %@ is the handle. Not translated.").font(.caption).foregroundStyle(Color.inkSecondary).lineLimit(1)
                     }
                 }
                 .accessibilityElement(children: .combine)
                 Spacer(minLength: 0)
                 if let onAsk { AskButton(action: onAsk) }
                 VStack(spacing: 0) {
-                    Text("\(story.score)").font(.title3.monospacedDigit().weight(.semibold)).foregroundStyle(Color.scoutGreen)
-                    MonoLabel("match")
+                    Text("\(story.score)", comment: "Story card: the story's match score. Usually left as is.").font(.title3.monospacedDigit().weight(.semibold)).foregroundStyle(Color.scoutGreen)
+                    MonoLabel(LocalizedStringResource("match", comment: "Story card: small label under the match score."))
                 }
                 .accessibilityElement(children: .combine)
             }
 
-            if story.lanesSurfacing > 1 { MonoLabel("Surfaced by \(story.lanesSurfacing) of your lanes") } else { MonoLabel("Story") }
+            if story.lanesSurfacing > 1 { MonoLabel(LocalizedStringResource("Surfaced by \(story.lanesSurfacing) of your lanes", comment: "Story card label. %lld is how many of your lanes found this story (2 or more).")) } else { MonoLabel(LocalizedStringResource("Story", comment: "Story card label when only one lane found this story.")) }
 
             if imageFirst, let url = post.imageURL.flatMap(URL.init(string:)) {
                 // The clear box sets the size; a fill-scaled image overlaid on it can't widen the card.
@@ -62,13 +62,13 @@ struct StoryCardView: View {
                     }
                     .clipShape(.rect(cornerRadius: 18))
                     .layoutPriority(-1)
-                    .accessibilityLabel("Image from the post")
+                    .accessibilityLabel(Text("Image from the post", comment: "VoiceOver label of the image at the top of a story card."))
             }
             Text(post.title).font(imageFirst ? .title3.weight(.bold) : .title2.weight(.bold)).foregroundStyle(Color.ink)
                 .lineLimit(imageFirst ? 2 : 4)
                 .onTapGesture { onRead?() }
                 .accessibilityAddTraits(onRead == nil ? [] : .isButton)
-                .accessibilityHint(onRead == nil ? "" : "Opens the article")
+                .accessibilityHint(onRead == nil ? Text(verbatim: "") : Text("Opens the article", comment: "VoiceOver hint on a story card that opens the article in the reader."))
                 .accessibilityIdentifier("card.title")
             if !post.snippet.isEmpty {
                 Text(post.snippet).font(.body).foregroundStyle(Color.inkSecondary).lineLimit(imageFirst ? 2 : 3)
@@ -87,7 +87,7 @@ struct StoryCardView: View {
 
             if let why {
                 VStack(alignment: .leading, spacing: 6) {
-                    MonoLabel("Why this story · on-device model", color: .scoutGreen)
+                    MonoLabel(LocalizedStringResource("Why this story · on-device model", comment: "Story card: label above the on-device model's line on why this story fits the lane."), color: .scoutGreen)
                     Text(verbatim: why).font(.callout).foregroundStyle(Color.ink)
                 }
                 .padding(14)
@@ -100,7 +100,7 @@ struct StoryCardView: View {
                     Text(hnFacts).font(.footnote.monospacedDigit()).foregroundStyle(Color.inkSecondary).lineLimit(1)
                     Spacer()
                     if let id = post.hnID, let onThreadBrief {
-                        Button("Thread brief", systemImage: "text.bubble") { onThreadBrief(id) }
+                        Button(LocalizedStringResource("Thread brief", comment: "Story card button for a Hacker News story: opens an on-device summary of the comment thread."), systemImage: "text.bubble") { onThreadBrief(id) }
                             .buttonStyle(.bordered).controlSize(.small)
                             .accessibilityIdentifier("hn.threadBrief")
                     }

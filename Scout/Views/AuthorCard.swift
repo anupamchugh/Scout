@@ -29,22 +29,22 @@ struct AuthorCard: View {
                 Spacer(minLength: 0)
                 if let onAsk { AskButton(action: onAsk) }
                 VStack(spacing: 0) {
-                    Text("\(candidate.score)").font(.title3.monospacedDigit().weight(.semibold)).foregroundStyle(Color.scoutGreen)
-                    MonoLabel("match")
+                    Text("\(candidate.score)", comment: "Writer card: the writer's match score. Usually left as is.").font(.title3.monospacedDigit().weight(.semibold)).foregroundStyle(Color.scoutGreen)
+                    MonoLabel(LocalizedStringResource("match", comment: "Writer card: small label under the match score."))
                 }
                 .accessibilityElement(children: .combine)
             }
             VStack(alignment: .leading, spacing: 2) {
                 Text(candidate.name).font(.title2.weight(.bold)).foregroundStyle(Color.ink).lineLimit(2)
                 if let handle = candidate.handle {
-                    Text("@\(handle)").font(.callout).foregroundStyle(Color.inkSecondary)
+                    Text("@\(handle)", comment: "Writer card: the writer's Medium handle after an @ sign. %@ is the handle. Not translated.").font(.callout).foregroundStyle(Color.inkSecondary)
                 }
             }
             .accessibilityElement(children: .combine)
 
             if !post.snippet.isEmpty {
                 VStack(alignment: .leading, spacing: 4) {
-                    MonoLabel("From their latest post")
+                    MonoLabel(LocalizedStringResource("From their latest post", comment: "Writer card: label above an excerpt from the writer's latest post."))
                     Text(post.snippet)
                         .font(.subheadline)
                         .foregroundStyle(Color.inkSecondary)
@@ -53,7 +53,7 @@ struct AuthorCard: View {
             }
 
             VStack(alignment: .leading, spacing: 4) {
-                MonoLabel("Best this week")
+                MonoLabel(LocalizedStringResource("Best this week", comment: "Writer card: label above the writer's best-matching post this week."))
                 Text(post.title).font(.headline).foregroundStyle(Color.ink).lineLimit(3)
                     .onTapGesture { onRead?() }
                     .accessibilityAddTraits(onRead == nil ? [] : .isButton)
@@ -66,13 +66,13 @@ struct AuthorCard: View {
             if let stats {
                 Grid(alignment: .leading, horizontalSpacing: 18, verticalSpacing: 4) {
                     GridRow {
-                        MonoLabel("Posts / week")
-                        MonoLabel("Typical length")
-                        MonoLabel("Title shape")
+                        MonoLabel(LocalizedStringResource("Posts / week", comment: "Writer card stats: column header for how many posts the writer publishes a week."))
+                        MonoLabel(LocalizedStringResource("Typical length", comment: "Writer card stats: column header for the writer's typical post length in words."))
+                        MonoLabel(LocalizedStringResource("Title shape", comment: "Writer card stats: column header for how the writer's titles usually start."))
                     }
                     GridRow {
                         Text(stats.postsPerWeek, format: .number.precision(.fractionLength(1)))
-                        Text(stats.typicalWords.map { "\($0.formatted()) words" } ?? "—")
+                        Text(stats.typicalWords.map { LocalizedStringResource("\($0.formatted()) words", comment: "Writer card stats: typical post length. %@ is the formatted number of words.") } ?? LocalizedStringResource("—", comment: "Writer card stats: shown when the typical post length is unknown. A dash; usually left as is."))
                         Text(stats.leadingPatterns.first?.rawValue ?? "—").lineLimit(2).fixedSize(horizontal: false, vertical: true)
                     }
                     .font(.subheadline.monospacedDigit())
@@ -89,7 +89,7 @@ struct AuthorCard: View {
 
             if let why {
                 VStack(alignment: .leading, spacing: 6) {
-                    MonoLabel("Why this writer · on-device model", color: .scoutGreen)
+                    MonoLabel(LocalizedStringResource("Why this writer · on-device model", comment: "Writer card: label above the on-device model's line on why this writer fits the lane."), color: .scoutGreen)
                     Text(verbatim: why).font(.callout).foregroundStyle(Color.ink)
                 }
                 .padding(14)

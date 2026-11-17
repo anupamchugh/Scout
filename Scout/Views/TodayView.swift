@@ -29,7 +29,7 @@ struct TodayView: View {
         @Bindable var model = model
         VStack(alignment: .leading, spacing: 14) {
             header
-            Picker("Deck", selection: $model.mode) {
+            Picker(LocalizedStringResource("Deck", comment: "Today screen: label of the segmented picker that switches the swipe deck between stories and writers."), selection: $model.mode) {
                 ForEach(DeckMode.allCases) { Text($0.title).tag($0) }
             }
             .pickerStyle(.segmented)
@@ -38,11 +38,11 @@ struct TodayView: View {
             if deckCount == 0 {
                 Spacer()
                 if model.isLoading {
-                    ProgressView("Reading Medium RSS…").frame(maxWidth: .infinity)
+                    ProgressView(LocalizedStringResource("Reading Medium RSS…", comment: "Today screen: progress label while Scout fetches the lane's Medium RSS feeds.")).frame(maxWidth: .infinity)
                 } else {
-                    ContentUnavailableView(model.mode == .writers ? "No writers left" : "No stories left",
+                    ContentUnavailableView(model.mode == .writers ? LocalizedStringResource("No writers left", comment: "Today screen empty state title when every writer card in the deck has been swiped.") : LocalizedStringResource("No stories left", comment: "Today screen empty state title when every story card in the deck has been swiped."),
                                            systemImage: "rectangle.stack",
-                                           description: Text("Try a longer window or another lane."))
+                                           description: Text("Try a longer window or another lane.", comment: "Today screen empty state description: suggests picking a longer time window or another lane."))
                 }
                 Spacer()
             } else if model.mode == .writers {
@@ -56,7 +56,7 @@ struct TodayView: View {
                                onRead: { reading = ReaderItem(id: candidate.bestPost.guid, subject: .writer(candidate)) },
                                site: model.siteContext(for: candidate.bestPost))
                         .contextMenu {
-                            Button("Block \(candidate.name)", systemImage: "hand.raised", role: .destructive) { model.block(candidate) }
+                            Button(LocalizedStringResource("Block \(candidate.name)", comment: "Context menu action on a writer card in Today that hides this writer from future decks. %@ is the writer's name."), systemImage: "hand.raised", role: .destructive) { model.block(candidate) }
                         }
                     }
                 }
@@ -91,7 +91,7 @@ struct TodayView: View {
     private var header: some View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Today").font(.largeTitle.bold()).foregroundStyle(Color.ink)
+                Text("Today", comment: "Large title at the top of the Today screen (the swipe deck).").font(.largeTitle.bold()).foregroundStyle(Color.ink)
                 laneMenu
             }
             Spacer()
@@ -104,8 +104,8 @@ struct TodayView: View {
                 }
                 .glassEffect(.regular.interactive(), in: .capsule)
                 .accessibilityIdentifier("today.packChip")
-                .accessibilityHint("Opens settings to switch role pack")
-                Text("\(shortlistCount) shortlisted")
+                .accessibilityHint(Text("Opens settings to switch role pack", comment: "VoiceOver hint on the role pack chip in the Today header."))
+                Text("\(shortlistCount) shortlisted", comment: "Today header capsule. %lld is the number of writers and stories on the shortlist.")
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(Color.scoutGreen)
                     .padding(.horizontal, 12).padding(.vertical, 7)
@@ -122,28 +122,28 @@ struct TodayView: View {
     private var laneMenu: some View {
         @Bindable var model = model
         return Menu {
-            Picker("Lane", selection: $model.activeLaneName) {
-                Label("All my lanes", systemImage: "square.stack.3d.up").tag(ScoutModel.allLanes)
+            Picker(LocalizedStringResource("Lane", comment: "Lane menu in Today: label of the picker that chooses which lane fills the deck."), selection: $model.activeLaneName) {
+                Label(LocalizedStringResource("All my lanes", comment: "Lane menu option that combines every lane in the active role pack into one deck."), systemImage: "square.stack.3d.up").tag(ScoutModel.allLanes)
                 ForEach(lanes.filter { $0.packID == model.activePack.id }) { Text($0.name).tag($0.name) }
             }
-            Button("New lane…", systemImage: "plus") { showsNewLane = true }
-            Button("New topic…", systemImage: "sparkle.magnifyingglass") { showsNewTopic = true }
-            Button("Add a site…", systemImage: "globe") { showsAddSite = true }
-            Picker("Window", selection: $model.window) {
+            Button(LocalizedStringResource("New lane…", comment: "Lane menu action in Today: opens the sheet that makes a lane from tags."), systemImage: "plus") { showsNewLane = true }
+            Button(LocalizedStringResource("New topic…", comment: "Lane menu action in Today: opens the sheet that makes a lane from a topic written in your own words."), systemImage: "sparkle.magnifyingglass") { showsNewTopic = true }
+            Button(LocalizedStringResource("Add a site…", comment: "Lane menu action in Today: opens the sheet that adds a website's feed as a lane."), systemImage: "globe") { showsAddSite = true }
+            Picker(LocalizedStringResource("Window", comment: "Lane menu in Today: label of the picker for how far back the deck looks for posts."), selection: $model.window) {
                 ForEach(DeckWindow.allCases) { Text($0.title).tag($0) }
             }
             if !model.suggestedPairs.isEmpty {
-                Section("Suggested lanes · tags seen together") {
+                Section(LocalizedStringResource("Suggested lanes · tags seen together", comment: "Lane menu section header listing pairs of tags that often appear on the same posts.")) {
                     ForEach(model.suggestedPairs, id: \.pair) { entry in
-                        Button("\(entry.pair.label) (\(entry.count) posts)", systemImage: "plus") { model.addLane(from: entry.pair) }
+                        Button(LocalizedStringResource("\(entry.pair.label) (\(entry.count) posts)", comment: "Lane menu button that adds a suggested lane. The first placeholder is the two tags joined, the second is how many posts carry both."), systemImage: "plus") { model.addLane(from: entry.pair) }
                     }
                 }
             }
         } label: {
             HStack(spacing: 6) {
                 Image(systemName: model.isAllLanes ? "square.stack.3d.up" : "line.3.horizontal.decrease")
-                (model.isAllLanes ? Text("All my lanes") : Text(verbatim: model.activeLaneName)).lineLimit(1)
-                Text("· \(deckCount)").foregroundStyle(Color.inkSecondary).monospacedDigit()
+                (model.isAllLanes ? Text("All my lanes", comment: "Lane capsule in the Today header when every lane is combined.") : Text(verbatim: model.activeLaneName)).lineLimit(1)
+                Text("· \(deckCount)", comment: "Lane capsule in the Today header: cards left in the deck, after a middle dot. %lld is the count. Usually left as is.").foregroundStyle(Color.inkSecondary).monospacedDigit()
                 Image(systemName: "chevron.down").font(.caption2.weight(.bold))
             }
             .font(.subheadline.weight(.medium))
@@ -152,7 +152,7 @@ struct TodayView: View {
             .glassEffect(.regular.interactive(), in: .capsule)
         }
         .accessibilityIdentifier("today.lanePicker")
-        .accessibilityLabel("Lane: \(model.activeLaneName), \(deckCount) cards")
+        .accessibilityLabel(Text("Lane: \(model.activeLaneName), \(deckCount) cards", comment: "VoiceOver label for the lane capsule in Today. The first placeholder is the lane name, the second is the number of cards left."))
     }
 }
 
@@ -178,7 +178,7 @@ struct AddSiteView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("swiftbysundell.com", text: $address)
+                    TextField(LocalizedStringResource("swiftbysundell.com", comment: "Add a site sheet: placeholder in the address field, an example blog domain. Not translated."), text: $address)
                         #if os(iOS)
                         .textInputAutocapitalization(.never)
                         #endif
@@ -188,11 +188,11 @@ struct AddSiteView: View {
                         #endif
                         .onSubmit { Task { await find() } }
                         .accessibilityIdentifier("addSite.address")
-                    Button(searching ? "Looking for feeds…" : "Find feeds", systemImage: "magnifyingglass") { Task { await find() } }
+                    Button(searching ? LocalizedStringResource("Looking for feeds…", comment: "Add a site sheet: button title while Scout searches the site for RSS or Atom feeds.") : LocalizedStringResource("Find feeds", comment: "Add a site sheet: button that searches the typed site for RSS or Atom feeds."), systemImage: "magnifyingglass") { Task { await find() } }
                         .disabled(address.isEmpty || searching)
                         .accessibilityIdentifier("addSite.find")
                 } footer: {
-                    Text("Scout reads the page's own feed links, follows redirects and tries common feed paths. Optional lanes: Hacker News, Show HN and Apple developer news are already in the Engineering pack.")
+                    Text("Scout reads the page's own feed links, follows redirects and tries common feed paths. Optional lanes: Hacker News, Show HN and Apple developer news are already in the Engineering pack.", comment: "Add a site sheet footer: explains how Scout finds a site's feeds and which lanes the Engineering pack already has.")
                 }
                 if let message { Section { Text(message).foregroundStyle(Color.inkSecondary) } }
                 if !feeds.isEmpty {
@@ -209,14 +209,14 @@ struct AddSiteView: View {
                             }
                             .accessibilityIdentifier("addSite.result")
                         }
-                    } header: { MonoLabel("Feeds found · tap to add as a lane") }
+                    } header: { MonoLabel(LocalizedStringResource("Feeds found · tap to add as a lane", comment: "Add a site sheet: section header above the feeds found on the site; tapping one adds it as a lane.")) }
                 }
             }
-            .navigationTitle("Add a site")
+            .navigationTitle(LocalizedStringResource("Add a site", comment: "Navigation title of the sheet that adds a website's feed as a lane."))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(LocalizedStringResource("Cancel", comment: "Toolbar button that closes the Add a site sheet without adding anything.")) { dismiss() } } }
         }
     }
 
@@ -249,8 +249,8 @@ struct NewLaneView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Name", text: $name)
-                    TextField("What it's about (optional)", text: $theme, axis: .vertical)
+                    TextField(LocalizedStringResource("Name", comment: "New lane sheet: text field for the lane's name."), text: $name)
+                    TextField(LocalizedStringResource("What it's about (optional)", comment: "New lane sheet: optional text field describing the lane's theme, used to explain matches."), text: $theme, axis: .vertical)
                 }
                 if !model.suggestedPairs.isEmpty {
                     Section {
@@ -262,7 +262,7 @@ struct NewLaneView: View {
                                 }
                             }
                         }
-                    } header: { MonoLabel("Suggested pairs") }
+                    } header: { MonoLabel(LocalizedStringResource("Suggested pairs", comment: "New lane sheet: section header above tag pairs that often appear together.")) }
                 }
                 Section {
                     FlowLayout(spacing: 6) {
@@ -272,21 +272,21 @@ struct NewLaneView: View {
                             }
                         }
                     }
-                } header: { MonoLabel("Tags this week") }
+                } header: { MonoLabel(LocalizedStringResource("Tags this week", comment: "New lane sheet: section header above the tags seen on this week's posts, each with a post count.")) }
                 if !picked.isEmpty {
                     PotentialTagsSection(laneTags: Set(picked), picked: Set(picked)) { tag in
                         if let index = picked.firstIndex(of: tag) { picked.remove(at: index) } else { picked.append(tag) }
                     }
                 }
             }
-            .navigationTitle("New lane")
+            .navigationTitle(LocalizedStringResource("New lane", comment: "Navigation title of the sheet that makes a lane from tags."))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button(LocalizedStringResource("Cancel", comment: "Toolbar button that closes the New lane sheet without adding a lane.")) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Add") {
+                    Button(LocalizedStringResource("Add", comment: "New lane sheet: confirm button that adds the lane with the picked tags.")) {
                         model.addLane(name: name.isEmpty ? picked.prefix(2).joined(separator: " + ") : name, tags: picked, theme: theme)
                         dismiss()
                     }
