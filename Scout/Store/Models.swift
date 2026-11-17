@@ -25,6 +25,12 @@ final class StoredPost {
     var firstSeen: Date
     /// Known only from feeds with full text (author and publication feeds).
     var readingMinutes: Int?
+    /// Optional, observed separately from RSS. Missing counts are never zero.
+    var mediumReadingMinutes: Double?
+    var mediumClaps: Int?
+    var mediumWordCount: Int?
+    var mediumMetadataSource: String?
+    var mediumMetadataObservedAt: Date?
     var imageURL: String?
     /// Hacker News facts from the official API, for posts from HN feeds.
     var hnID: Int?
