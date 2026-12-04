@@ -91,6 +91,10 @@ struct ShortlistRowView: View {
     @Environment(\.openURL) private var openURL
     @State private var isDrafting = false
     @State private var copied = false
+    /// The note while it streams in; nil when nothing is being written.
+    @State private var streaming: String?
+
+    static let revisions = ["Shorter", "More specific", "Friendlier"]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -105,12 +109,33 @@ struct ShortlistRowView: View {
             Text(decision.bestPostTitle).font(.subheadline).foregroundStyle(Color.inkSecondary).lineLimit(2)
 
             ZStack(alignment: .topLeading) {
-                TextField(LocalizedStringResource("Outreach note", comment: "Shortlist row: placeholder of the editable outreach note to this writer."), text: $decision.note, axis: .vertical)
-                    .font(.callout)
-                    .lineLimit(2...10)
-                    .padding(10)
-                    .background(Color.paper, in: .rect(cornerRadius: 12))
+                if let streaming {
+                    // The note as the model writes it; code checks it before it replaces the saved note.
+                    Text(streaming)
+                        .font(.callout)
+                        .foregroundStyle(Color.inkSecondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(10)
+                        .background(Color.paper, in: .rect(cornerRadius: 12))
+                        .contentTransition(.opacity)
+                } else {
+                    TextField(LocalizedStringResource("Outreach note", comment: "Shortlist row: placeholder of the editable outreach note to this writer."), text: $decision.note, axis: .vertical)
+                        .font(.callout)
+                        .lineLimit(2...10)
+                        .padding(10)
+                        .background(Color.paper, in: .rect(cornerRadius: 12))
+                }
                 if isDrafting { ProgressView().padding(10).frame(maxWidth: .infinity, alignment: .trailing) }
+            }
+
+            if ModelAvailability.current.isAvailable && !decision.note.isEmpty {
+                FlowLayout(spacing: 6) {
+                    ForEach(Self.revisions, id: \.self) { chip in
+                        Button(chip) { Task { await draft(revising: chip) } }
+                            .buttonStyle(.bordered).controlSize(.small).font(.caption)
+                            .disabled(isDrafting)
+                    }
+                }
             }
 
             HStack(spacing: 10) {
@@ -139,10 +164,13 @@ struct ShortlistRowView: View {
         .task(id: decision.authorKey) { if decision.note.isEmpty { await draft() } }
     }
 
-    private func draft() async {
+    private func draft(revising instruction: String? = nil) async {
         isDrafting = true
-        defer { isDrafting = false }
-        if let note = await model.draftNote(for: decision) {
+        defer {
+            isDrafting = false
+            streaming = nil
+        }
+        if let note = await model.draftNote(for: decision, revising: instruction, partial: { streaming = $0 }) {
             decision.note = note
             copied = false
         }

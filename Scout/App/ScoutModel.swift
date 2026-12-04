@@ -640,13 +640,29 @@ final class ScoutModel {
             .map { (names[$0.key] ?? $0.key, Int(($0.value * 100).rounded())) }
     }
 
-    func draftNote(for decision: Decision) async -> String? {
+    /// One outreach conversation per shortlisted writer, so "Shorter" revises the note already drafted.
+    private var outreachChats: [String: DraftConversation] = [:]
+
+    func outreachChat(for authorKey: String) -> DraftConversation {
+        if let chat = outreachChats[authorKey] { return chat }
+        let chat = Writer.outreachConversation()
+        outreachChats[authorKey] = chat
+        return chat
+    }
+
+    /// Drafts the note, or with `revising` revises it in the same conversation. `partial` receives the note as it
+    /// streams. Without Apple Intelligence, the code-built template. Never sent: the editor copies it.
+    func draftNote(for decision: Decision, revising instruction: String? = nil, partial: (String) -> Void = { _ in }) async -> String? {
         let guid = decision.bestPostGuid
         let snippet = (try? context.fetch(FetchDescriptor<StoredPost>(predicate: #Predicate { $0.guid == guid })).first?.snippet) ?? ""
-        guard ModelAvailability.current.isAvailable else {
-            return OutreachCheck.template(title: decision.bestPostTitle, snippet: snippet, lane: decision.lane)
-        }
-        return (try? await Writer.outreach(title: decision.bestPostTitle, snippet: snippet, lane: decision.lane))
-            ?? OutreachCheck.template(title: decision.bestPostTitle, snippet: snippet, lane: decision.lane)
+        let template = OutreachCheck.template(title: decision.bestPostTitle, snippet: snippet, lane: decision.lane)
+        guard ModelAvailability.current.isAvailable else { return template }
+        let chat = outreachChat(for: decision.authorKey)
+        guard !chat.isResponding else { return nil }
+        // A revision needs the first draft in this conversation; after a relaunch, draft afresh.
+        let prompt = instruction.flatMap { chat.transcript.isEmpty ? nil : Writer.revisionPrompt($0) }
+            ?? Writer.outreachPrompt(title: decision.bestPostTitle, snippet: snippet, lane: decision.lane)
+        return (try? await Writer.streamOutreach(prompt, in: chat, title: decision.bestPostTitle, snippet: snippet,
+                                                 lane: decision.lane, partial: partial)) ?? template
     }
 }

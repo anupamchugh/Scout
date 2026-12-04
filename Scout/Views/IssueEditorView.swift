@@ -52,7 +52,12 @@ struct IssueEditorView: View {
             }
 
             Section {
-                TextField(LocalizedStringResource("A short intro for readers", comment: "Issue editor: placeholder of the newsletter issue's intro field."), text: $issue.intro, axis: .vertical).lineLimit(2...8)
+                if let streaming = agents.streamingIntro {
+                    // The Editor's intro as it is written; the Checker decides what is saved.
+                    Text(streaming).foregroundStyle(Color.inkSecondary).frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    TextField(LocalizedStringResource("A short intro for readers", comment: "Issue editor: placeholder of the newsletter issue's intro field."), text: $issue.intro, axis: .vertical).lineLimit(2...8)
+                }
                 if ModelAvailability.current.isAvailable && !issue.intro.isEmpty {
                     FlowLayout(spacing: 6) {
                         ForEach(["Shorter", "More technical", "Plainer"], id: \.self) { chip in

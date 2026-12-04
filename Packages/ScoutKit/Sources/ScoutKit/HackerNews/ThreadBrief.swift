@@ -211,6 +211,7 @@ public struct FoundationThreadBriefResponder: ThreadBriefResponding {
 
     public init() {}
 
+    // one-shot: each brief is a single independent summary of one thread, with no follow-up turns.
     public func respond(to prompt: String) async throws -> GeneratedThreadBrief {
         let session = LanguageModelSession(model: SystemLanguageModel(guardrails: .permissiveContentTransformations))
         let brief = try await session.respond(to: prompt, generating: Brief.self).content

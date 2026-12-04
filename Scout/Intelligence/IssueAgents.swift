@@ -60,7 +60,9 @@ final class IssueAgents {
     private(set) var finished: Set<Step> = []
     private(set) var message: String?
     /// Kept so follow-ups ("Shorter", "More technical") continue the same Editor conversation.
-    private var editorSession: LanguageModelSession?
+    private var editorChat: DraftConversation?
+    /// The intro as the Editor writes it; nil when it isn't writing.
+    private(set) var streamingIntro: String?
 
     var isRunning: Bool { current != nil }
 
@@ -147,18 +149,30 @@ final class IssueAgents {
 
     /// "Shorter", "More technical", "Plainer": the same Editor session, one more turn, checked again.
     func followUp(_ instruction: String, issue: IssueDraft, in context: ModelContext) async {
-        guard let editorSession, !editorSession.isResponding else { return }
+        guard let editorChat, !editorChat.isResponding else { return }
         current = .editor
         defer { current = nil }
         let started = Date.now
-        let draft = try? await editorSession.respond(to: "\(instruction). Keep the same sections.", generating: IssueTopDraft.self,
-                                                     options: ScoutMode.editor.options).content
+        let draft = try? await streamTop("\(instruction). Keep the same sections.", in: editorChat)
         let intro = IssueChecker.intro(draft?.intro, editorLine: issue.editorLine)
         record("editor", input: instruction, output: draft.map { "\($0.title)\n\($0.intro)" } ?? "", rejection: intro.flag,
                started: started, subject: "issue", context: context)
         if !intro.text.isEmpty { issue.intro = intro.text }
         if let flag = intro.flag { issue.agentFlags.append(flag) }
         try? context.save()
+    }
+
+    /// One Editor turn, streamed: `streamingIntro` follows the intro as it is written; the Checker sees only the end.
+    private func streamTop(_ prompt: String, in chat: DraftConversation) async throws -> (title: String, intro: String) {
+        defer { streamingIntro = nil }
+        var title = ""
+        var intro = ""
+        for try await partial in chat.send(prompt, generating: IssueTopDraft.self, options: ScoutMode.editor.options) {
+            title = partial.title ?? title
+            intro = partial.intro ?? intro
+            streamingIntro = intro
+        }
+        return (title, intro)
     }
 
     private func finish(_ step: Step) {
@@ -269,12 +283,13 @@ final class IssueAgents {
             "\(section.lane): " + section.storyIDs.compactMap { id in byID[id].map { "\($0.title) — \(blurbs[id] ?? $0.subtitle)" } }
                 .joined(separator: "; ")
         }.joined(separator: "\n")
-        let session = Writer.session(.editor)
-        editorSession = session
+        let chat = DraftConversation(Writer.session(.editor))
+        editorChat = chat
         let started = Date.now
         let input = [issue.title, issue.editorLine].compactMap { $0 }.joined(separator: " · ")
         do {
-            let draft = try await Self.draftTop(issueTitle: issue.title, outline: outline, editorLine: issue.editorLine, session: session)
+            let streamed = try await streamTop(Self.topPrompt(issueTitle: issue.title, outline: outline, editorLine: issue.editorLine), in: chat)
+            let draft = IssueTopDraft(title: streamed.title, intro: streamed.intro)
             record("editor", input: input, output: "\(draft.title)\n\(draft.intro)",
                    rejection: IssueChecker.intro(draft.intro, editorLine: issue.editorLine).flag,
                    started: started, subject: "issue", context: context)
@@ -286,16 +301,17 @@ final class IssueAgents {
     }
 
     /// The Editor's prompt. The editor's line sets the angle and tone only; facts still come from the feed outline.
+    static func topPrompt(issueTitle: String, outline: String, editorLine: String?) -> String {
+        let line = editorLine?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let angle = line.isEmpty ? "" : "\nThe editor's angle for this issue: \"\(line)\". Follow its angle and tone; you may use its words. Take every fact from the feed below, not from the angle."
+        return "Title and introduce this issue of \(issueTitle).\(angle)\n<feed>\(outline)</feed>"
+    }
+
+    /// The Editor's first turn without streaming, for the evaluation suite.
     static func draftTop(issueTitle: String, outline: String, editorLine: String?,
                          session: LanguageModelSession) async throws -> IssueTopDraft {
-        let line = editorLine?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        return try await session.respond(generating: IssueTopDraft.self, options: ScoutMode.editor.options) {
-            "Title and introduce this issue of \(issueTitle)."
-            if !line.isEmpty {
-                "The editor's angle for this issue: \"\(line)\". Follow its angle and tone; you may use its words. Take every fact from the feed below, not from the angle."
-            }
-            "<feed>\(outline)</feed>"
-        }.content
+        try await session.respond(to: topPrompt(issueTitle: issueTitle, outline: outline, editorLine: editorLine),
+                                  generating: IssueTopDraft.self, options: ScoutMode.editor.options).content
     }
 
     private func record(_ role: String, input: String, output: String, rejection: String?, started: Date, subject: String,

@@ -194,18 +194,44 @@ enum Writer {
         return "\nTheir site says: \(site.summary) Sections: \(site.sectionTitles.joined(separator: ", "))."
     }
 
-    /// A two-sentence note that passes `OutreachCheck`; a draft that doesn't is replaced by the code-built template.
-    static func outreach(title: String, snippet: String, lane: String) async throws -> String {
-        let prompt = """
-            Write an invitation to contribute to \(lane), based on this post.
-            <feed>title: \(title)
-            text: \(snippet)</feed>
-            """
-        let note = try await session(.issueWriting).respond(to: prompt, generating: OutreachDraft.self,
-                                                             options: ScoutMode.issueWriting.options).content.note
-            .trimmingCharacters(in: .whitespacesAndNewlines)
+    /// A fresh outreach conversation: the first turn drafts the note, later turns ("Shorter") revise it.
+    static func outreachConversation() -> DraftConversation {
+        DraftConversation(session(.issueWriting))
+    }
+
+    static func outreachPrompt(title: String, snippet: String, lane: String) -> String {
+        """
+        Write an invitation to contribute to \(lane), based on this post.
+        <feed>title: \(title)
+        text: \(snippet)</feed>
+        """
+    }
+
+    /// A revision turn in the same conversation, so the model changes the note it already wrote.
+    static func revisionPrompt(_ instruction: String) -> String {
+        "\(instruction). Rewrite your last note: keep the post title in quotes and the question, still at most two sentences."
+    }
+
+    /// Streams one turn of an outreach conversation, showing the note as it is written through `partial`.
+    /// The finished note must pass `OutreachCheck`; otherwise the code-built template replaces it.
+    static func streamOutreach(_ prompt: String, in chat: DraftConversation, title: String, snippet: String, lane: String,
+                               partial: (String) -> Void = { _ in }) async throws -> String {
+        var note = ""
+        for try await draft in chat.send(prompt, generating: OutreachDraft.self, options: ScoutMode.issueWriting.options) {
+            if let text = draft.note {
+                note = text
+                partial(text)
+            }
+        }
+        note = note.trimmingCharacters(in: .whitespacesAndNewlines)
         return OutreachCheck.isGood(note, title: title, snippet: snippet)
             ? note : OutreachCheck.template(title: title, snippet: snippet, lane: lane)
+    }
+
+    /// A two-sentence note that passes `OutreachCheck`, in a conversation of its own.
+    static func outreach(title: String, snippet: String, lane: String) async throws -> String {
+        try await streamOutreach(outreachPrompt(title: title, snippet: snippet, lane: lane), in: outreachConversation(),
+                                 title: title, snippet: snippet, lane: lane)
     }
 
     static func entryNote(title: String, snippet: String) async throws -> String? {
