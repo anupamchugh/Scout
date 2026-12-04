@@ -101,9 +101,9 @@ struct ScoutProfile: LanguageModelSession.DynamicProfile {
         let packName = pack.name
         let mode = mode
         LanguageModelSession.Profile {
-            Instructions(Writer.instructions)
+            Instructions(CopyWriter.instructions)
             Instructions(Self.roleInstructions(pack: pack, mode: mode))
-            Instructions(Writer.languageInstructions())
+            Instructions(CopyWriter.languageInstructions())
             if PackSkills.offered(in: mode) {
                 // Only the active pack's style is on offer; code chose the pack.
                 Skills(activations: skillActivations, strictSchema: true) { PackSkills.skill(for: pack) }

@@ -48,15 +48,15 @@ struct EvalReplayTests {
     /// The scripted model replies with each saved output; the Ask guard must still hide invented numbers and links.
     @Test func replayingThumbsDownThroughTheGuards() async throws {
         let container = ScoutStore.make(inMemory: true)
-        Writer.container = container
-        defer { Writer.languageModel = nil }
+        CopyWriter.container = container
+        defer { CopyWriter.languageModel = nil }
         let corpus = "You cancelled the caller. Why is the shared Task still running? A shared Task keeps running after cancellation."
 
         var results: [String?] = []
         for record in RunRecord.parse(jsonl: savedRuns) {
-            Writer.languageModel = ScriptedLanguageModel(ModelScript.answering(record.output))
-            let session = Writer.session(.asking, authorKey: "w")
-            let (_, rejection) = try await Writer.ask(record.input, about: "Writer", post: "You cancelled the caller.",
+            CopyWriter.languageModel = ScriptedLanguageModel(ModelScript.answering(record.output))
+            let session = CopyWriter.session(.asking, authorKey: "w")
+            let (_, rejection) = try await CopyWriter.ask(record.input, about: "Writer", post: "You cancelled the caller.",
                                                       snippet: "", stats: nil, corpus: corpus, session: session)
             results.append(rejection)
         }

@@ -161,7 +161,7 @@ struct ThreadBriefView: View {
                                              responder: FoundationThreadBriefResponder())
             let made = try await service.brief(storyID: storyID)
             brief = made
-            context.insert(ModelRun(role: "threadBrief", pack: Writer.pack.id, instructionsVersion: made.recipe, input: made.storyTitle,
+            context.insert(ModelRun(role: "threadBrief", pack: CopyWriter.pack.id, instructionsVersion: made.recipe, input: made.storyTitle,
                                     subjectID: "hn:\(storyID)", output: ([made.summary] + made.arguments).joined(separator: "\n"),
                                     rejection: nil, latency: Date.now.timeIntervalSince(started)))
         } catch ThreadBriefError.noDiscussion {

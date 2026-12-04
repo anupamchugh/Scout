@@ -8,7 +8,9 @@
 
 import AppIntents
 import CoreSpotlight
+import CoreTransferable
 import Foundation
+import ScoutKit
 import SwiftData
 
 struct WriterEntity: IndexedEntity {
@@ -43,6 +45,8 @@ struct StoryEntity: IndexedEntity {
     let author: String
     let link: URL?
     let tags: [String]
+    /// The story in Scout's language, for apps that read it (Feedloom's story canvas); nil when the stored link is broken.
+    let story: Story?
 
     var displayRepresentation: DisplayRepresentation {
         DisplayRepresentation(title: "\(title)", subtitle: "\(author)")
@@ -80,7 +84,23 @@ enum ScoutEntities {
     }
 
     static func story(_ pick: StoryPick) -> StoryEntity {
-        StoryEntity(id: pick.guid, title: pick.title, author: pick.authorName, link: URL(string: pick.link), tags: pick.tags)
+        let link = URL(string: pick.link)
+        let story = link.map {
+            Story(id: pick.guid, title: pick.title, link: $0, writer: Writer(name: pick.authorName, handle: pick.handle),
+                  source: Source(laneKey: pick.lane), published: pick.decided, topics: pick.tags)
+        }
+        return StoryEntity(id: pick.guid, title: pick.title, author: pick.authorName, link: link, tags: pick.tags, story: story)
+    }
+}
+
+/// Shortcuts, share and drag hand a saved story to another app as Scout's `scout.story.v1` JSON, then as its link.
+extension StoryEntity: Transferable {
+    static var transferRepresentation: some TransferRepresentation {
+        ProxyRepresentation { (entity: StoryEntity) throws -> Story in
+            guard let story = entity.story else { throw CocoaError(.fileReadCorruptFile) }
+            return story
+        }
+        ProxyRepresentation(exporting: \.title)
     }
 }
 

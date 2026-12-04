@@ -228,7 +228,7 @@ struct IssueEntryRow: View {
         defer { isDrafting = false }
         let guid = entry.postGuid
         let snippet = (try? context.fetch(FetchDescriptor<StoredPost>(predicate: #Predicate { $0.guid == guid })).first?.snippet) ?? ""
-        if let note = try? await Writer.entryNote(title: entry.title, snippet: snippet) { entry.note = note }
+        if let note = try? await CopyWriter.entryNote(title: entry.title, snippet: snippet) { entry.note = note }
     }
 }
 

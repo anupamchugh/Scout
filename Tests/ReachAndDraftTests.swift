@@ -67,21 +67,21 @@ struct DraftConversationTests {
 
     /// "Shorter" is the next turn of the same session, so the request carries the first draft.
     @Test func aRevisionSeesTheDraftItRevises() async throws {
-        Writer.container = nil
+        CopyWriter.container = nil
         let script = ModelScript { index, _ in
             .write(index == 0 ? [#"{"note": "#, #""You wrote \"Actors in practice\". Would you write for Swift?""#, "}"]
                               : [#"{"note": "Would you write for Swift?"}"#])
         }
-        Writer.languageModel = ScriptedLanguageModel(script)
-        defer { Writer.languageModel = nil }
-        let chat = DraftConversation(LanguageModelSession(model: Writer.languageModel!, instructions: Writer.instructions))
+        CopyWriter.languageModel = ScriptedLanguageModel(script)
+        defer { CopyWriter.languageModel = nil }
+        let chat = DraftConversation(LanguageModelSession(model: CopyWriter.languageModel!, instructions: CopyWriter.instructions))
 
         var partials: [String] = []
-        _ = try await Writer.streamOutreach(Writer.outreachPrompt(title: "Actors in practice", snippet: "Actors keep state safe.", lane: "Swift"),
+        _ = try await CopyWriter.streamOutreach(CopyWriter.outreachPrompt(title: "Actors in practice", snippet: "Actors keep state safe.", lane: "Swift"),
                                             in: chat, title: "Actors in practice", snippet: "Actors keep state safe.", lane: "Swift",
                                             partial: { partials.append($0) })
         #expect(partials.count >= 1)
-        _ = try await Writer.streamOutreach(Writer.revisionPrompt("Shorter"), in: chat, title: "Actors in practice",
+        _ = try await CopyWriter.streamOutreach(CopyWriter.revisionPrompt("Shorter"), in: chat, title: "Actors in practice",
                                             snippet: "Actors keep state safe.", lane: "Swift")
 
         #expect(script.requests.count == 2)
