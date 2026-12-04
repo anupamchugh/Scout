@@ -23,10 +23,8 @@ final class DemoTour: XCTestCase {
     /// A saved story offers Share, which hands other apps the story with its writer, source and topics.
     @MainActor
     func testSavedStoryCanBeShared() throws {
-        let app = XCUIApplication()
-        app.launchArguments = ["-demoData", "-pack", "engineering-editor", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        app.launch()
-        XCTAssertTrue(app.otherElements["deck.card"].firstMatch.waitForExistence(timeout: 30))
+        let app = XCUIApplication.launchedOnDeck(["-demoData", "-pack", "engineering-editor", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"],
+                                                 timeout: 30)
         app.segmentedControls["today.mode"].buttons["Stories"].tap()
         let save = app.buttons["deck.shortlist"]
         XCTAssertTrue(save.waitForExistence(timeout: 10))
