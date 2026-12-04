@@ -20,6 +20,27 @@ final class DemoTour: XCTestCase {
         try? XCUIScreen.main.screenshot().pngRepresentation.write(to: folder.appendingPathComponent("demo-\(name).png"))
     }
 
+    /// A saved story offers Share, which hands other apps the story with its writer, source and topics.
+    @MainActor
+    func testSavedStoryCanBeShared() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-demoData", "-pack", "engineering-editor", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        XCTAssertTrue(app.otherElements["deck.card"].firstMatch.waitForExistence(timeout: 30))
+        app.segmentedControls["today.mode"].buttons["Stories"].tap()
+        let save = app.buttons["deck.shortlist"]
+        XCTAssertTrue(save.waitForExistence(timeout: 10))
+        save.tap()
+        app.tabBars.buttons["Shortlist"].tap()
+        let share = app.buttons["Share story"].firstMatch
+        if !share.waitForExistence(timeout: 5) { app.swipeUp() }
+        XCTAssertTrue(share.waitForExistence(timeout: 10), "A saved story should offer Share")
+        shoot("20-saved-story-share")
+        share.tap()
+        sleep(2)
+        shoot("21-share-sheet")
+    }
+
     @MainActor
     func testDemo() throws {
         try XCTSkipIf(folder == nil, "SCOUT_SCREENSHOT_DIR not set")
