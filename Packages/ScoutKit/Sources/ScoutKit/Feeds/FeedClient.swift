@@ -9,14 +9,17 @@ public enum FeedError: Error, Equatable {
     case http(Int)
 }
 
-/// Fetches Medium RSS feeds, a few at a time.
+/// Fetches Medium RSS feeds and Hacker News searches, a few at a time, within each site's robots.txt and rate limits.
 public struct FeedClient: Sendable {
-    public init(session: URLSession = .shared, maxConcurrent: Int = 6) {
+    public init(session: URLSession = .shared, maxConcurrent: Int = 6, policy: HostPolicy? = .shared) {
         self.session = session
         self.maxConcurrent = maxConcurrent
+        self.policy = policy
     }
 
     public var session: URLSession = .shared
+    /// robots.txt and per-host pacing; nil skips both (tests with a stubbed session).
+    public var policy: HostPolicy? = .shared
     /// Requests in flight at once; the rest wait their turn in the task group.
     public var maxConcurrent = 6
 
@@ -40,12 +43,20 @@ public struct FeedClient: Sendable {
 
     @concurrent
     public func fetchDocument(_ source: FeedSource) async throws -> FeedDocument {
-        var request = URLRequest(url: source.url, timeoutInterval: 20)
-        request.setValue("application/rss+xml", forHTTPHeaderField: "Accept")
+        // Hacker News feeds read through the public search API (no crawl delay, points and text included).
+        let search = HNSearch.Query(feed: source.url)
+        let url = search?.url ?? source.url
+        try await policy?.admit(url)
+        var request = URLRequest(url: url, timeoutInterval: 20)
+        request.setValue(search == nil ? "application/rss+xml" : "application/json", forHTTPHeaderField: "Accept")
         let (data, response) = try await session.data(for: request)
         if let http = response as? HTTPURLResponse, http.statusCode != 200 {
+            if http.statusCode == 429 || http.statusCode == 503 {
+                await policy?.backOff(url, retryAfter: http.value(forHTTPHeaderField: "Retry-After"))
+            }
             throw FeedError.http(http.statusCode)
         }
+        if search != nil { return FeedDocument(channelImage: nil, items: try HNSearch.parse(data)) }
         return try RSSParser.parseDocument(data)
     }
 

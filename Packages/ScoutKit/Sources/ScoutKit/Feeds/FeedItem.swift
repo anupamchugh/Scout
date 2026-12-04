@@ -92,12 +92,8 @@ public struct FeedItem: Sendable, Hashable {
 
     public var authorKey: String { handle ?? "name:\(creator)" }
 
-    /// The link without Medium's `?source=` tracking query.
-    public var canonicalLink: URL {
-        var parts = URLComponents(url: link, resolvingAgainstBaseURL: false)
-        parts?.query = nil
-        return parts?.url ?? link
-    }
+    /// The link without tracking parameters (Medium's `?source=`, `utm_*`), `www.` or a fragment: the dedupe key.
+    public var canonicalLink: URL { CanonicalURL.canonical(link) }
 
     /// Reading time from the full text at Medium's 265 words a minute; nil without full text.
     public var readingMinutes: Int? {
