@@ -22,6 +22,10 @@ public struct Taste: Codable, Sendable, Equatable {
     public static let maxSimilarityShift = 10.0
     /// How far looking like passed items can pull a score down; nothing is pushed up by it.
     public static let maxPassShift = 8.0
+    /// With both liked and passed items, how far "reads more like what I kept than what I passed" moves a score
+    /// either way, reached when the two similarities differ by `contrastSpan`.
+    public static let maxContrastShift = 20.0
+    public static let contrastSpan = 0.1
 
     public var tagWeights: [String: Double] = [:]
     /// Running mean of the text embeddings of liked items.
@@ -68,12 +72,22 @@ public struct Taste: Codable, Sendable, Equatable {
         return known.isEmpty ? 0 : known.reduce(0, +) / Double(known.count)
     }
 
-    /// The deterministic blend: the lane score, shifted by tag affinity and by similarity to liked items,
-    /// and lowered (only above the 0.5 midpoint) by similarity to passed items.
+    /// The deterministic blend: the lane score, shifted by tag affinity, then by the item's text:
+    /// - with both liked and passed items, by how much more it reads like the liked ones than the passed ones
+    ///   (the editor's past accept/pass decisions measured this at AUC 0.77, leave-one-out, against 0.23 for topic);
+    /// - with only one kind, by similarity to liked items, or lowered (above the 0.5 midpoint) by similarity to passed ones.
     public func adjusted(_ score: Int, tags: [String], similarity: Double? = nil, passSimilarity: Double? = nil) -> Int {
         var value = Double(score) + Self.maxTagShift * affinity(for: tags)
-        if let similarity { value += Self.maxSimilarityShift * (min(1, max(0, similarity)) - 0.5) * 2 }
-        if let passSimilarity { value -= Self.maxPassShift * max(0, min(1, passSimilarity) - 0.5) * 2 }
+        switch (similarity.map { min(1, max(0, $0)) }, passSimilarity.map { min(1, max(0, $0)) }) {
+        case let (liked?, passed?):
+            value += Self.maxContrastShift * max(-1, min(1, (liked - passed) / Self.contrastSpan))
+        case let (liked?, nil):
+            value += Self.maxSimilarityShift * (liked - 0.5) * 2
+        case let (nil, passed?):
+            value -= Self.maxPassShift * max(0, passed - 0.5) * 2
+        case (nil, nil):
+            break
+        }
         return Int(max(0, min(100, value.rounded())))
     }
 }

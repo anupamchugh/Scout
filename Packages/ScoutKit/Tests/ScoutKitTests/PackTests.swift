@@ -102,9 +102,10 @@ struct TasteTests {
         let taste = Taste()
         #expect(Matching.applyTaste(deck, taste: taste).map(\.id) == ["likePassed", "neutral", "likeKept"])
         let reordered = Matching.applyTaste(deck, taste: taste, similarity: ["likeKept": 0.9, "neutral": 0.5, "likePassed": 0.5],
-                                            passSimilarity: ["likePassed": 0.95, "neutral": 0.4, "likeKept": 0.3])
+                                            passSimilarity: ["likePassed": 0.95, "neutral": 0.5, "likeKept": 0.3])
         #expect(reordered.map(\.id) == ["likeKept", "neutral", "likePassed"])
-        #expect(reordered.map(\.score) == [62, 56, 53])
+        // likeKept reads 0.6 more like kept than passed items, past the 0.1 span: the full +20. likePassed: −20.
+        #expect(reordered.map(\.score) == [74, 56, 40])
         // Same inputs, same order.
         #expect(Matching.applyTaste(deck, taste: taste, similarity: ["likeKept": 0.9], passSimilarity: ["likePassed": 0.95]).map(\.id)
                 == Matching.applyTaste(deck, taste: taste, similarity: ["likeKept": 0.9], passSimilarity: ["likePassed": 0.95]).map(\.id))
