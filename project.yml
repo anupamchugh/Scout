@@ -37,6 +37,8 @@ targets:
     info:
       path: Scout/Info.plist
       properties:
+        BGTaskSchedulerPermittedIdentifiers: [com.anupamchugh.scout.refresh]
+        UIBackgroundModes: [fetch]
         UTExportedTypeDeclarations:
           - UTTypeIdentifier: com.anupamchugh.scout.pack
             UTTypeDescription: Scout role pack

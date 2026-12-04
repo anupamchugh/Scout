@@ -30,6 +30,11 @@ struct ScoutApp: App {
                 .environment(model)
                 .modelContainer(model.container)
                 .tint(.scoutGreen)
+                .task { BackgroundRefresh.schedule() }
+        }
+        .backgroundTask(.appRefresh(BackgroundRefresh.identifier)) { [model] in
+            BackgroundRefresh.schedule()
+            await model.refreshFeeds()
         }
     }
 }

@@ -34,6 +34,7 @@ struct ScoutMacApp: App {
                 .modelContainer(model.container)
                 .tint(.scoutGreen)
                 .frame(minWidth: 980, minHeight: 620)
+                .task { await BackgroundRefresh.runTimer(model) }
         }
         .defaultSize(width: 1320, height: 820)
         .commands {

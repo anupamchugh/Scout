@@ -405,6 +405,23 @@ final class ScoutModel {
         return Matching.mixed(lists, id: \.id, score: \.score)
     }
 
+    /// Every lane's feeds of every pack into the store, plus Hacker News writer names, without touching the deck:
+    /// what background refresh (iOS) and the refresh timer (Mac) run. Returns how many new posts were stored.
+    @discardableResult
+    func refreshFeeds() async -> Int {
+        let keys = Set(((try? context.fetch(FetchDescriptor<Lane>())) ?? []).flatMap(\.tags))
+        guard !keys.isEmpty else { return 0 }
+        let report = await fetch(keys.sorted().map(FeedSource.init(laneKey:)))
+        guard !Task.isCancelled else { return 0 }
+        let inserted = (try? Ingest.upsert(report, into: context)) ?? 0
+        let cutoff = Date.now.addingTimeInterval(-7 * 86_400)
+        let hnPosts = (try? context.fetch(FetchDescriptor<StoredPost>(predicate: #Predicate { $0.hnID != nil && $0.published >= cutoff }))) ?? []
+        await ScoutStore.enrichHackerNews(hnPosts)
+        try? context.save()
+        log.info("refresh stored \(inserted) new posts from \(keys.count) feeds, failures=\(report.failures.count)")
+        return inserted
+    }
+
     private func fetch(_ sources: [FeedSource]) async -> FeedClient.Report {
         #if DEBUG
         if usesDemoData { return DemoData.report(for: sources) }
