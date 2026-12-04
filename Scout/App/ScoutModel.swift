@@ -494,6 +494,7 @@ final class ScoutModel {
         }
         try? context.save()
         learn(tags: post.categories, text: "\(post.title). \(post.snippet)", imageURL: post.imageURL, liked: verdict != .pass)
+        if verdict != .pass { Task { await reindexSpotlight() } }
         storyDeck.removeAll { $0.id == story.id }
         prefetchWhy()
     }
@@ -538,10 +539,7 @@ final class ScoutModel {
     }
 
     func reindexSpotlight() async {
-        let decisions = (try? context.fetch(FetchDescriptor<Decision>())) ?? []
-        let keys = decisions.filter { $0.verdict != .pass }.map(\.authorKey)
-        let posts = (try? context.fetch(FetchDescriptor<StoredPost>(predicate: #Predicate { keys.contains($0.authorKey) }))) ?? []
-        await SpotlightIndex.index(decisions, posts: posts)
+        await SpotlightIndex.reindex(in: context)
     }
 
     // MARK: Writing

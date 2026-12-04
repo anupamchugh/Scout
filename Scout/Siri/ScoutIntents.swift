@@ -154,6 +154,9 @@ struct ScoutShortcuts: AppShortcutsProvider {
         AppShortcut(intent: ShowShortlistIntent(),
                     phrases: ["Show my shortlist in \(.applicationName)", "Open my \(.applicationName) shortlist"],
                     shortTitle: LocalizedStringResource("Shortlist", comment: "Short title of the Show My Shortlist shortcut in the Shortcuts app and Spotlight."), systemImageName: "checkmark.circle")
+        AppShortcut(intent: AddLinkIntent(),
+                    phrases: ["Add this link to \(.applicationName)", "Save a link in \(.applicationName)"],
+                    shortTitle: LocalizedStringResource("Add Link", comment: "Short title of the Add Link to Scout shortcut in the Shortcuts app and Spotlight."), systemImageName: "link.badge.plus")
         AppShortcut(intent: CheckPublicationsIntent(),
                     phrases: ["Check programming publications in \(.applicationName)",
                               "What's new in programming publications in \(.applicationName)"],
