@@ -200,6 +200,11 @@ struct StoryPickRow: View {
                 Button(writerDecisions.isEmpty ? LocalizedStringResource("Shortlist writer", comment: "Shortlisted story row button that also shortlists the story's writer.") : LocalizedStringResource("Writer shortlisted", comment: "Shortlisted story row button title once the story's writer is on the shortlist."),
                        systemImage: writerDecisions.isEmpty ? "person.badge.plus" : "checkmark") { model.shortlistWriter(of: pick) }
                     .disabled(!writerDecisions.isEmpty)
+                if let story = ScoutEntities.story(pick).story {
+                    ShareLink(item: story, preview: SharePreview(pick.title)) {
+                        Label(LocalizedStringResource("Share story", comment: "Shortlisted story row button: shares the story with its writer, source and topics, or its title to apps that don't read Scout stories."), systemImage: "square.and.arrow.up")
+                    }
+                }
             }
             .buttonStyle(.bordered)
             .controlSize(.small)
