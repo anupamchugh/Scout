@@ -16,7 +16,8 @@ import Testing
 struct SavedLinkTests {
 
     @Test func aSharedLinkBecomesASavedStoryOnce() throws {
-        let context = ScoutStore.make(inMemory: true).mainContext
+        let container = ScoutStore.make(inMemory: true)  // a context does not keep its container alive
+        let context = container.mainContext
         let first = try SavedLinks.save(URL(string: "https://www.example.com/post/?utm_source=share#top")!,
                                         title: "A post", in: context)
         #expect(first.isNew)
@@ -30,7 +31,8 @@ struct SavedLinkTests {
     }
 
     @Test func aLinkScoutAlreadyStoredKeepsItsWriter() throws {
-        let context = ScoutStore.make(inMemory: true).mainContext
+        let container = ScoutStore.make(inMemory: true)  // a context does not keep its container alive
+        let context = container.mainContext
         var report = FeedClient.Report()
         report.items[.tag("swift")] = [FeedItem(guid: "https://medium.com/p/abc", title: "Actors in practice",
                                                 link: URL(string: "https://medium.com/@w/actors-abc?source=rss")!,
