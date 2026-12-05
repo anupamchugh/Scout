@@ -197,7 +197,7 @@ final class IssueAgents {
                 .init(name: "sections", schema: DynamicGenerationSchema(arrayOf: section, minimumElements: 1, maximumElements: 4)),
             ])
             let schema = try GenerationSchema(root: root, dependencies: [])
-            let response = try await Writer.session(.curator).respond(schema: schema, options: ScoutMode.curator.options) {
+            let response = try await CopyWriter.session(.curator).respond(schema: schema, options: ScoutMode.curator.options) {
                 "Arrange these stories into sections."
                 for card in cards { card }
             }
@@ -238,7 +238,7 @@ final class IssueAgents {
 
     private static func writeBlurb(_ card: StoryCard?) async -> String? {
         guard let card else { return nil }
-        return try? await Writer.session(.blurber, storyGuid: card.id)
+        return try? await CopyWriter.session(.blurber, storyGuid: card.id)
             .respond(generating: BlurbDraft.self, options: ScoutMode.blurber.options) {
                 "Why should readers open this story?"
                 card
@@ -259,7 +259,7 @@ final class IssueAgents {
                                       posts: posts.prefix(6).map { .init(title: $0.title, snippet: $0.snippet) })
             let started = Date.now
             do {
-                let draft = try await Writer.session(.spotlight, authorKey: key)
+                let draft = try await CopyWriter.session(.spotlight, authorKey: key)
                     .respond(generating: SpotlightDraft.self, options: ScoutMode.spotlight.options) {
                         "Introduce this writer and write three interview questions."
                         digest
@@ -283,7 +283,7 @@ final class IssueAgents {
             "\(section.lane): " + section.storyIDs.compactMap { id in byID[id].map { "\($0.title) — \(blurbs[id] ?? $0.subtitle)" } }
                 .joined(separator: "; ")
         }.joined(separator: "\n")
-        let chat = DraftConversation(Writer.session(.editor))
+        let chat = DraftConversation(CopyWriter.session(.editor))
         editorChat = chat
         let started = Date.now
         let input = [issue.title, issue.editorLine].compactMap { $0 }.joined(separator: " · ")
@@ -317,7 +317,7 @@ final class IssueAgents {
     private func record(_ role: String, input: String, output: String, rejection: String?, started: Date, subject: String,
                         context: ModelContext) {
         let mode = ScoutMode(rawValue: role) ?? .issueWriting
-        context.insert(ModelRun(role: role, pack: Writer.pack.id, instructionsVersion: Writer.instructionsVersion(mode),
+        context.insert(ModelRun(role: role, pack: CopyWriter.pack.id, instructionsVersion: CopyWriter.instructionsVersion(mode),
                                 input: input, subjectID: subject, output: output, rejection: rejection,
                                 latency: Date.now.timeIntervalSince(started)))
     }

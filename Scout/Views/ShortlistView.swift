@@ -195,11 +195,17 @@ struct StoryPickRow: View {
             Text(pick.handle.map { "\(pick.authorName) · @\($0)" } ?? pick.authorName)
                 .font(.subheadline).foregroundStyle(Color.inkSecondary)
             FlowLayout { ForEach(pick.tags, id: \.self) { TagChip(text: $0) } }
-            HStack(spacing: 10) {
+            // Wraps instead of truncating: three buttons don't fit one line on an iPhone.
+            FlowLayout(spacing: 10) {
                 Button(LocalizedStringResource("Open post", comment: "Shortlisted story row button that opens the post in the browser."), systemImage: "safari") { if let url = URL(string: pick.link) { openURL(url) } }
                 Button(writerDecisions.isEmpty ? LocalizedStringResource("Shortlist writer", comment: "Shortlisted story row button that also shortlists the story's writer.") : LocalizedStringResource("Writer shortlisted", comment: "Shortlisted story row button title once the story's writer is on the shortlist."),
                        systemImage: writerDecisions.isEmpty ? "person.badge.plus" : "checkmark") { model.shortlistWriter(of: pick) }
                     .disabled(!writerDecisions.isEmpty)
+                if let story = ScoutEntities.story(pick).story {
+                    ShareLink(item: story, preview: SharePreview(pick.title)) {
+                        Label(LocalizedStringResource("Share story", comment: "Shortlisted story row button: shares the story with its writer, source and topics, or its title to apps that don't read Scout stories."), systemImage: "square.and.arrow.up")
+                    }
+                }
             }
             .buttonStyle(.bordered)
             .controlSize(.small)

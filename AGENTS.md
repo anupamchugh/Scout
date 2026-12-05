@@ -1,6 +1,6 @@
 # Scout: Repository Guidelines
 
-Scout helps editors find writers and stories for outreach and newsletters from public RSS feeds and Medium sitemaps, with on-device Apple Intelligence for notes, drafts and publication reports. iPhone/iPad app `Scout` and Mac app `ScoutMac`, both bundle `com.anupamchugh.scout`, version 1.0 (1). This repository is **public** (MIT): never commit private paths, account or team IDs, keys, real people's data or anything from a private repo.
+Scout helps editors find writers and stories for outreach and newsletters from public RSS feeds and Medium sitemaps, with on-device Apple Intelligence for notes, drafts and publication reports. iPhone/iPad app `Scout` and Mac app `ScoutMac`, both bundle `com.anupamchugh.scout`, version 1.1 (1). This repository is **public** (MIT): never commit private paths, account or team IDs, keys, real people's data or anything from a private repo.
 
 ## Structure
 
@@ -28,7 +28,7 @@ Scout helps editors find writers and stories for outreach and newsletters from p
 
 ## Tasks
 
-- There is no beads ledger in this repository (10 Nov 2026). From a worktree, `bd where` falls through to an unrelated home-folder ledger: do not file Scout work there. Take the task the owner names.
+- The ledger is the main checkout's `.beads/` (prefix `Scout`, embedded Dolt, kept out of Git by `.git/info/exclude`; created 5 Dec 2026). 1.1's work is epic `Scout-0m2`.
 
 ## Commit
 

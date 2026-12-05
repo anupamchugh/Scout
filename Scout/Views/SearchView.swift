@@ -259,7 +259,7 @@ struct SearchView: View {
         do {
             let facts = try await PitchReader.read(url)
             var summary = String(facts.text.prefix(180))
-            if ModelAvailability.current.isAvailable, let written = try? await Writer.pitchSummary(facts.text) {
+            if ModelAvailability.current.isAvailable, let written = try? await CopyWriter.pitchSummary(facts.text) {
                 summary = written
             }
             let handle = facts.handle

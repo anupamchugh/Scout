@@ -72,7 +72,7 @@ enum DemoData {
              "Writing release notes for users first and contributors second.", ["open-source", "software-engineering", "writing"], hoursAgo: 95),
     ]
 
-    static func report(for sources: [FeedSource]) -> FeedClient.Report {
+    static func report(for sources: [Source]) -> FeedClient.Report {
         var report = FeedClient.Report()
         for source in sources {
             switch source {

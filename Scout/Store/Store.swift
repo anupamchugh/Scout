@@ -87,7 +87,7 @@ enum ScoutStore {
 enum Ingest {
     /// The feed's creator; without one, the @handle in the link; for feeds with neither (Hacker News),
     /// the site the link points to. Never blank.
-    static func author(_ item: FeedItem, _ source: FeedSource) -> String {
+    static func author(_ item: FeedItem, _ source: Source) -> String {
         if !item.creator.isEmpty { return item.creator }
         if let handle = item.handle { return "@\(handle)" }
         return item.link.host()?.replacingOccurrences(of: "www.", with: "") ?? source.label

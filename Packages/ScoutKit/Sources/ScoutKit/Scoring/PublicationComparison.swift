@@ -21,7 +21,7 @@ public struct PublicationChoice: Sendable, Hashable, Identifiable, Codable {
         self.key = key
     }
 
-    public var source: FeedSource {
+    public var source: Source {
         if key.hasPrefix("http"), let url = URL(string: key) { return .feed(url) }
         return .publication(key)
     }

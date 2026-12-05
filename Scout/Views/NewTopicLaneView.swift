@@ -110,7 +110,7 @@ struct NewTopicLaneView: View {
         note = nil
         var guesses: [String] = []
         if ModelAvailability.current.isAvailable {
-            do { guesses = try await Writer.tagGuesses(for: text) } catch { note = WriterCopy.message(for: error) }
+            do { guesses = try await CopyWriter.tagGuesses(for: text) } catch { note = WriterCopy.message(for: error) }
         } else {
             note = String(localized: "Apple Intelligence isn't available, so Scout checked the words of your topic only.", comment: "New topic sheet note when the on-device model is unavailable, so only the topic's own words were checked.")
         }

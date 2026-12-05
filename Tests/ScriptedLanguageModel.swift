@@ -82,7 +82,7 @@ struct ScriptedLanguageModel: LanguageModel {
 
     init(_ script: ModelScript) { scriptID = script.register() }
 
-    var capabilities: LanguageModelCapabilities { LanguageModelCapabilities([.toolCalling]) }
+    var capabilities: LanguageModelCapabilities { LanguageModelCapabilities([.toolCalling, .guidedGeneration]) }
     var executorConfiguration: ScriptedExecutor.Configuration { .init(scriptID: scriptID) }
 }
 
