@@ -35,7 +35,8 @@ final class DemoTour: XCTestCase {
         XCTAssertTrue(share.waitForExistence(timeout: 10), "A saved story should offer Share")
         shoot("20-saved-story-share")
         share.tap()
-        sleep(2)
+        XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 15), "Share should open the share sheet")
+        sleep(1)
         shoot("21-share-sheet")
     }
 
