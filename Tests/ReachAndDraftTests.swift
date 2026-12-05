@@ -62,6 +62,7 @@ struct SavedLinkTests {
     }
 }
 
+extension CopyWriterStateTests {
 @MainActor
 struct DraftConversationTests {
 
@@ -91,4 +92,5 @@ struct DraftConversationTests {
         #expect(script.requests[1].transcript.contains { if case .response = $0 { true } else { false } },
                 "and the first draft the model wrote")
     }
+}
 }

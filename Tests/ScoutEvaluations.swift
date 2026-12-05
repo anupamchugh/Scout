@@ -421,8 +421,9 @@ struct EditorLineEvaluation: Evaluation {
 
 /// Runs only where Apple Intelligence is on. The Report navigator › Evaluations shows every row after a run.
 /// Serialized because both suites set `CopyWriter`'s shared store and model.
+extension CopyWriterStateTests {
 @MainActor
-@Suite(.serialized) struct ScoutEvaluationTests {
+struct ScoutEvaluationTests {
     static let why = WhyLineEvaluation()
     static let ask = AskEvaluation()
     static let editor = EditorLineEvaluation()
@@ -483,4 +484,5 @@ struct EditorLineEvaluation: Evaluation {
         #expect(result.aggregateValue(.mean(of: Self.editor.introKept)) >= 0.6, "most intros should pass the Checker")
         #expect(result.aggregateValue(.mean(of: Self.editor.followsAngle)) >= 0.6, "the draft should follow the editor's line")
     }
+}
 }

@@ -20,6 +20,7 @@ private let savedRuns = """
 {"date":"2026-11-05T10:02:00Z","desired":"","input":"Why this writer?","instructionsVersion":"a1b2c3d4","latency":1.9,"output":"Their posts explain why a shared Task keeps running after cancellation.","pack":"engineering-editor","rating":-1,"reasons":["Too vague"],"rejection":null,"role":"ask","subjectID":"writer:w"}
 """
 
+extension CopyWriterStateTests {
 @MainActor
 struct EvalReplayTests {
 
@@ -64,4 +65,5 @@ struct EvalReplayTests {
         #expect(results[1] != nil, "a link must be hidden")
         #expect(results[2] == nil, "a grounded answer passes the guard; its thumbs-down is about quality, for the instructions to fix")
     }
+}
 }
