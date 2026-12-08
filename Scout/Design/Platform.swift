@@ -23,6 +23,14 @@ enum Pasteboard {
         NSPasteboard.general.setString(string, forType: .string)
         #endif
     }
+
+    static func read() -> String? {
+        #if canImport(UIKit)
+        UIPasteboard.general.string
+        #else
+        NSPasteboard.general.string(forType: .string)
+        #endif
+    }
 }
 
 extension Image {
