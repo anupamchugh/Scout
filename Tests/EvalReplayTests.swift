@@ -20,6 +20,7 @@ private let savedRuns = """
 {"date":"2026-11-05T10:02:00Z","desired":"","input":"Why this writer?","instructionsVersion":"a1b2c3d4","latency":1.9,"output":"Their posts explain why a shared Task keeps running after cancellation.","pack":"engineering-editor","rating":-1,"reasons":["Too vague"],"rejection":null,"role":"ask","subjectID":"writer:w"}
 """
 
+extension CopyWriterStateTests {
 @MainActor
 struct EvalReplayTests {
 
@@ -48,15 +49,15 @@ struct EvalReplayTests {
     /// The scripted model replies with each saved output; the Ask guard must still hide invented numbers and links.
     @Test func replayingThumbsDownThroughTheGuards() async throws {
         let container = ScoutStore.make(inMemory: true)
-        Writer.container = container
-        defer { Writer.languageModel = nil }
+        CopyWriter.container = container
+        defer { CopyWriter.languageModel = nil }
         let corpus = "You cancelled the caller. Why is the shared Task still running? A shared Task keeps running after cancellation."
 
         var results: [String?] = []
         for record in RunRecord.parse(jsonl: savedRuns) {
-            Writer.languageModel = ScriptedLanguageModel(ModelScript.answering(record.output))
-            let session = Writer.session(.asking, authorKey: "w")
-            let (_, rejection) = try await Writer.ask(record.input, about: "Writer", post: "You cancelled the caller.",
+            CopyWriter.languageModel = ScriptedLanguageModel(ModelScript.answering(record.output))
+            let session = CopyWriter.session(.asking, authorKey: "w")
+            let (_, rejection) = try await CopyWriter.ask(record.input, about: "Writer", post: "You cancelled the caller.",
                                                       snippet: "", stats: nil, corpus: corpus, session: session)
             results.append(rejection)
         }
@@ -64,4 +65,5 @@ struct EvalReplayTests {
         #expect(results[1] != nil, "a link must be hidden")
         #expect(results[2] == nil, "a grounded answer passes the guard; its thumbs-down is about quality, for the instructions to fix")
     }
+}
 }

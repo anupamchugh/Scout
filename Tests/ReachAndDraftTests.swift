@@ -16,7 +16,8 @@ import Testing
 struct SavedLinkTests {
 
     @Test func aSharedLinkBecomesASavedStoryOnce() throws {
-        let context = ScoutStore.make(inMemory: true).mainContext
+        let container = ScoutStore.make(inMemory: true)  // a context does not keep its container alive
+        let context = container.mainContext
         let first = try SavedLinks.save(URL(string: "https://www.example.com/post/?utm_source=share#top")!,
                                         title: "A post", in: context)
         #expect(first.isNew)
@@ -30,7 +31,8 @@ struct SavedLinkTests {
     }
 
     @Test func aLinkScoutAlreadyStoredKeepsItsWriter() throws {
-        let context = ScoutStore.make(inMemory: true).mainContext
+        let container = ScoutStore.make(inMemory: true)  // a context does not keep its container alive
+        let context = container.mainContext
         var report = FeedClient.Report()
         report.items[.tag("swift")] = [FeedItem(guid: "https://medium.com/p/abc", title: "Actors in practice",
                                                 link: URL(string: "https://medium.com/@w/actors-abc?source=rss")!,
@@ -62,26 +64,27 @@ struct SavedLinkTests {
     }
 }
 
+extension CopyWriterStateTests {
 @MainActor
 struct DraftConversationTests {
 
     /// "Shorter" is the next turn of the same session, so the request carries the first draft.
     @Test func aRevisionSeesTheDraftItRevises() async throws {
-        Writer.container = nil
+        CopyWriter.container = nil
         let script = ModelScript { index, _ in
             .write(index == 0 ? [#"{"note": "#, #""You wrote \"Actors in practice\". Would you write for Swift?""#, "}"]
                               : [#"{"note": "Would you write for Swift?"}"#])
         }
-        Writer.languageModel = ScriptedLanguageModel(script)
-        defer { Writer.languageModel = nil }
-        let chat = DraftConversation(LanguageModelSession(model: Writer.languageModel!, instructions: Writer.instructions))
+        CopyWriter.languageModel = ScriptedLanguageModel(script)
+        defer { CopyWriter.languageModel = nil }
+        let chat = DraftConversation(LanguageModelSession(model: CopyWriter.languageModel!, instructions: CopyWriter.instructions))
 
         var partials: [String] = []
-        _ = try await Writer.streamOutreach(Writer.outreachPrompt(title: "Actors in practice", snippet: "Actors keep state safe.", lane: "Swift"),
+        _ = try await CopyWriter.streamOutreach(CopyWriter.outreachPrompt(title: "Actors in practice", snippet: "Actors keep state safe.", lane: "Swift"),
                                             in: chat, title: "Actors in practice", snippet: "Actors keep state safe.", lane: "Swift",
                                             partial: { partials.append($0) })
         #expect(partials.count >= 1)
-        _ = try await Writer.streamOutreach(Writer.revisionPrompt("Shorter"), in: chat, title: "Actors in practice",
+        _ = try await CopyWriter.streamOutreach(CopyWriter.revisionPrompt("Shorter"), in: chat, title: "Actors in practice",
                                             snippet: "Actors keep state safe.", lane: "Swift")
 
         #expect(script.requests.count == 2)
@@ -91,4 +94,5 @@ struct DraftConversationTests {
         #expect(script.requests[1].transcript.contains { if case .response = $0 { true } else { false } },
                 "and the first draft the model wrote")
     }
+}
 }

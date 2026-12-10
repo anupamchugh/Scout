@@ -134,10 +134,7 @@ final class ScreenshotTour: XCTestCase {
     @MainActor
     func testNewTopic() throws {
         try XCTSkipIf(folder == nil, "SCOUT_SCREENSHOT_DIR not set")
-        let app = XCUIApplication()
-        app.launchArguments = ["-pack", "engineering-editor"]
-        app.launch()
-        XCTAssertTrue(app.otherElements["deck.card"].firstMatch.waitForExistence(timeout: 90))
+        let app = XCUIApplication.launchedOnDeck(["-pack", "engineering-editor"], timeout: 90)
         app.buttons["today.lanePicker"].tap()
         app.buttons["New topic…"].tap()
         let field = app.textFields["topic.field"]

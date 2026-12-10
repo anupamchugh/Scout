@@ -1,0 +1,2 @@
+Saved stories now travel to other apps with their writer, source and topics: share, drag or pass one through Shortcuts and apps that read Scout's story format (such as Feedloom's story canvas) get the whole story, and every other app gets its title.
+Behind the scenes: writers, stories and sources are one typed language shared by the app and ScoutKit.

@@ -3,7 +3,7 @@
 //  ScoutTests
 //
 //  Apple Evaluations suites for the two model answers editors read most: the "why" line on a story card
-//  and the Ask sheet's free-form answers (which call tools). Each calls the app's real `Writer` code, so
+//  and the Ask sheet's free-form answers (which call tools). Each calls the app's real `CopyWriter` code, so
 //  the TextGuard checks that hide a line or an answer count against the score.
 //
 
@@ -108,10 +108,10 @@ struct WhyLineEvaluation: Evaluation {
 
     /// The same call `ScoutModel.explain(_:)` makes for a story card, with a store like the app's.
     @MainActor static func line(for story: WhyCase) async -> String? {
-        Writer.pack = .engineering
-        Writer.container = ScoutStore.make(inMemory: true)
-        Writer.languageModel = nil
-        return try? await Writer.why(title: story.title, snippet: story.snippet, lane: story.lane)
+        CopyWriter.pack = .engineering
+        CopyWriter.container = ScoutStore.make(inMemory: true)
+        CopyWriter.languageModel = nil
+        return try? await CopyWriter.why(title: story.title, snippet: story.snippet, lane: story.lane)
     }
 
     var evaluators: Evaluators {
@@ -264,15 +264,15 @@ struct AskEvaluation: Evaluation {
         return ModelSubject(value: outcome, transcript: transcript)
     }
 
-    /// The sheet's call: a `ScoutProfile` session on the writer and story, then `Writer.ask` with its guard.
+    /// The sheet's call: a `ScoutProfile` session on the writer and story, then `CopyWriter.ask` with its guard.
     @MainActor static func answer(_ question: String) async throws -> (AskOutcome, StructuredTranscript) {
-        Writer.pack = .engineering
-        Writer.container = AskFixture.store()
-        Writer.languageModel = nil
-        let session = Writer.session(.asking, authorKey: AskFixture.authorKey, storyGuid: AskFixture.subjectGuid)
+        CopyWriter.pack = .engineering
+        CopyWriter.container = AskFixture.store()
+        CopyWriter.languageModel = nil
+        let session = CopyWriter.session(.asking, authorKey: AskFixture.authorKey, storyGuid: AskFixture.subjectGuid)
         let subject = try #require(AskFixture.posts.first { $0.guid == AskFixture.subjectGuid })
         do {
-            let (text, rejection) = try await Writer.ask(question, about: AskFixture.name, post: subject.title,
+            let (text, rejection) = try await CopyWriter.ask(question, about: AskFixture.name, post: subject.title,
                                                          snippet: subject.snippet, stats: nil, corpus: AskFixture.corpus,
                                                          session: session)
             return (AskOutcome(shown: rejection == nil, reply: text), session.transcript.structuredTranscript)
@@ -382,11 +382,11 @@ struct EditorLineEvaluation: Evaluation {
 
     /// The Editor step's real prompt, then the Checker as `IssueAgents.run` applies it.
     @MainActor static func draft(_ line: String) async throws -> EditorOutcome {
-        Writer.pack = .engineering
-        Writer.container = ScoutStore.make(inMemory: true)
-        Writer.languageModel = nil
+        CopyWriter.pack = .engineering
+        CopyWriter.container = ScoutStore.make(inMemory: true)
+        CopyWriter.languageModel = nil
         let draft = try await IssueAgents.draftTop(issueTitle: issueTitle, outline: outline, editorLine: line,
-                                                   session: Writer.session(.editor))
+                                                   session: CopyWriter.session(.editor))
         let title = IssueChecker.title(draft.title, fallback: "", editorLine: line)
         let intro = IssueChecker.intro(draft.intro, editorLine: line)
         return EditorOutcome(title: title.text, intro: intro.text)
@@ -420,16 +420,17 @@ struct EditorLineEvaluation: Evaluation {
 // MARK: - Runs
 
 /// Runs only where Apple Intelligence is on. The Report navigator › Evaluations shows every row after a run.
-/// Serialized because both suites set `Writer`'s shared store and model.
+/// Serialized because both suites set `CopyWriter`'s shared store and model.
+extension CopyWriterStateTests {
 @MainActor
-@Suite(.serialized) struct ScoutEvaluationTests {
+struct ScoutEvaluationTests {
     static let why = WhyLineEvaluation()
     static let ask = AskEvaluation()
     static let editor = EditorLineEvaluation()
 
     @Test(.enabled(if: SystemLanguageModel.default.isAvailable, "Needs Apple Intelligence"), .evaluates(Self.why))
     func whyLinesAreKeptAndOnTopic() async throws {
-        defer { Writer.container = nil }
+        defer { CopyWriter.container = nil }
         let result = EvaluationContext.current.result
         print("EVAL: Why line\n\(result.groupedSummary)")
         let inputs = result.detailed[Self.why.inputColumn]
@@ -447,7 +448,7 @@ struct EditorLineEvaluation: Evaluation {
 
     @Test(.enabled(if: SystemLanguageModel.default.isAvailable, "Needs Apple Intelligence"), .evaluates(Self.ask))
     func askAnswersFromTheDataAndUsesTools() async throws {
-        defer { Writer.container = nil }
+        defer { CopyWriter.container = nil }
         let result = EvaluationContext.current.result
         print("EVAL: Ask\n\(result.groupedSummary)")
         let inputs = result.detailed[Self.ask.inputColumn]
@@ -468,7 +469,7 @@ struct EditorLineEvaluation: Evaluation {
 
     @Test(.enabled(if: SystemLanguageModel.default.isAvailable, "Needs Apple Intelligence"), .evaluates(Self.editor))
     func editorFollowsTheEditorsLineAndPassesTheChecker() async throws {
-        defer { Writer.container = nil }
+        defer { CopyWriter.container = nil }
         let result = EvaluationContext.current.result
         print("EVAL: Editor\n\(result.groupedSummary)")
         let inputs = result.detailed[Self.editor.inputColumn]
@@ -483,4 +484,5 @@ struct EditorLineEvaluation: Evaluation {
         #expect(result.aggregateValue(.mean(of: Self.editor.introKept)) >= 0.6, "most intros should pass the Checker")
         #expect(result.aggregateValue(.mean(of: Self.editor.followsAngle)) >= 0.6, "the draft should follow the editor's line")
     }
+}
 }

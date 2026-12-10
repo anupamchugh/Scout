@@ -142,7 +142,7 @@ struct RolePackTests {
         #expect(RolePack.engineering.lanes.contains { $0.sources == ["https://news.ycombinator.com/showrss"] })
         for pack in RolePack.builtIns {
             for key in pack.lanes.flatMap(\.sources) {
-                switch FeedSource(laneKey: key) {
+                switch Source(laneKey: key) {
                 case .feed(let url): #expect(url.scheme == "https")
                 case .tag(let slug): #expect(!slug.contains("/"))
                 default: Issue.record("unexpected source \(key)")
@@ -152,9 +152,9 @@ struct RolePackTests {
     }
 
     @Test func laneKeysDisplayAsHosts() {
-        #expect(FeedSource.displayName("https://www.thisiscolossal.com/feed/") == "thisiscolossal.com")
-        #expect(FeedSource.displayName("swift") == "swift")
-        #expect(FeedSource(laneKey: "https://news.ycombinator.com/rss").laneKey == "https://news.ycombinator.com/rss")
+        #expect(Source.displayName("https://www.thisiscolossal.com/feed/") == "thisiscolossal.com")
+        #expect(Source.displayName("swift") == "swift")
+        #expect(Source(laneKey: "https://news.ycombinator.com/rss").laneKey == "https://news.ycombinator.com/rss")
     }
 }
 

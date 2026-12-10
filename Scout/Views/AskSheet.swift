@@ -168,9 +168,9 @@ struct AskSheet: View {
                 guard availability.isAvailable else { return }
                 let made: LanguageModelSession
                 if case .story(let story) = subject {
-                    made = Writer.session(.asking, authorKey: subject.authorKey, storyGuid: story.id)
+                    made = CopyWriter.session(.asking, authorKey: subject.authorKey, storyGuid: story.id)
                 } else {
-                    made = Writer.session(.asking, authorKey: subject.authorKey)
+                    made = CopyWriter.session(.asking, authorKey: subject.authorKey)
                 }
                 made.prewarm()
                 session = made
@@ -239,7 +239,7 @@ struct AskSheet: View {
 
         if chip == "Draft outreach" {
             let post = subject.post
-            output = (try? await Writer.outreach(title: post.title, snippet: post.snippet, lane: laneName))
+            output = (try? await CopyWriter.outreach(title: post.title, snippet: post.snippet, lane: laneName))
                 ?? OutreachCheck.template(title: post.title, snippet: post.snippet, lane: laneName)
         } else {
             let prompt: String = switch chip {
@@ -248,7 +248,7 @@ struct AskSheet: View {
             default: chip
             }
             do {
-                (output, rejection) = try await Writer.ask(prompt, about: subject.name, post: subject.post.title,
+                (output, rejection) = try await CopyWriter.ask(prompt, about: subject.name, post: subject.post.title,
                                                            snippet: subject.post.snippet, stats: model.authorStats[subject.authorKey],
                                                            corpus: corpus, session: session)
             } catch {
@@ -258,13 +258,13 @@ struct AskSheet: View {
         }
 
         let run = ModelRun(role: chip == "Draft outreach" ? "outreach" : "ask", pack: model.activePack.id,
-                           instructionsVersion: Writer.instructionsVersion(.asking), input: chip, subjectID: subject.id,
+                           instructionsVersion: CopyWriter.instructionsVersion(.asking), input: chip, subjectID: subject.id,
                            output: output, rejection: rejection, latency: Date.now.timeIntervalSince(started))
         context.insert(run)
         try? context.save()
         var answer = AskAnswer(question: chip, text: output, source: rejection == nil ? "On-device model" : "Scout", run: run)
         if rejection == nil {
-            let proposed = await Writer.suggestions(after: output, targetID: subject.id, session: session)
+            let proposed = await CopyWriter.suggestions(after: output, targetID: subject.id, session: session)
             answer.suggestions = SuggestionFilter.filter(proposed, onScreen: [subject.id],
                                                          withHandle: subject.handle == nil ? [] : [subject.id],
                                                          hasIssue: true, alreadyDone: doneActions)

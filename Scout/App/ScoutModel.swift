@@ -107,8 +107,8 @@ final class ScoutModel {
         #endif
         ScoutStore.seedIfNeeded(container.mainContext, pack: activePack)
         try? TagCatalogStore.backfillIfEmpty(container.mainContext)
-        Writer.pack = activePack
-        Writer.container = container
+        CopyWriter.pack = activePack
+        CopyWriter.container = container
     }
 
     func switchPack(to pack: RolePack) {
@@ -118,7 +118,7 @@ final class ScoutModel {
         activePack = pack
         ScoutStore.seedLanes(for: pack, in: context)
         activeLaneName = Self.allLanes
-        Writer.pack = pack
+        CopyWriter.pack = pack
         deck = []
         storyDeck = []
     }
@@ -185,7 +185,7 @@ final class ScoutModel {
 
         // Every lane's feeds, so a story's "surfaced by N lanes" signal sees all of them.
         let allTags = Set(laneSpecs.flatMap(\.tags)).union(lane.tags)
-        let report = await fetch(allTags.sorted().map(FeedSource.init(laneKey:)))
+        let report = await fetch(allTags.sorted().map(Source.init(laneKey:)))
         log.info("load \(generation) fetched \(report.items.values.map(\.count).reduce(0, +)) items, failures=\(report.failures.count) cancelled=\(Task.isCancelled)")
         guard !Task.isCancelled else { return }
         failedFeeds = report.failures.keys.map(\.label).sorted()
@@ -204,7 +204,7 @@ final class ScoutModel {
         // The top writers' own feeds add their avatar, other recent posts and full-text reading times.
         let handles = candidates.prefix(8).compactMap(\.handle)
         if !handles.isEmpty {
-            let authors = await fetch(handles.map(FeedSource.author))
+            let authors = await fetch(handles.map(Source.author))
             guard !Task.isCancelled else { return }
             _ = try? Ingest.upsert(authors, into: context)
             record(authors)
@@ -411,7 +411,7 @@ final class ScoutModel {
     func refreshFeeds() async -> Int {
         let keys = Set(((try? context.fetch(FetchDescriptor<Lane>())) ?? []).flatMap(\.tags))
         guard !keys.isEmpty else { return 0 }
-        let report = await fetch(keys.sorted().map(FeedSource.init(laneKey:)))
+        let report = await fetch(keys.sorted().map(Source.init(laneKey:)))
         guard !Task.isCancelled else { return 0 }
         let inserted = (try? Ingest.upsert(report, into: context)) ?? 0
         let cutoff = Date.now.addingTimeInterval(-7 * 86_400)
@@ -422,7 +422,7 @@ final class ScoutModel {
         return inserted
     }
 
-    private func fetch(_ sources: [FeedSource]) async -> FeedClient.Report {
+    private func fetch(_ sources: [Source]) async -> FeedClient.Report {
         #if DEBUG
         if usesDemoData { return DemoData.report(for: sources) }
         #endif
@@ -556,7 +556,7 @@ final class ScoutModel {
         whyRequested.insert(story.id)
         let lane = activeLane
         Task {
-            if let line = try? await Writer.why(title: story.post.title, snippet: story.post.snippet, lane: lane,
+            if let line = try? await CopyWriter.why(title: story.post.title, snippet: story.post.snippet, lane: lane,
                                                 site: siteContext(for: story.post)) {
                 storyWhyLines[story.id] = line
             }
@@ -569,7 +569,7 @@ final class ScoutModel {
         whyRequested.insert(candidate.authorKey)
         let lane = activeLane
         Task {
-            if let line = try? await Writer.why(for: candidate, lane: lane, stats: authorStats[candidate.authorKey],
+            if let line = try? await CopyWriter.why(for: candidate, lane: lane, stats: authorStats[candidate.authorKey],
                                                 hnStats: hnStats[candidate.authorKey], site: siteContext(for: candidate.bestPost)) {
                 whyLines[candidate.authorKey] = line
             }
@@ -589,7 +589,7 @@ final class ScoutModel {
     /// Fetches each candidate's Medium tag feed and reports how many posts it has now. Posts found are stored,
     /// so their tags join the catalog. A candidate whose feed is empty or missing is not a live tag.
     func checkTags(_ candidates: [String]) async -> [TopicTags.Checked] {
-        let report = await fetch(candidates.map(FeedSource.tag))
+        let report = await fetch(candidates.map(Source.tag))
         _ = try? Ingest.upsert(report, into: context)
         catalogVersion += 1
         return candidates.map { TopicTags.Checked(tag: $0, posts: report.items[.tag($0)]?.count ?? 0) }
@@ -612,14 +612,14 @@ final class ScoutModel {
 
     /// Where a post's full text lives: the writer's Medium feed, the publication's Medium feed
     /// (medium.com/<publication>/…), or /feed on a publication's own domain.
-    static func fullTextSource(for post: StoredPost) -> FeedSource? {
+    static func fullTextSource(for post: StoredPost) -> Source? {
         if let handle = post.handle { return .author(handle) }
         guard post.hnID == nil, let url = URL(string: post.link), let host = url.host() else { return nil }
         if host == "medium.com" {
             let first = url.pathComponents.dropFirst().first ?? ""
             return first.isEmpty || first.hasPrefix("@") ? nil : .publication(first)
         }
-        return URL(string: "https://\(host)/feed").map(FeedSource.feed)
+        return URL(string: "https://\(host)/feed").map(Source.feed)
     }
 
     /// Follows a writer by adding their own feed as a lane in the active pack. Returns false if already there.
@@ -660,7 +660,7 @@ final class ScoutModel {
 
     func outreachChat(for authorKey: String) -> DraftConversation {
         if let chat = outreachChats[authorKey] { return chat }
-        let chat = Writer.outreachConversation()
+        let chat = CopyWriter.outreachConversation()
         outreachChats[authorKey] = chat
         return chat
     }
@@ -675,9 +675,9 @@ final class ScoutModel {
         let chat = outreachChat(for: decision.authorKey)
         guard !chat.isResponding else { return nil }
         // A revision needs the first draft in this conversation; after a relaunch, draft afresh.
-        let prompt = instruction.flatMap { chat.transcript.isEmpty ? nil : Writer.revisionPrompt($0) }
-            ?? Writer.outreachPrompt(title: decision.bestPostTitle, snippet: snippet, lane: decision.lane)
-        return (try? await Writer.streamOutreach(prompt, in: chat, title: decision.bestPostTitle, snippet: snippet,
+        let prompt = instruction.flatMap { chat.transcript.isEmpty ? nil : CopyWriter.revisionPrompt($0) }
+            ?? CopyWriter.outreachPrompt(title: decision.bestPostTitle, snippet: snippet, lane: decision.lane)
+        return (try? await CopyWriter.streamOutreach(prompt, in: chat, title: decision.bestPostTitle, snippet: snippet,
                                                  lane: decision.lane, partial: partial)) ?? template
     }
 }

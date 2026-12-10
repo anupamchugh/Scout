@@ -10,7 +10,7 @@ import Foundation
 public actor FeedCache {
     public static let shared = FeedCache()
 
-    private var entries: [FeedSource: (fetched: Date, document: FeedDocument)] = [:]
+    private var entries: [Source: (fetched: Date, document: FeedDocument)] = [:]
     private let lifetime: TimeInterval
     private let client: FeedClient
 
@@ -21,9 +21,9 @@ public actor FeedCache {
 
     /// Cached documents still fresh at `now`, plus a network fetch (capped concurrency) for the rest.
     /// Cancelling the calling task cancels the fetches still running.
-    public func load(_ sources: [FeedSource], now: Date = .now) async -> FeedClient.Report {
+    public func load(_ sources: [Source], now: Date = .now) async -> FeedClient.Report {
         var report = FeedClient.Report()
-        var missing: [FeedSource] = []
+        var missing: [Source] = []
         for source in Set(sources) {
             if let entry = entries[source], now.timeIntervalSince(entry.fetched) < lifetime {
                 report.items[source] = entry.document.items

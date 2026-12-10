@@ -94,8 +94,8 @@ struct RSSParserTests {
     }
 
     @Test func feedURLs() {
-        #expect(FeedSource.tag("swiftui").url.absoluteString == "https://medium.com/feed/tag/swiftui")
-        #expect(FeedSource.author("bosankus").url.absoluteString == "https://medium.com/feed/@bosankus")
-        #expect(FeedSource.publication("better-programming").url.absoluteString == "https://medium.com/feed/better-programming")
+        #expect(Source.tag("swiftui").url.absoluteString == "https://medium.com/feed/tag/swiftui")
+        #expect(Source.author("bosankus").url.absoluteString == "https://medium.com/feed/@bosankus")
+        #expect(Source.publication("better-programming").url.absoluteString == "https://medium.com/feed/better-programming")
     }
 }

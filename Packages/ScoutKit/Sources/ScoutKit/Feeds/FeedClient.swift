@@ -25,24 +25,24 @@ public struct FeedClient: Sendable {
 
     public struct Report: Sendable {
 
-        public init(items: [FeedSource: [FeedItem]] = [:], channelImages: [FeedSource: URL] = [:], failures: [FeedSource: String] = [:]) {
+        public init(items: [Source: [FeedItem]] = [:], channelImages: [Source: URL] = [:], failures: [Source: String] = [:]) {
             self.items = items
             self.channelImages = channelImages
             self.failures = failures
         }
 
-        public var items: [FeedSource: [FeedItem]] = [:]
-        public var channelImages: [FeedSource: URL] = [:]
-        public var failures: [FeedSource: String] = [:]
+        public var items: [Source: [FeedItem]] = [:]
+        public var channelImages: [Source: URL] = [:]
+        public var failures: [Source: String] = [:]
     }
 
     @concurrent
-    public func fetch(_ source: FeedSource) async throws -> [FeedItem] {
+    public func fetch(_ source: Source) async throws -> [FeedItem] {
         try await fetchDocument(source).items
     }
 
     @concurrent
-    public func fetchDocument(_ source: FeedSource) async throws -> FeedDocument {
+    public func fetchDocument(_ source: Source) async throws -> FeedDocument {
         // Hacker News feeds read through the public search API (no crawl delay, points and text included).
         let search = HNSearch.Query(feed: source.url)
         let url = search?.url ?? source.url
@@ -61,8 +61,8 @@ public struct FeedClient: Sendable {
     }
 
     @concurrent
-    public func fetchAll(_ sources: [FeedSource]) async -> Report {
-        await withTaskGroup(of: (FeedSource, Result<FeedDocument, any Error>).self) { group in
+    public func fetchAll(_ sources: [Source]) async -> Report {
+        await withTaskGroup(of: (Source, Result<FeedDocument, any Error>).self) { group in
             var queue = sources.makeIterator()
             for _ in 0..<maxConcurrent {
                 guard let source = queue.next() else { break }
@@ -84,7 +84,7 @@ public struct FeedClient: Sendable {
         }
     }
 
-    private static func load(_ source: FeedSource, with client: FeedClient) async -> (FeedSource, Result<FeedDocument, any Error>) {
+    private static func load(_ source: Source, with client: FeedClient) async -> (Source, Result<FeedDocument, any Error>) {
         do { return (source, .success(try await client.fetchDocument(source))) }
         catch { return (source, .failure(error)) }
     }
