@@ -73,8 +73,11 @@ struct TodayView: View {
             }
         }
         .padding(.horizontal, 20)
-        .padding(.bottom, 12)
+        .padding(.bottom, 4)
         .background(Color.paper.ignoresSafeArea())
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            ScoutComposerBar()
+        }
         .task(id: "\(model.activePack.id)|\(model.activeLaneName)|\(model.window.rawValue)") { await model.loadDeck() }
         .sheet(isPresented: $showsSettings) { SettingsView() }
         .sheet(isPresented: $showsPackPicker) { PackPickerView() }
