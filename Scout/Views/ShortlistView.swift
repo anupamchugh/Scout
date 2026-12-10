@@ -207,6 +207,8 @@ struct StoryPickRow: View {
                     }
                 }
             }
+            // In a FlowLayout the automatic label style drops the titles and leaves icon-only pills.
+            .labelStyle(.titleAndIcon)
             .buttonStyle(.bordered)
             .controlSize(.small)
             .font(.caption)
